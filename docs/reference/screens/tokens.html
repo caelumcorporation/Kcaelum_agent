@@ -1,0 +1,129 @@
+<!-- title: Design Tokens -->
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter+Tight:wght@300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+</helmet>
+<div style="min-height:100vh;background:#F5EFE4;color:#1A1714;font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:'ss01' on;padding:48px 56px 96px;">
+
+  <!-- header -->
+  <div style="max-width:1080px;">
+    <div style="display:inline-flex;align-items:center;gap:9px;font-family:'Geist Mono',monospace;font-size:11px;background:rgba(31,78,61,.07);color:#1F4E3D;padding:7px 14px;border-radius:100px;border:1px solid rgba(31,78,61,.18);margin-bottom:24px;">Handoff · Claude Code</div>
+    <h1 style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(48px,6vw,84px);line-height:.88;letter-spacing:-.025em;text-transform:uppercase;margin:0;">Sistema de diseño<br><span style="color:#1F4E3D;">Tokens & componentes</span></h1>
+    <p style="font-family:'Inter Tight',sans-serif;font-size:18px;line-height:1.55;color:#5C503F;max-width:620px;margin:22px 0 0;">La fuente de verdad visual de KCAELUM. Modo claro (nutri) + modo oscuro (portal/data) + acento tuneable por nutri. Implementar tal cual.</p>
+  </div>
+
+  <!-- ░░ COLORES CLARO ░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin:56px 0 22px;"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;">01 · Colores · modo claro (nutri)</span><span style="height:1px;flex:1;background:#D8CFB8;"></span></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1080px;">
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;overflow:hidden;"><div style="height:72px;background:#F5EFE4;border-bottom:1px solid #E5DECE;"></div><div style="padding:12px 14px;"><div style="font-family:'Geist';font-size:13px;font-weight:600;">--bg</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">#F5EFE4 · fondo</div></div></div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;overflow:hidden;"><div style="height:72px;background:#FFFFFF;border-bottom:1px solid #E5DECE;"></div><div style="padding:12px 14px;"><div style="font-family:'Geist';font-size:13px;font-weight:600;">--bg-elevated</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">#FFFFFF · cards</div></div></div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;overflow:hidden;"><div style="height:72px;background:#FBF7EC;border-bottom:1px solid #E5DECE;"></div><div style="padding:12px 14px;"><div style="font-family:'Geist';font-size:13px;font-weight:600;">--bg-soft</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">#FBF7EC · activo</div></div></div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;overflow:hidden;"><div style="height:72px;background:#E5DECE;border-bottom:1px solid #E5DECE;"></div><div style="padding:12px 14px;"><div style="font-family:'Geist';font-size:13px;font-weight:600;">--border</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">#E5DECE · bordes</div></div></div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;overflow:hidden;"><div style="height:72px;background:#1A1714;"></div><div style="padding:12px 14px;"><div style="font-family:'Geist';font-size:13px;font-weight:600;">--fg</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">#1A1714 · texto</div></div></div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;overflow:hidden;"><div style="height:72px;background:#5C503F;"></div><div style="padding:12px 14px;"><div style="font-family:'Geist';font-size:13px;font-weight:600;">--fg-muted</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">#5C503F · 2.º</div></div></div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;overflow:hidden;"><div style="height:72px;background:#9A8F76;"></div><div style="padding:12px 14px;"><div style="font-family:'Geist';font-size:13px;font-weight:600;">--fg-faint</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">#9A8F76 · sutil</div></div></div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;overflow:hidden;"><div style="height:72px;background:#1F4E3D;"></div><div style="padding:12px 14px;"><div style="font-family:'Geist';font-size:13px;font-weight:600;">--accent</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">#1F4E3D · marca</div></div></div>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:12px;max-width:1080px;flex-wrap:wrap;">
+    <span style="font-family:'Geist Mono';font-size:11px;background:#fff;border:1px solid #E5DECE;border-radius:8px;padding:7px 12px;color:#5C503F;"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#2A6B53;vertical-align:-1px;margin-right:6px;"></span>--accent-bright #2A6B53</span>
+    <span style="font-family:'Geist Mono';font-size:11px;background:#fff;border:1px solid #E5DECE;border-radius:8px;padding:7px 12px;color:#5C503F;"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#D8CFB8;vertical-align:-1px;margin-right:6px;"></span>--border-strong #D8CFB8</span>
+    <span style="font-family:'Geist Mono';font-size:11px;background:#fff;border:1px solid #E5DECE;border-radius:8px;padding:7px 12px;color:#5C503F;"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#D4B872;vertical-align:-1px;margin-right:6px;"></span>warn #D4B872 / texto #6B4D0F</span>
+    <span style="font-family:'Geist Mono';font-size:11px;background:#fff;border:1px solid #E5DECE;border-radius:8px;padding:7px 12px;color:#5C503F;"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#B3261E;vertical-align:-1px;margin-right:6px;"></span>danger #B3261E</span>
+  </div>
+
+  <!-- ░░ COLORES OSCURO ░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin:56px 0 22px;"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;">02 · Colores · modo oscuro (portal + data)</span><span style="height:1px;flex:1;background:#D8CFB8;"></span></div>
+  <div style="background:#14120E;border-radius:18px;padding:26px;max-width:1080px;">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+      <div style="background:#1A1814;border:1px solid #2A2620;border-radius:12px;overflow:hidden;"><div style="height:60px;background:#0E0D0B;"></div><div style="padding:11px 13px;"><div style="font-family:'Geist';font-size:12.5px;font-weight:600;color:#EFE9DC;">--bg</div><div style="font-family:'Geist Mono';font-size:10.5px;color:#6B6358;">#0E0D0B</div></div></div>
+      <div style="background:#1A1814;border:1px solid #2A2620;border-radius:12px;overflow:hidden;"><div style="height:60px;background:#16140F;"></div><div style="padding:11px 13px;"><div style="font-family:'Geist';font-size:12.5px;font-weight:600;color:#EFE9DC;">--bg-elevated</div><div style="font-family:'Geist Mono';font-size:10.5px;color:#6B6358;">#16140F</div></div></div>
+      <div style="background:#1A1814;border:1px solid #2A2620;border-radius:12px;overflow:hidden;"><div style="height:60px;background:#EFE9DC;"></div><div style="padding:11px 13px;"><div style="font-family:'Geist';font-size:12.5px;font-weight:600;color:#EFE9DC;">--fg</div><div style="font-family:'Geist Mono';font-size:10.5px;color:#6B6358;">#EFE9DC</div></div></div>
+      <div style="background:#1A1814;border:1px solid #2A2620;border-radius:12px;overflow:hidden;"><div style="height:60px;background:#4FB58C;"></div><div style="padding:11px 13px;"><div style="font-family:'Geist';font-size:12.5px;font-weight:600;color:#EFE9DC;">--accent-bright</div><div style="font-family:'Geist Mono';font-size:10.5px;color:#6B6358;">#4FB58C</div></div></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+      <span style="font-family:'Geist Mono';font-size:10.5px;background:#16140F;border:1px solid #2A2620;border-radius:8px;padding:7px 11px;color:#9C9588;">--fg-muted #9C9588</span>
+      <span style="font-family:'Geist Mono';font-size:10.5px;background:#16140F;border:1px solid #2A2620;border-radius:8px;padding:7px 11px;color:#9C9588;">--fg-faint #6B6358</span>
+      <span style="font-family:'Geist Mono';font-size:10.5px;background:#16140F;border:1px solid #2A2620;border-radius:8px;padding:7px 11px;color:#9C9588;">--border #221F18 / #2A2620</span>
+    </div>
+    <p style="font-family:'Geist';font-size:12.5px;color:#9C9588;margin:16px 0 0;line-height:1.5;">El lienzo oscuro es <strong style="color:#EFE9DC;">fijo</strong> — define el alma premium. No se tunea el fondo, solo el acento.</p>
+  </div>
+
+  <!-- ░░ ACENTO TUNEABLE ░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin:56px 0 22px;"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;">03 · Acento por nutri · 2 tokens (deep + bright)</span><span style="height:1px;flex:1;background:#D8CFB8;"></span></div>
+  <p style="font-family:'Geist';font-size:13.5px;color:#5C503F;max-width:1080px;margin:0 0 18px;line-height:1.55;">Cada nutri elige <strong>un</strong> color. De ahí se derivan dos tokens: <code style="font-family:'Geist Mono';background:#fff;border:1px solid #E5DECE;border-radius:5px;padding:1px 6px;">--accent-deep</code> (gradientes, card destacada) y <code style="font-family:'Geist Mono';background:#fff;border:1px solid #E5DECE;border-radius:5px;padding:1px 6px;">--accent-bright</code> (líneas, texto, íconos activos). Todo lo demás se calcula de esos dos.</p>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:1080px;">
+    <div style="background:#fff;border:1.5px solid #1F4E3D;border-radius:14px;padding:16px;"><div style="display:flex;gap:6px;margin-bottom:12px;"><span style="flex:1;height:32px;border-radius:7px;background:#1F4E3D;"></span><span style="flex:1;height:32px;border-radius:7px;background:#4FB58C;"></span></div><div style="font-family:'Geist';font-size:13px;font-weight:600;">Verde botánico</div><div style="font-family:'Geist Mono';font-size:10px;color:#9A8F76;margin-top:3px;">default</div></div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:16px;"><div style="display:flex;gap:6px;margin-bottom:12px;"><span style="flex:1;height:32px;border-radius:7px;background:#1E3A5F;"></span><span style="flex:1;height:32px;border-radius:7px;background:#5BA8E5;"></span></div><div style="font-family:'Geist';font-size:13px;font-weight:600;">Azul océano</div><div style="font-family:'Geist Mono';font-size:10px;color:#9A8F76;margin-top:3px;">#1E3A5F · #5BA8E5</div></div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:16px;"><div style="display:flex;gap:6px;margin-bottom:12px;"><span style="flex:1;height:32px;border-radius:7px;background:#6E3A28;"></span><span style="flex:1;height:32px;border-radius:7px;background:#E08A5A;"></span></div><div style="font-family:'Geist';font-size:13px;font-weight:600;">Terracota</div><div style="font-family:'Geist Mono';font-size:10px;color:#9A8F76;margin-top:3px;">#6E3A28 · #E08A5A</div></div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:16px;"><div style="display:flex;gap:6px;margin-bottom:12px;"><span style="flex:1;height:32px;border-radius:7px;background:#3E2E63;"></span><span style="flex:1;height:32px;border-radius:7px;background:#A98BE8;"></span></div><div style="font-family:'Geist';font-size:13px;font-weight:600;">Morado</div><div style="font-family:'Geist Mono';font-size:10px;color:#9A8F76;margin-top:3px;">#3E2E63 · #A98BE8</div></div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:16px;"><div style="display:flex;gap:6px;margin-bottom:12px;"><span style="flex:1;height:32px;border-radius:7px;background:#7A2E3E;"></span><span style="flex:1;height:32px;border-radius:7px;background:#E0617A;"></span></div><div style="font-family:'Geist';font-size:13px;font-weight:600;">Coral</div><div style="font-family:'Geist Mono';font-size:10px;color:#9A8F76;margin-top:3px;">#7A2E3E · #E0617A</div></div>
+  </div>
+
+  <!-- ░░ TIPOGRAFÍA ░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin:56px 0 22px;"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;">04 · Tipografía</span><span style="height:1px;flex:1;background:#D8CFB8;"></span></div>
+  <div style="display:flex;flex-direction:column;gap:2px;max-width:1080px;">
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:24px;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:46px;line-height:.9;">78.4 kg · 87%</span><div style="text-align:right;flex:none;"><div style="font-family:'Geist';font-size:13px;font-weight:600;">Big Shoulders Display</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">700–900 · cifras, KPIs, h1 de impacto</div></div></div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:24px;"><span style="font-family:'Inter Tight';font-weight:600;font-size:30px;letter-spacing:-.02em;">Buen día, Bruno.</span><div style="text-align:right;flex:none;"><div style="font-family:'Geist';font-size:13px;font-weight:600;">Inter Tight</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">400–600 · títulos de pantalla (sentence-case)</div></div></div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:24px;"><span style="font-family:'Geist';font-size:16px;">Body, botones y controles de UI.</span><div style="text-align:right;flex:none;"><div style="font-family:'Geist';font-size:13px;font-weight:600;">Geist</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">400–500 · cuerpo, UI</div></div></div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:24px;"><span style="font-family:'Geist Mono';font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;">Eyebrow · tags · data · 23/05 · 68.4kg</span><div style="text-align:right;flex:none;"><div style="font-family:'Geist';font-size:13px;font-weight:600;">Geist Mono</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">400–500 · eyebrows, tablas, breadcrumbs</div></div></div>
+  </div>
+  <p style="font-family:'Geist';font-size:12.5px;color:#9A8F76;max-width:1080px;margin:14px 0 0;line-height:1.55;">Regla: Big Shoulders es <strong style="color:#5C503F;">acento</strong> — solo cifras y h1 de impacto. Los títulos de pantalla van en Inter Tight, sentence-case, no en mayúsculas.</p>
+
+  <!-- ░░ COMPONENTES ░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin:56px 0 22px;"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;">05 · Componentes</span><span style="height:1px;flex:1;background:#D8CFB8;"></span></div>
+  <div style="background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:28px;max-width:1080px;display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start;">
+    <div><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Botones</div><div style="display:flex;gap:10px;flex-wrap:wrap;"><button style="font-family:'Geist';font-size:13px;font-weight:600;padding:11px 18px;border-radius:9px;border:none;background:#1A1714;color:#fff;">Acción neutral</button><button style="font-family:'Geist';font-size:13px;font-weight:600;padding:11px 18px;border-radius:9px;border:none;background:#1F4E3D;color:#fff;">Avance clave</button><button style="font-family:'Geist';font-size:13px;font-weight:500;padding:11px 18px;border-radius:9px;border:1px solid #D8CFB8;background:#fff;color:#5C503F;">Secundario</button></div><div style="font-family:'Geist Mono';font-size:10px;color:#9A8F76;margin-top:9px;">tinta = neutral · verde = avance · radio 9px</div></div>
+    <div><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Pills & tags</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><span style="display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono';font-size:11px;background:rgba(31,78,61,.07);color:#1F4E3D;padding:7px 13px;border-radius:100px;border:1px solid rgba(31,78,61,.18);"><span style="width:6px;height:6px;border-radius:50%;background:#1F4E3D;"></span>Eyebrow</span><span style="font-family:'Geist Mono';font-size:10px;background:rgba(31,78,61,.1);color:#1F4E3D;padding:4px 10px;border-radius:6px;">Tag</span><span style="font-family:'Geist Mono';font-size:9.5px;text-transform:uppercase;background:rgba(212,184,114,.22);color:#6B4D0F;padding:4px 10px;border-radius:100px;">Revisar</span></div></div>
+    <div><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Input</div><div style="background:#fff;border:1px solid #D8CFB8;border-radius:8px;padding:11px 14px;font-family:'Geist';font-size:14px;color:#9A8F76;width:200px;">Placeholder…</div><div style="font-family:'Geist Mono';font-size:10px;color:#9A8F76;margin-top:9px;">border #D8CFB8 · focus #1F4E3D</div></div>
+    <div><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Radios</div><div style="display:flex;gap:8px;align-items:flex-end;"><div style="width:44px;height:44px;background:#FBF7EC;border:1px solid #D8CFB8;border-radius:8px;"></div><div style="width:52px;height:52px;background:#FBF7EC;border:1px solid #D8CFB8;border-radius:16px;"></div><div style="width:36px;height:36px;background:#FBF7EC;border:1px solid #D8CFB8;border-radius:100px;"></div></div><div style="font-family:'Geist Mono';font-size:10px;color:#9A8F76;margin-top:9px;">8 controles · 14–16 cards · 100 pills</div></div>
+  </div>
+  <p style="font-family:'Geist';font-size:12.5px;color:#9A8F76;max-width:1080px;margin:14px 0 0;line-height:1.55;">Íconos: <strong style="color:#5C503F;">lucide</strong>, trazo 1.7, currentColor. Nunca glifos unicode ni emojis (excepto celebración en el portal del paciente).</p>
+
+  <!-- ░░ MOVIMIENTO ░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin:56px 0 22px;"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;">06 · Movimiento</span><span style="height:1px;flex:1;background:#D8CFB8;"></span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1080px;">
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:24px;">
+      <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:14px;">Principios</div>
+      <div style="font-family:'Geist';font-size:13.5px;color:#1A1714;line-height:1.9;">
+        · <strong>Entrada escalonada</strong> al cargar · stagger 0.07s<br>· <strong>Count-up</strong> en cifras clave · ~1.2s, ease-out cúbico<br>· <strong>Gráficos se dibujan</strong> · stroke-dashoffset<br>· <strong>Pulso</strong> sutil en alertas de riesgo<br>· <strong>Hover lift</strong> en cards (−3px)<br>· Nada que <strong>bloquee</strong>. Todo &lt;1.3s.
+      </div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid #E5DECE;font-family:'Geist';font-size:12px;color:#5C503F;line-height:1.6;">Celebración (rachas, logros 🎉) <strong>solo</strong> en el portal del paciente. La web del nutri es sobria.</div>
+    </div>
+    <div style="background:#14120E;border-radius:16px;padding:22px 24px;overflow:auto;">
+      <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6B6358;margin-bottom:14px;">Keyframes + count-up</div>
+      <pre style="margin:0;font-family:'Geist Mono',monospace;font-size:11px;line-height:1.7;color:#C9C2B4;white-space:pre-wrap;">@keyframes up { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+@keyframes draw { from{stroke-dashoffset:200} to{stroke-dashoffset:0} }
+@keyframes pulse { 50%{box-shadow:0 0 0 6px rgba(179,38,30,0)} }
+
+<span style="color:#7BC4A6;">// count-up con safety (rAF pausa en tab oculto)</span>
+animateTo(target, dur=1200){
+  const s=performance.now(), e=t=>1-(1-t)**3;
+  const tick=n=>{ const t=Math.min(1,(n-s)/dur);
+    set(Math.round(target*e(t)));
+    if(t&lt;1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  setTimeout(()=>set(target), dur+300); <span style="color:#7BC4A6;">// garantía</span>
+}</pre>
+      <div style="font-family:'Geist Mono';font-size:10.5px;color:#6B6358;margin-top:14px;line-height:1.6;">@media (prefers-reduced-motion): animation:none, opacity:1, mostrar valor final.</div>
+    </div>
+  </div>
+
+  <!-- ░░ REGLAS ░░ -->
+  <div style="margin-top:56px;max-width:1080px;background:#1A1714;border-radius:18px;padding:32px 36px;color:#EFE9DC;">
+    <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7BC4A6;margin-bottom:18px;">Reglas de oro</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;font-family:'Geist';font-size:13.5px;line-height:1.5;color:rgba(239,233,220,.82);">
+      <div>· Lienzo oscuro = fijo. Solo el acento se tunea.</div>
+      <div>· Acento = 2 tokens (deep + bright), todo se deriva.</div>
+      <div>· Big Shoulders solo para cifras y h1 de impacto.</div>
+      <div>· Botón tinta = neutral · verde = avance clave.</div>
+      <div>· Íconos lucide 1.7 · sin emojis (salvo portal).</div>
+      <div>· Castellano peruano neutro, sin voseo.</div>
+      <div>· Un foco por pantalla · un momento que brilla.</div>
+      <div>· Movimiento informa, no entretiene · nada bloquea.</div>
+    </div>
+  </div>
+
+</div>
+</x-dc>

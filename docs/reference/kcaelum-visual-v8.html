@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KCAELUM v8 — Op2 base + bold display headline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter+Tight:wght@300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5EFE4;
+  --cream-soft: #FBF7EC;
+  --cream-white: #FFFFFF;
+  --ink: #1A1714;
+  --ink-muted: #5C503F;
+  --ink-faint: #9A8F76;
+  --border: #E5DECE;
+  --accent: #1F4E3D;
+  --accent-bright: #2A6B53;
+
+  --display: 'Big Shoulders Display', sans-serif;
+  --sans: 'Inter Tight', sans-serif;
+  --body: 'Geist', sans-serif;
+  --mono: 'Geist Mono', monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--body);
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01' on;
+}
+::selection { background: var(--accent); color: var(--cream); }
+
+/* ─────────── NAV (sutil, cream) ─────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  padding: 18px 32px;
+  display: flex; justify-content: space-between; align-items: center;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(245,239,228, 0.7);
+  border-bottom: 1px solid rgba(229,222,206,0.6);
+  z-index: 100;
+}
+.logo {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.nav-links { display: flex; gap: 30px; list-style: none; }
+.nav-links a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  font-family: var(--body);
+  padding: 9px 18px;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--accent); }
+
+/* ─────────── HERO (cream, Opción 2 base) ─────────── */
+.hero {
+  min-height: 100vh;
+  padding: 110px 48px 60px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.hero-inner {
+  max-width: 1500px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* eyebrow pill */
+.pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  background: rgba(31,78,61,0.07);
+  color: var(--accent);
+  padding: 7px 14px;
+  border-radius: 100px;
+  border: 1px solid rgba(31,78,61,0.18);
+  margin-bottom: 28px;
+}
+.pill .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+/* HEADLINE: Big Shoulders Display bold caps — pero a escala razonable (no screen-filling) */
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(56px, 7.5vw, 108px);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 26px;
+  text-transform: uppercase;
+}
+.hero h1 .light {
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.hero h1 .accent {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.hero-sub {
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  max-width: 480px;
+  margin-bottom: 36px;
+  letter-spacing: -0.005em;
+}
+
+.hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 13px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+.btn-p {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+.btn-p:hover { background: var(--accent); border-color: var(--accent); }
+.btn-s {
+  background: var(--cream-white);
+  color: var(--ink);
+  border-color: var(--border);
+}
+.btn-s:hover { border-color: var(--ink); }
+
+.hero-meta {
+  margin-top: 28px;
+  display: flex; gap: 22px; flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.hero-meta .check { color: var(--accent); }
+
+/* PREVIEW CARD (cream, dashboard como Op2) */
+.preview {
+  background: var(--cream-white);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 60px -12px rgba(26,23,20,0.15);
+}
+.pv-bar {
+  background: var(--cream-soft);
+  padding: 10px 14px;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.pv-bar .pv-dot { width: 11px; height: 11px; border-radius: 50%; }
+.pv-bar .r { background: #ff5f57; }
+.pv-bar .y { background: #ffbd2e; }
+.pv-bar .g { background: #28ca42; }
+.pv-bar .url {
+  flex: 1; text-align: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+.pv-body { padding: 24px 26px 26px; }
+.pv-eye {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 8px;
+}
+.pv-h {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 20px;
+  color: var(--ink);
+}
+.pv-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.pv-stat {
+  background: var(--cream-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.pv-stat-l {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 5px;
+}
+.pv-stat-v {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.pv-stat-d {
+  font-size: 9px;
+  color: var(--accent);
+  margin-top: 3px;
+}
+.pv-table {
+  width: 100%;
+  background: var(--cream-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  border-collapse: separate; border-spacing: 0;
+  overflow: hidden;
+  font-size: 11px;
+}
+.pv-table th {
+  text-align: left; padding: 9px 12px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
+}
+.pv-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #F0EBDA;
+  color: var(--ink);
+}
+.pv-table tr:last-child td { border-bottom: none; }
+.pv-table td.mono { font-family: var(--mono); font-size: 10px; color: var(--ink-muted); }
+.pill-sm {
+  display: inline-block; padding: 2px 8px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 100px;
+  background: rgba(31,78,61,0.1); color: var(--accent);
+  font-weight: 500;
+}
+.pill-sm.warn {
+  background: rgba(140,107,60,0.18); color: #6e5018;
+}
+
+/* ─────────── MARQUEE (de Op3 — pero en cream, sutil) ─────────── */
+.marquee {
+  padding: 16px 0;
+  overflow: hidden;
+  background: var(--ink);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.marquee-track {
+  display: inline-flex;
+  animation: scroll 40s linear infinite;
+  white-space: nowrap;
+  gap: 56px;
+}
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-item {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(239,233,220,0.55);
+  display: inline-flex;
+  align-items: center;
+  gap: 56px;
+}
+.marquee-item::after {
+  content: '/';
+  color: var(--accent-bright);
+  font-weight: 500;
+}
+
+/* ─────────── FEATURES (cream, opcional para mostrar) ─────────── */
+.features {
+  background: var(--cream-soft);
+  color: var(--ink);
+  padding: 100px 48px;
+}
+.features-inner { max-width: 1500px; margin: 0 auto; }
+.features-head {
+  display: flex; justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 56px;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.features-head h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(40px, 5vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  max-width: 700px;
+  color: var(--ink);
+}
+.features-head h2 .light {
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.features-head .pill {
+  margin: 0;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 14px;
+}
+.feat {
+  background: var(--cream-white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  display: flex; flex-direction: column;
+}
+.feat-big {
+  grid-row: span 2;
+  background: linear-gradient(170deg, var(--cream-white) 0%, var(--cream-soft) 100%);
+  position: relative; overflow: hidden;
+}
+.feat-eye {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.feat h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.feat-big h3 { font-size: 32px; }
+.feat p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  max-width: 440px;
+  flex: 1;
+}
+
+.feat-num {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 76px;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.05em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+.feat-num .unit {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 26px;
+  color: var(--ink-muted);
+  letter-spacing: 0;
+  text-transform: lowercase;
+}
+
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 50px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .feat-big { grid-row: auto; }
+}
+@media (max-width: 640px) {
+  nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 20px 60px; }
+  .features { padding: 80px 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Kcaelum</div>
+  <ul class="nav-links">
+    <li><a href="#">Producto</a></li>
+    <li><a href="#">Agentes IA</a></li>
+    <li><a href="#">Precios</a></li>
+    <li><a href="#">Iniciar sesión</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Empezar gratis →</a>
+</nav>
+
+<!-- ═══════════ HERO CREAM (Opción 2 base) ═══════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="copy">
+      <div class="pill"><span class="dot"></span> Nuevo · 4 agentes IA</div>
+      <h1>
+        Tu consulta<br>
+        nutricional,<br>
+        <span class="accent">amplificada.</span>
+      </h1>
+      <p class="hero-sub">
+        Pacientes, planes clínicos generados con IA y agentes que conversan con tus
+        pacientes por WhatsApp. Todo en un solo lugar, hecho en Perú.
+      </p>
+      <div class="hero-ctas">
+        <a href="#" class="btn btn-p">Empezar gratis →</a>
+        <a href="#" class="btn btn-s">Ver demo en vivo</a>
+      </div>
+      <div class="hero-meta">
+        <span><span class="check">✓</span> Trial 14 días</span>
+        <span><span class="check">✓</span> Sin tarjeta</span>
+        <span><span class="check">✓</span> Yape · Plin · Culqi</span>
+      </div>
+    </div>
+
+    <div class="preview">
+      <div class="pv-bar">
+        <span class="pv-dot r"></span>
+        <span class="pv-dot y"></span>
+        <span class="pv-dot g"></span>
+        <span class="url">nutricion.kcaelum.com / dashboard</span>
+      </div>
+      <div class="pv-body">
+        <div class="pv-eye">Resumen · 19 jun 2026</div>
+        <h3 class="pv-h">Buen día, Bruno.</h3>
+        <div class="pv-stats">
+          <div class="pv-stat">
+            <div class="pv-stat-l">Pacientes</div>
+            <div class="pv-stat-v">42</div>
+            <div class="pv-stat-d">+3 esta sem.</div>
+          </div>
+          <div class="pv-stat">
+            <div class="pv-stat-l">Adherencia</div>
+            <div class="pv-stat-v">87%</div>
+            <div class="pv-stat-d">+4 pts</div>
+          </div>
+          <div class="pv-stat">
+            <div class="pv-stat-l">Mes</div>
+            <div class="pv-stat-v">S/4 158</div>
+            <div class="pv-stat-d">+12%</div>
+          </div>
+        </div>
+        <table class="pv-table">
+          <thead>
+            <tr><th>Paciente</th><th>Última med.</th><th>Adher.</th><th>Estado</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Milagros Giglio</strong></td><td class="mono">23/05 · 68.4kg</td><td class="mono">94%</td><td><span class="pill-sm">En plan</span></td></tr>
+            <tr><td><strong>Joaquín Camborda</strong></td><td class="mono">22/05 · 77.2kg</td><td class="mono">88%</td><td><span class="pill-sm">En plan</span></td></tr>
+            <tr><td><strong>Mariana Vega</strong></td><td class="mono">20/05 · 61.0kg</td><td class="mono">73%</td><td><span class="pill-sm warn">Revisar</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ MARQUEE (el detalle rescatado de Op3) ═══════════ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Plan clínico en 30s</span>
+    <span class="marquee-item">WhatsApp Cloud API</span>
+    <span class="marquee-item">Antropometría ISAK</span>
+    <span class="marquee-item">220+ alimentos peruanos</span>
+    <span class="marquee-item">Yape · Plin · Culqi</span>
+    <span class="marquee-item">4 agentes IA</span>
+    <span class="marquee-item">Plan clínico en 30s</span>
+    <span class="marquee-item">WhatsApp Cloud API</span>
+    <span class="marquee-item">Antropometría ISAK</span>
+    <span class="marquee-item">220+ alimentos peruanos</span>
+    <span class="marquee-item">Yape · Plin · Culqi</span>
+    <span class="marquee-item">4 agentes IA</span>
+  </div>
+</div>
+
+<!-- ═══════════ FEATURES (cream) ═══════════ -->
+<section class="features">
+  <div class="features-inner">
+    <div class="features-head">
+      <div class="pill">Tres piezas que cambian todo</div>
+      <h2>Lo que tu consulta no tenía <span class="light">hasta hoy.</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feat feat-big">
+        <div class="feat-eye">01 · Coach por WhatsApp</div>
+        <h3>Tus agentes hablan con tus pacientes mientras tú haces consulta.</h3>
+        <p>
+          Onboarding, registro de comidas, recordatorios y dudas — todo conversacional,
+          todo registrado en tu dashboard. Tú decides los ajustes, los agentes los ejecutan.
+        </p>
+      </div>
+      <div class="feat">
+        <div class="feat-eye">02 · Plan clínico</div>
+        <div class="feat-num">30<span class="unit">s</span></div>
+        <h3>Planes generados con tu criterio.</h3>
+        <p>
+          Antropometría, macros, intercambios y porciones reales — con alimentos peruanos.
+        </p>
+      </div>
+      <div class="feat">
+        <div class="feat-eye">03 · Cobros locales</div>
+        <div class="feat-num">3</div>
+        <h3>Yape, Plin y Culqi en un clic.</h3>
+        <p>
+          Vende packs y cobra con los métodos que tus pacientes ya usan.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

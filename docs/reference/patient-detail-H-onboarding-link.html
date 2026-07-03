@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Onboarding del paciente · link compartible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5EFE4;
+  --bg-elevated: #FFFFFF;
+  --bg-soft: #FBF7EC;
+  --fg: #1A1714;
+  --fg-muted: #5C503F;
+  --fg-faint: #9A8F76;
+  --border: #E5DECE;
+  --border-strong: #D8CFB8;
+  --accent: #1F4E3D;
+  --accent-bright: #2A6B53;
+  --accent-glow: rgba(31, 78, 61, 0.10);
+  --warn: #D4B872;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter Tight', sans-serif;
+  background: var(--bg); color: var(--fg);
+  min-height: 100vh; padding: 32px;
+}
+.display, h1, h2 { font-family: 'Big Shoulders Display', sans-serif; letter-spacing: -0.02em; line-height: 1; font-weight: 800; }
+button { font-family: 'Geist', sans-serif; }
+
+.page-title {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--fg-faint); margin-bottom: 8px;
+  text-align: center;
+}
+.page-h {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800; font-size: 36px; line-height: 1;
+  letter-spacing: -0.02em; text-align: center;
+  margin-bottom: 32px;
+}
+
+/* Split layout */
+.split {
+  display: grid; grid-template-columns: 1fr 460px;
+  gap: 32px; max-width: 1400px; margin: 0 auto;
+  align-items: start;
+}
+
+/* ==== VISTA NUTRI (LEFT) ==== */
+.nutri-side {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 32px;
+}
+.side-eyebrow {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.16em;
+  color: var(--accent); margin-bottom: 12px;
+}
+.side-h {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800; font-size: 32px; line-height: 1;
+  letter-spacing: -0.02em; margin-bottom: 8px;
+}
+.side-sub {
+  font-family: 'Inter Tight', sans-serif; font-size: 14px;
+  color: var(--fg-muted); line-height: 1.55;
+}
+
+.preset-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  margin-top: 24px;
+}
+.preset {
+  background: var(--bg-soft); border: 1px solid var(--border);
+  padding: 14px 16px; border-radius: 10px; cursor: pointer;
+}
+.preset.active { background: var(--accent-glow); border-color: var(--accent); }
+.preset-name {
+  font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 600;
+  color: var(--fg); margin-bottom: 4px;
+}
+.preset-meta {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  color: var(--fg-faint); line-height: 1.4;
+}
+
+.toggle-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 0; border-bottom: 1px dashed var(--border);
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle-label {
+  font-family: 'Geist', sans-serif; font-size: 13px;
+  color: var(--fg);
+}
+.toggle-meta {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  color: var(--fg-faint); margin-top: 2px;
+}
+.switch {
+  width: 36px; height: 20px; background: var(--border-strong);
+  border-radius: 10px; position: relative; cursor: pointer;
+  transition: background 0.2s;
+}
+.switch::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: white; transition: left 0.2s;
+}
+.switch.on { background: var(--accent); }
+.switch.on::after { left: 18px; }
+
+.link-box {
+  margin-top: 24px;
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.link-url {
+  font-family: 'Geist Mono', monospace; font-size: 12px;
+  color: var(--fg); flex: 1; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.link-copy {
+  font-family: 'Geist', sans-serif; font-size: 11px;
+  background: var(--accent); color: white; padding: 6px 12px;
+  border-radius: 6px; border: none; cursor: pointer; font-weight: 500;
+}
+
+.share-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  margin-top: 16px;
+}
+.share-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 14px 8px; background: var(--bg-soft);
+  border: 1px solid var(--border); border-radius: 10px;
+  cursor: pointer; transition: all 0.15s;
+}
+.share-btn:hover { border-color: var(--accent); }
+.share-icon { font-family: 'Geist Mono', monospace; font-size: 16px; color: var(--fg-muted); }
+.share-name { font-family: 'Geist', sans-serif; font-size: 11px; font-weight: 500; color: var(--fg); }
+
+.status-card {
+  margin-top: 24px;
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: 10px; padding: 18px 20px;
+}
+.status-eyebrow {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--fg-faint); margin-bottom: 10px;
+}
+.status-title {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800; font-size: 22px; line-height: 1; letter-spacing: -0.01em;
+}
+.status-meta {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  color: var(--fg-muted); margin-top: 8px;
+}
+
+.progress-bar {
+  height: 6px; background: var(--border-strong); border-radius: 3px;
+  margin-top: 12px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: var(--accent); width: 71%;
+  border-radius: 3px;
+}
+
+/* ==== VISTA PACIENTE (RIGHT) — MOBILE MOCKUP ==== */
+.phone-frame {
+  background: #1A1714; border-radius: 36px; padding: 14px;
+  box-shadow: 0 24px 60px rgba(26, 23, 20, 0.25);
+}
+.phone-screen {
+  background: var(--bg); border-radius: 26px;
+  overflow: hidden; height: 720px;
+  display: flex; flex-direction: column;
+}
+
+.p-header {
+  padding: 20px 24px 14px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+.p-brand {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 900; font-size: 14px; letter-spacing: 0.08em;
+  color: var(--fg);
+}
+.p-progress {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  color: var(--fg-faint); margin-top: 8px;
+}
+.p-bar {
+  height: 4px; background: var(--border); border-radius: 2px;
+  margin-top: 6px; overflow: hidden;
+}
+.p-bar-fill {
+  height: 100%; background: var(--accent); width: 43%;
+}
+
+.p-body {
+  padding: 24px 24px 100px;
+  flex: 1; overflow-y: auto;
+}
+.p-step-label {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--accent); margin-bottom: 8px;
+}
+.p-h {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800; font-size: 26px; line-height: 1.05;
+  letter-spacing: -0.02em; margin-bottom: 6px;
+}
+.p-sub {
+  font-family: 'Inter Tight', sans-serif; font-size: 13px;
+  color: var(--fg-muted); line-height: 1.5; margin-bottom: 24px;
+}
+
+.p-field { margin-bottom: 20px; }
+.p-label {
+  font-family: 'Geist', sans-serif; font-size: 12px;
+  font-weight: 500; color: var(--fg); margin-bottom: 8px;
+  display: block;
+}
+.p-input {
+  width: 100%; font-family: 'Geist', sans-serif; font-size: 14px;
+  padding: 11px 13px; border: 1px solid var(--border-strong);
+  border-radius: 8px; background: var(--bg-elevated); color: var(--fg);
+}
+
+.p-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.p-chip {
+  font-family: 'Geist', sans-serif; font-size: 12px;
+  padding: 7px 12px; border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated); color: var(--fg-muted);
+}
+.p-chip.on { background: var(--accent); color: white; border-color: var(--accent); }
+
+.p-radio-list { display: flex; flex-direction: column; gap: 6px; }
+.p-radio {
+  display: grid; grid-template-columns: auto 1fr;
+  gap: 12px; align-items: center;
+  padding: 11px 13px; border: 1px solid var(--border-strong);
+  border-radius: 8px; background: var(--bg-elevated);
+}
+.p-radio.on { background: var(--accent-glow); border-color: var(--accent); }
+.p-radio-dot {
+  width: 16px; height: 16px; border: 1.5px solid var(--border-strong);
+  border-radius: 50%; position: relative;
+}
+.p-radio.on .p-radio-dot { border-color: var(--accent); }
+.p-radio.on .p-radio-dot::after {
+  content: ''; position: absolute; inset: 3px;
+  background: var(--accent); border-radius: 50%;
+}
+.p-radio-text {
+  font-family: 'Geist', sans-serif; font-size: 13px; color: var(--fg);
+}
+
+.p-footer {
+  position: absolute; bottom: 14px; left: 14px; right: 14px;
+  padding: 14px 24px;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border);
+  display: flex; gap: 8px;
+  border-radius: 0 0 26px 26px;
+}
+.p-btn-back {
+  font-family: 'Geist', sans-serif; font-size: 13px;
+  padding: 12px 18px; border-radius: 8px;
+  border: 1px solid var(--border-strong); background: var(--bg-elevated);
+  color: var(--fg-muted); cursor: pointer; font-weight: 500;
+}
+.p-btn-next {
+  flex: 1; font-family: 'Geist', sans-serif; font-size: 14px;
+  padding: 12px 18px; border-radius: 8px;
+  background: var(--accent); color: white; border: none;
+  font-weight: 600; cursor: pointer;
+}
+
+.annotation {
+  position: fixed; right: 24px; bottom: 24px;
+  background: var(--fg); color: var(--bg);
+  padding: 18px 20px; border-radius: 10px;
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  max-width: 290px; line-height: 1.55; z-index: 20;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.annotation strong { font-family: 'Geist', sans-serif; font-size: 12px; display: block; margin-bottom: 8px; color: #7BC4A6; letter-spacing: 0.05em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="annotation">
+    <strong>H · Onboarding del paciente</strong>
+    Izquierda: vista del nutri (configura el link). Derecha: vista del paciente (cuestionario móvil multi-step).
+  </div>
+
+  <div class="page-title">Vista del nutri ←→ Vista del paciente</div>
+  <h1 class="page-h">Onboarding compartible</h1>
+
+  <div class="split">
+    <!-- VISTA NUTRI -->
+    <section class="nutri-side">
+      <div class="side-eyebrow">Configurar onboarding</div>
+      <h2 class="side-h">Compartir cuestionario con Bruno</h2>
+      <p class="side-sub">El paciente recibe un link, llena los datos a su ritmo, y todo queda precargado en su ficha cuando termina.</p>
+
+      <div style="margin-top: 28px;">
+        <div style="font-family: 'Geist Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--fg-faint); margin-bottom: 12px;">Tipo de cuestionario</div>
+        <div class="preset-row">
+          <div class="preset active">
+            <div class="preset-name">Onboarding básico</div>
+            <div class="preset-meta">datos personales · antecedentes · objetivo · 7 pasos · ~8 min</div>
+          </div>
+          <div class="preset">
+            <div class="preset-name">Onboarding + anamnesis</div>
+            <div class="preset-meta">incluye 24h recall y frecuencia de consumo · 12 pasos · ~15 min</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px;">
+        <div style="font-family: 'Geist Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--fg-faint); margin-bottom: 8px;">Secciones a incluir</div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">Mediciones básicas</div>
+            <div class="toggle-meta">peso · altura · cintura (lo que el paciente pueda)</div>
+          </div>
+          <div class="switch on"></div>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">Antecedentes patológicos</div>
+            <div class="toggle-meta">diagnósticos, cirugías, medicación</div>
+          </div>
+          <div class="switch on"></div>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">Hábitos y estilo de vida</div>
+            <div class="toggle-meta">sueño, actividad, alcohol, tabaco, agua</div>
+          </div>
+          <div class="switch on"></div>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">Preferencias alimentarias</div>
+            <div class="toggle-meta">alergias, intolerancias, gustos, religión</div>
+          </div>
+          <div class="switch on"></div>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">Foto de perfil</div>
+            <div class="toggle-meta">opcional · paciente sube desde galería</div>
+          </div>
+          <div class="switch"></div>
+        </div>
+      </div>
+
+      <div class="link-box">
+        <span class="link-url">nutricion.kcaelum.com/p/bruno-chavez/onb-x7k3p9</span>
+        <button class="link-copy">Copiar</button>
+      </div>
+
+      <div class="share-row">
+        <div class="share-btn">
+          <span class="share-icon">⌶</span>
+          <span class="share-name">WhatsApp</span>
+        </div>
+        <div class="share-btn">
+          <span class="share-icon">@</span>
+          <span class="share-name">Email</span>
+        </div>
+        <div class="share-btn">
+          <span class="share-icon">◰</span>
+          <span class="share-name">QR</span>
+        </div>
+      </div>
+
+      <div class="status-card">
+        <div class="status-eyebrow">Estado · enviado hace 2 días</div>
+        <div class="status-title">5 de 7 pasos completados</div>
+        <div class="status-meta">última actividad: hoy 09:14 · pendiente: preferencias alimentarias, anamnesis</div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- VISTA PACIENTE -->
+    <section>
+      <div class="phone-frame">
+        <div class="phone-screen" style="position: relative;">
+          <div class="p-header">
+            <div class="p-brand">KCAELUM · NUTRICIÓN</div>
+            <div class="p-progress">Paso 3 de 7 · Hábitos y estilo de vida</div>
+            <div class="p-bar"><div class="p-bar-fill"></div></div>
+          </div>
+
+          <div class="p-body">
+            <div class="p-step-label">Paso 3</div>
+            <h3 class="p-h">Cuéntame sobre tu día a día</h3>
+            <p class="p-sub">Esto me ayuda a entender cómo organizar tu plan sin chocar con tu rutina.</p>
+
+            <div class="p-field">
+              <label class="p-label">¿Cuántas horas duermes en promedio?</label>
+              <div class="p-chips">
+                <span class="p-chip">< 5</span>
+                <span class="p-chip">5–6</span>
+                <span class="p-chip on">7–8</span>
+                <span class="p-chip">> 8</span>
+              </div>
+            </div>
+
+            <div class="p-field">
+              <label class="p-label">¿Haces actividad física?</label>
+              <div class="p-radio-list">
+                <div class="p-radio">
+                  <span class="p-radio-dot"></span>
+                  <span class="p-radio-text">Sedentario · trabajo de oficina</span>
+                </div>
+                <div class="p-radio on">
+                  <span class="p-radio-dot"></span>
+                  <span class="p-radio-text">3–5 veces por semana · 1h moderado</span>
+                </div>
+                <div class="p-radio">
+                  <span class="p-radio-dot"></span>
+                  <span class="p-radio-text">Diariamente · alta intensidad</span>
+                </div>
+                <div class="p-radio">
+                  <span class="p-radio-dot"></span>
+                  <span class="p-radio-text">Soy deportista de competencia</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-field">
+              <label class="p-label">¿Cuánta agua tomas al día? (vasos)</label>
+              <input class="p-input" type="text" value="6 vasos aprox.">
+            </div>
+          </div>
+
+          <div class="p-footer">
+            <button class="p-btn-back">←</button>
+            <button class="p-btn-next">Continuar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

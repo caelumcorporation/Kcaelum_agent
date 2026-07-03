@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter+Tight:wght@300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  @keyframes kc-pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .card{transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;}
+  .card:hover{transform:translateY(-3px);border-color:#1F4E3D;box-shadow:0 14px 30px -16px rgba(26,23,20,.3);}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F5EFE4;color:#1A1714;font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:'ss01' on;padding:52px 60px 96px;">
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:52px;">
+    <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:-.01em;">Kcaelum</span>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9A8F76;">Workflow consulta v2 · spec visual</span>
+  </div>
+
+  <div style="max-width:1080px;">
+    <div style="display:inline-flex;align-items:center;gap:10px;font-family:'Geist Mono',monospace;font-size:11px;background:rgba(31,78,61,.07);color:#1F4E3D;padding:7px 14px;border-radius:100px;border:1px solid rgba(31,78,61,.18);margin-bottom:26px;"><span style="width:6px;height:6px;border-radius:50%;background:#1F4E3D;box-shadow:0 0 6px #1F4E3D;animation:kc-pulse 2s ease-in-out infinite;"></span>7 piezas · 31 estados</div>
+    <h1 style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(48px,6.5vw,88px);line-height:.88;letter-spacing:-.025em;text-transform:uppercase;margin:0;">Workflow de<br><span style="color:#1F4E3D;">consulta v2</span></h1>
+    <p style="font-family:'Inter Tight',sans-serif;font-size:18px;line-height:1.55;color:#5C503F;max-width:660px;margin:24px 0 0;">Mejoras al workflow de consulta del nutricionista, sobre el sistema visual v8 locked. Cada pieza trae sus estados como artboards. Haz clic para abrir.</p>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:14px;margin:52px 0 20px;max-width:1080px;"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;">Durante la consulta</span><span style="height:1px;flex:1;background:#D8CFB8;"></span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1080px;">
+    <a class="card" href="Workflow%20v2%20-%201%20Timer%20flotante.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:24px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#1F4E3D;margin-bottom:10px;">01 · 5 estados</div><div style="font-family:'Inter Tight';font-weight:600;font-size:20px;">Timer flotante →</div><div style="font-family:'Geist';font-size:13px;color:#5C503F;margin-top:8px;line-height:1.5;">Cronómetro persistente en el sidebar. Verde · ámbar · rojo por duración.</div></a>
+    <a class="card" href="Workflow%20v2%20-%202%20Notas%20flotantes.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:24px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#1F4E3D;margin-bottom:10px;">02 · 8 estados</div><div style="font-family:'Inter Tight';font-weight:600;font-size:20px;">Panel de notas · 3 tabs →</div><div style="font-family:'Geist';font-size:13px;color:#5C503F;margin-top:8px;line-height:1.5;">Esta consulta · anteriores · cuestionarios. Autoguardado.</div></a>
+    <a class="card" href="Workflow%20v2%20-%205%20Alertas%20contextuales.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:24px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#1F4E3D;margin-bottom:10px;">05 · 5 estados</div><div style="font-family:'Inter Tight';font-weight:600;font-size:20px;">Alertas contextuales →</div><div style="font-family:'Geist';font-size:13px;color:#5C503F;margin-top:8px;line-height:1.5;">Info · atención · crítico. Banner bajo el stepper, apilable.</div></a>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:14px;margin:48px 0 20px;max-width:1080px;"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;">Paso 1 · Anamnesis adaptativa</span><span style="height:1px;flex:1;background:#D8CFB8;"></span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1080px;">
+    <a class="card" href="Workflow%20v2%20-%203%20Anamnesis%20Primera.dc.html" style="text-decoration:none;color:inherit;background:#1F4E3D;border:1px solid #1F4E3D;border-radius:16px;padding:24px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:10px;">03 · 4 estados</div><div style="font-family:'Inter Tight';font-weight:600;font-size:20px;color:#fff;">Anamnesis · Primera →</div><div style="font-family:'Geist';font-size:13px;color:rgba(255,255,255,.8);margin-top:8px;line-height:1.5;">Historia médica, antecedentes, hábitos. Pre-llenado desde cuestionario.</div></a>
+    <a class="card" href="Workflow%20v2%20-%204%20Anamnesis%20Seguimiento.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:24px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#1F4E3D;margin-bottom:10px;">04 · 3 estados</div><div style="font-family:'Inter Tight';font-weight:600;font-size:20px;">Anamnesis · Seguimiento →</div><div style="font-family:'Geist';font-size:13px;color:#5C503F;margin-top:8px;line-height:1.5;">Relato, síntomas, cumplimiento. Copia la anamnesis anterior.</div></a>
+    <a class="card" href="Workflow%20v2%20-%207%20Sidebar%20colapsable.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:24px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#1F4E3D;margin-bottom:10px;">07 · 3 estados</div><div style="font-family:'Inter Tight';font-weight:600;font-size:20px;">Sidebar colapsable →</div><div style="font-family:'Geist';font-size:13px;color:#5C503F;margin-top:8px;line-height:1.5;">Expandido ↔ riel de íconos. ⌘\ · el timer se adapta.</div></a>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:14px;margin:48px 0 20px;max-width:1080px;"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;">Portal del paciente · oscuro</span><span style="height:1px;flex:1;background:#D8CFB8;"></span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1080px;">
+    <a class="card" href="Workflow%20v2%20-%206%20Mi%20historial%20paciente.dc.html" style="text-decoration:none;color:inherit;background:#14120E;border:1px solid #221F18;border-radius:16px;padding:24px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#4FB58C;margin-bottom:10px;">06 · 3 estados · mobile</div><div style="font-family:'Inter Tight';font-weight:600;font-size:20px;color:#EFE9DC;">Mi historial →</div><div style="font-family:'Geist';font-size:13px;color:rgba(239,233,220,.75);margin-top:8px;line-height:1.5;">Evolución cronológica del paciente: consultas, mediciones, planes, reportes.</div></a>
+  </div>
+
+  <div style="max-width:1080px;margin-top:40px;font-family:'Geist Mono',monospace;font-size:11px;color:#9A8F76;line-height:1.7;">Sistema visual v8 LOCKED · cream #F5EFE4 · verde botánico #1F4E3D · Big Shoulders + Inter Tight + Geist + Geist Mono. Datos peruanos · castellano neutro sin voseo. Cada artboard es la spec visual para implementación pixel-perfect.</div>
+
+</div>
+</x-dc>
+</body>
+</html>

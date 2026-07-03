@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>KCAELUM · Antropometría Lote 3 v4 — semántica de flechas + acento único + sticky</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter+Tight:wght@300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F5EFE4; --cream-soft:#FBF7EC; --cream-white:#FFFFFF;
+    --ink:#1A1714; --ink-muted:#5C503F; --ink-faint:#9A8F76;
+    --border:#E5DECE;
+    --accent:#1F4E3D; --accent-bright:#2A6B53; --accent-glow:rgba(31,78,61,.22);
+    --warn:#B08D2E; --warn-bg:#FFFBEA;
+    --ok:#1F4E3D; --err:#B3261E; --info:#1F6F7E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Geist',ui-sans-serif,system-ui;background:var(--cream);color:var(--ink);font-size:14px;line-height:1.5}
+  ::selection{background:var(--accent);color:#fff}
+  .mono{font-family:'Geist Mono',monospace}
+  .eyebrow{font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+
+  .topbar{background:#fff;border-bottom:1px solid var(--border);padding:14px 28px;display:flex;justify-content:space-between;align-items:center}
+  .topbar .logo{font-family:'Big Shoulders Display';font-weight:800;font-size:22px;letter-spacing:-.02em}
+  .topbar .sub{font-family:'Geist Mono';font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.14em}
+  .topbar .role{font-family:'Geist Mono';font-size:11px;color:var(--ink-muted)}
+
+  .layout{display:grid;grid-template-columns:280px 1fr;gap:24px;padding:24px 28px;max-width:1500px;margin:0 auto}
+  @media (max-width:1024px){.layout{grid-template-columns:1fr}}
+
+  .pat-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px}
+  .pat-card .avatar{width:60px;height:60px;border-radius:18px;background:linear-gradient(150deg,#1F4E3D,#2A6B53);color:#fff;display:grid;place-items:center;font-family:'Big Shoulders Display';font-weight:800;font-size:22px;margin:0 auto;box-shadow:0 8px 20px -6px rgba(31,78,61,.5)}
+  .pat-card h2{font-family:'Inter Tight';font-weight:600;font-size:18px;margin-top:10px;text-align:center;letter-spacing:-.02em}
+  .pat-card .badges{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:8px}
+  .pat-card .badge{font-family:'Geist Mono';font-size:9.5px;border:1px solid var(--border);background:var(--cream-soft);padding:3px 7px;border-radius:6px;color:var(--ink-muted)}
+  .pat-card .phone{font-family:'Geist Mono';font-size:10.5px;color:var(--ink-faint);text-align:center;margin-top:6px}
+
+  .tabs{display:flex;gap:18px;border-bottom:1px solid var(--border);padding:0 4px;margin-bottom:18px;flex-wrap:wrap}
+  .tabs .tab{padding:10px 4px;font-size:14px;color:var(--ink-muted);cursor:pointer;position:relative}
+  .tabs .tab.active{color:var(--ink);font-weight:500}
+  .tabs .tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);border-radius:1px}
+
+  .card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:18px}
+  .card h3{font-family:'Inter Tight';font-weight:600;font-size:18px;letter-spacing:-.02em;margin-bottom:4px}
+  .card .sub{font-size:12.5px;color:var(--ink-muted);margin-bottom:12px}
+  .row-between{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+
+  /* ===== TOOLBAR ===== */
+  .toolbar{
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    padding:12px 16px;background:var(--cream-soft);border:1px solid var(--border);border-radius:12px;margin-bottom:14px
+  }
+  .toolbar .left{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .toolbar .right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .toolbar .seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+  .toolbar .seg button{padding:7px 14px;background:transparent;border:none;font-size:12.5px;color:var(--ink-muted);cursor:pointer;font-family:'Geist'}
+  .toolbar .seg button.active{background:var(--ink);color:#fff;font-weight:500}
+  .toolbar .seg button:not(.active):hover{background:var(--cream-soft)}
+  .toolbar .meta{font-family:'Geist Mono';font-size:11px;color:var(--ink-muted)}
+  .toolbar .unlock-btn{
+    display:inline-flex;gap:6px;align-items:center;padding:7px 14px;border-radius:8px;border:1px solid var(--border);
+    background:#fff;cursor:pointer;font-size:12.5px;color:var(--ink-muted);font-family:'Geist';transition:.15s
+  }
+  .toolbar .unlock-btn:hover{border-color:var(--warn);color:var(--warn);background:var(--warn-bg)}
+  .toolbar .unlock-btn.active{background:var(--warn);color:#fff;border-color:var(--warn);font-weight:500}
+  .toolbar .unlock-btn.active::before{content:"🔓 "}
+  .toolbar .unlock-btn:not(.active)::before{content:"🔒 "}
+
+  /* ===== TABLA ===== */
+  .compare{width:100%;border-collapse:collapse;font-size:13.5px}
+  .compare th, .compare td{padding:0;border:none}
+  .compare thead th{font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;color:var(--ink-faint);text-transform:uppercase;font-weight:500;text-align:right;padding:10px 10px;border-bottom:1px solid var(--border);position:sticky;top:0;background:#fff;z-index:5}
+  .compare thead th:first-child{text-align:left;width:42%}
+  .compare thead th.old{position:relative}
+  .compare thead th.old::after{content:"🔒";position:absolute;top:8px;right:2px;font-size:8px;opacity:.5}
+
+  /* SECTION HEADER (clickeable para colapsar) */
+  .compare .sec-head{cursor:pointer;background:var(--cream);transition:background .12s;border-bottom:1px solid var(--border)}
+  .compare .sec-head:hover{background:#EDE6D5}
+  .compare .sec-head td{
+    padding:14px 10px;
+    font-family:'Geist Mono';font-size:10.5px;letter-spacing:.12em;
+    color:var(--accent);text-transform:uppercase;font-weight:600
+  }
+  .compare .sec-head .sec-chev{display:inline-block;width:14px;color:var(--accent);font-size:10px;transition:transform .15s;margin-right:6px}
+  .compare .sec-head.open .sec-chev{transform:rotate(90deg)}
+  .compare .sec-head .count{font-family:'Geist Mono';font-size:9.5px;color:var(--ink-faint);font-weight:500;margin-left:8px;background:#fff;padding:2px 7px;border-radius:5px;border:1px solid var(--border);text-transform:none;letter-spacing:0}
+
+  /* ROW INDICADOR */
+  .compare .row{cursor:pointer;transition:background .12s}
+  .compare .row.hidden{display:none}
+  .compare .row:hover{background:var(--cream-soft)}
+  .compare .row td{padding:10px;border-bottom:1px solid var(--border);text-align:right;vertical-align:middle}
+  .compare .row td:not(:first-child){white-space:nowrap}
+  .compare .row td:first-child{text-align:left;padding-left:30px;white-space:normal}
+  .compare .row .chev{display:inline-block;width:14px;color:var(--ink-faint);font-size:10px;transition:transform .15s;margin-right:5px}
+  .compare .row.open .chev{transform:rotate(90deg);color:var(--accent)}
+  .compare .row.open td{background:var(--cream-soft);border-bottom:none}
+
+  .compare .label-text{color:var(--ink);display:inline-flex;align-items:center;gap:2px}
+  .compare .formula-mini{display:inline-block;font-family:'Geist Mono';font-size:9px;background:rgba(31,78,61,.08);color:var(--accent);padding:1px 5px;border-radius:4px;margin-left:5px;letter-spacing:0}
+
+  .compare .arrow{display:inline-block;font-size:10px;margin-right:3px}
+  .compare .arrow-up{color:var(--err)}
+  .compare .arrow-down{color:var(--ok)}
+  .compare .arrow-flat{color:var(--ink-faint)}
+  /* color por DESEABILIDAD clínica, no por dirección numérica */
+  .compare .arrow-good{color:var(--ok)}
+  .compare .arrow-bad{color:var(--err)}
+
+  /* VALOR */
+  .compare .val{
+    font-family:'Geist Mono';font-weight:500;color:var(--ink);
+    padding:3px 8px;border-radius:6px;border:1px solid transparent;
+    cursor:text;display:inline-block;min-width:42px;transition:.12s;text-align:right
+  }
+  .compare .val:hover{border-color:var(--accent);background:#fff;box-shadow:0 0 0 2px var(--accent-glow)}
+  .compare .val[contenteditable=true]{border-color:var(--accent);background:#fff;outline:none}
+  .compare .val.empty{color:var(--ink-faint);cursor:pointer}
+  .compare .val.empty:hover{color:var(--accent);border-color:var(--border);background:#fff}
+  .compare .val.readonly{color:var(--ink-muted);cursor:not-allowed;font-style:italic;border:none;background:transparent}
+  .compare .val.readonly:hover{box-shadow:none;border:none;background:transparent}
+  .compare .val.recalc{opacity:0.5;position:relative}
+  .compare .val.recalc::after{content:"⋯";position:absolute;right:-12px;top:3px;color:var(--accent);animation:pulse 1s infinite;font-weight:600}
+  @keyframes pulse{50%{opacity:.3}}
+
+  /* old measurement lock */
+  .compare .col-old .val{position:relative}
+  .compare .col-old .val.locked{cursor:not-allowed;opacity:.7}
+  .compare .col-old .val.locked:hover{border-color:var(--border);background:transparent;box-shadow:none}
+  .compare .col-old .val.unlocked{border-color:var(--warn);background:var(--warn-bg)}
+  .compare .col-old .val.unlocked:hover{border-color:var(--warn);box-shadow:0 0 0 2px rgba(180,83,9,.22)}
+
+  /* TAG */
+  .tag{display:inline-block;font-family:'Geist Mono';font-size:9.5px;padding:2px 7px;border-radius:5px;margin-left:6px;letter-spacing:.02em;font-weight:500;text-transform:uppercase}
+  .tag.ok{background:rgba(31,78,61,.12);color:var(--accent)}
+  .tag.warn{background:rgba(180,83,9,.13);color:var(--warn)}
+  .tag.err{background:rgba(179,38,30,.13);color:var(--err)}
+  .tag.info{background:rgba(31,111,126,.13);color:var(--info)}
+  /* descriptor NEUTRO (porcentajes, percentiles, categorías) — sin color de estado */
+  .tag.neutral{background:var(--cream-soft);color:var(--ink-muted);border:1px solid var(--border)}
+
+  /* DETAIL */
+  .compare .detail td{padding:0 10px 18px;background:var(--cream-soft);border-bottom:1px solid var(--border)}
+  .detail-inner{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+  @media (max-width:1024px){.detail-inner{grid-template-columns:1fr}}
+  .detail-chart .eyebrow{margin-bottom:8px}
+  .chart-svg{width:100%;height:140px;background:var(--cream-soft);border:1px solid var(--border);border-radius:10px;padding:8px}
+  .chart-meta{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-family:'Geist Mono';font-size:10.5px;color:var(--ink-muted);flex-wrap:wrap}
+  .chart-meta b{font-family:'Geist Mono';color:var(--ink);font-weight:600}
+
+  .detail-clinical .eyebrow{margin-bottom:8px}
+  .detail-clinical p{font-size:12.8px;color:var(--ink);line-height:1.55;margin:6px 0}
+  .detail-clinical p.muted{color:var(--ink-muted);font-size:12.3px}
+  .detail-clinical .badge-clinical{
+    display:inline-flex;padding:6px 10px;border-radius:8px;font-family:'Geist Mono';font-size:10.5px;
+    background:var(--cream-soft);color:var(--accent);font-weight:600;margin-bottom:8px
+  }
+  .detail-clinical .ranges-mini{margin-top:10px;font-family:'Geist Mono';font-size:11px;color:var(--ink-muted)}
+  .detail-clinical .ranges-mini .r{margin:3px 0;display:flex;gap:6px;align-items:center}
+  .detail-clinical .ranges-mini .r .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .detail-clinical .ranges-mini .r .dot.ok{background:var(--ok)}
+  .detail-clinical .ranges-mini .r .dot.warn{background:var(--warn)}
+  .detail-clinical .ranges-mini .r .dot.err{background:var(--err)}
+  .detail-clinical .ref{font-family:'Geist Mono';font-size:10px;color:var(--ink-faint);margin-top:10px;text-transform:uppercase;letter-spacing:.08em;display:block;padding-top:8px;border-top:1px solid var(--border)}
+
+  /* info tooltip helper */
+  .info-i{display:inline-flex;width:14px;height:14px;border-radius:50%;background:var(--cream);border:1px solid var(--border);color:var(--ink-faint);font-size:9px;align-items:center;justify-content:center;cursor:help;margin-left:5px;font-family:'Geist Mono';font-weight:600;position:relative;vertical-align:middle}
+  .info-i:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .info-i .tip{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 10px);width:320px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;text-align:left;color:var(--ink);box-shadow:0 18px 48px -12px rgba(26,23,20,.2);z-index:50;font-family:'Geist';font-size:12.5px;line-height:1.5;font-weight:400;letter-spacing:0}
+  .info-i:hover .tip{display:block}
+
+  /* CONFIRM DIALOG */
+  .modal-bg{position:fixed;inset:0;background:rgba(26,23,20,.5);display:none;align-items:center;justify-content:center;z-index:200;padding:24px}
+  .modal-bg.open{display:flex}
+  .confirm{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:24px;border:1px solid var(--border)}
+  .confirm h3{font-family:'Inter Tight';font-weight:600;font-size:18px;margin-bottom:8px}
+  .confirm p{font-size:13.5px;color:var(--ink-muted);margin-bottom:18px;line-height:1.5}
+  .confirm .actions{display:flex;gap:10px;justify-content:flex-end}
+  .btn{padding:9px 16px;border-radius:10px;font-size:13px;cursor:pointer;font-family:'Geist';border:none;transition:.15s}
+  .btn-primary{background:var(--ink);color:#fff;border:1px solid var(--ink)}
+  .btn-primary:hover{background:var(--accent);border-color:var(--accent)}
+  .btn-warn{background:var(--warn);color:#fff;border:1px solid var(--warn)}
+  .btn-warn:hover{background:#A04708}
+  .btn-ghost{background:transparent;color:var(--ink-muted);border:1px solid var(--border)}
+  .btn-ghost:hover{background:var(--cream-soft);color:var(--ink)}
+
+  .hint{font-size:11.5px;color:var(--ink-faint);font-style:italic;margin-top:12px;display:flex;align-items:center;gap:6px}
+
+  /* KPIs */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--cream-soft);border:1px solid var(--border);border-radius:12px;padding:14px}
+  .kpi .label{font-family:'Geist Mono';font-size:9.5px;letter-spacing:.14em;color:var(--ink-faint);text-transform:uppercase}
+  .kpi .value{font-family:'Big Shoulders Display';font-weight:800;font-size:26px;margin-top:6px;line-height:1;display:flex;align-items:baseline;gap:4px}
+  .kpi .value .u{font-family:'Geist Mono';font-size:10px;font-weight:500;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.1em}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <div class="logo">KCAELUM <span style="color:var(--accent)">·</span> NUTRITION</div>
+    <div class="sub">ANTROPOMETRÍA · V4 · ACENTO ÚNICO + FLECHAS CLÍNICAS</div>
+  </div>
+  <div>
+    <span class="role">PLAN STARTER · TRIAL</span> <span class="role" style="color:var(--accent);margin-left:10px">● Bruno Chávez</span>
+  </div>
+</div>
+
+<div class="layout">
+
+  <aside class="pat-card">
+    <div class="avatar">CM</div>
+    <h2>Catalina Martínez</h2>
+    <div class="badges">
+      <span class="badge">Bajar peso</span><span class="badge">F · 42a</span>
+    </div>
+    <div class="phone">+51 940 324 729</div>
+  </aside>
+
+  <main>
+
+    <div class="tabs">
+      <div class="tab">Resumen</div>
+      <div class="tab">Ficha clínica</div>
+      <div class="tab active">Antropometría <span class="mono" style="opacity:.5">5</span></div>
+      <div class="tab">Reportes</div>
+      <div class="tab">Adherencia</div>
+      <div class="tab">Planes</div>
+      <div class="tab">Chat</div>
+      <div class="tab">Notas</div>
+    </div>
+
+    <!-- KPIs rápidos -->
+    <section class="card">
+      <div class="kpis">
+        <div class="kpi"><div class="label">IMC</div><div class="value">21.3 <span class="u">kg/m²</span></div></div>
+        <div class="kpi"><div class="label">CLASIFICACIÓN</div><div class="value" style="color:var(--ok);font-size:20px">Normal</div></div>
+        <div class="kpi"><div class="label">TENDENCIA 30D</div><div class="value" style="color:var(--ok);font-size:20px">▼ −1.2 <span class="u">kg</span></div></div>
+        <div class="kpi"><div class="label">% GRASA</div><div class="value">22.4 <span class="u">%</span></div></div>
+      </div>
+    </section>
+
+    <!-- TABLA UNIFICADA -->
+    <section class="card">
+      <div class="row-between">
+        <div>
+          <div class="eyebrow">ANTROPOMETRÍA · COMPARATIVA INTERACTIVA</div>
+          <h3 style="margin-top:6px">Catalina Martínez · 12 mediciones cargadas</h3>
+        </div>
+      </div>
+
+      <!-- toolbar -->
+      <div class="toolbar">
+        <div class="left">
+          <div class="seg">
+            <button class="active" onclick="setView(this,'resumida')">Resumida</button>
+            <button onclick="setView(this,'completa')">Completa</button>
+          </div>
+          <div class="meta">· últimas 3 mediciones</div>
+        </div>
+        <div class="right">
+          <button class="unlock-btn" id="unlockBtn" onclick="toggleUnlock()">Editar medidas pasadas</button>
+        </div>
+      </div>
+
+      <table class="compare" id="comparativa">
+        <thead>
+          <tr>
+            <th>INDICADOR</th>
+            <th class="old">15 jun.</th>
+            <th class="old">23 jun.</th>
+            <th>24 jun.</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <!-- ===== BÁSICAS (siempre abierta) ===== -->
+          <tr class="sec-head open" data-sec="basicas" onclick="toggleSection(this)">
+            <td colspan="4"><span class="sec-chev">▶</span>📏 BÁSICAS <span class="count">4</span></td>
+          </tr>
+
+          <tr class="row sec-basicas" onclick="expand(this)">
+            <td><span class="chev">▶</span><span class="label-text">Peso <span class="mono" style="font-size:10px;color:var(--ink-faint)">kg</span></span></td>
+            <td class="col-old"><span class="val locked">60.1</span></td>
+            <td class="col-old"><span class="arrow arrow-down">▼</span><span class="val locked">59.2</span></td>
+            <td><span class="arrow arrow-down">▼</span><span class="val">58.0</span><span class="tag neutral">−4% vs inicial</span></td>
+          </tr>
+          <tr class="detail sec-basicas" style="display:none">
+            <td colspan="4">
+              <div class="detail-inner">
+                <div class="detail-chart">
+                  <div class="eyebrow">Evolución del peso (12 mediciones)</div>
+                  <svg class="chart-svg" viewBox="0 0 500 140" preserveAspectRatio="none">
+                    <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#1F4E3D" stop-opacity="0.25"/><stop offset="100%" stop-color="#1F4E3D" stop-opacity="0"/></linearGradient></defs>
+                    <path d="M 10,30 L 60,40 L 110,38 L 160,55 L 210,52 L 260,70 L 310,80 L 360,75 L 410,90 L 460,100 L 490,108 L 490,140 L 10,140 Z" fill="url(#g1)"/>
+                    <path d="M 10,30 L 60,40 L 110,38 L 160,55 L 210,52 L 260,70 L 310,80 L 360,75 L 410,90 L 460,100 L 490,108" fill="none" stroke="#1F4E3D" stroke-width="2"/>
+                    <circle cx="490" cy="108" r="4" fill="#1F4E3D"/>
+                    <text x="495" y="100" font-family="Geist Mono" font-size="9" fill="#1F4E3D" font-weight="600">58.0</text>
+                  </svg>
+                  <div class="chart-meta">
+                    <span>Máx <b>62.4 kg</b></span><span>Mín <b>58.0 kg</b></span><span>Δ <b style="color:var(--ok)">−4.4 kg · −7%</b></span><span>Ritmo <b>0.2 kg/sem</b></span>
+                  </div>
+                </div>
+                <div class="detail-clinical">
+                  <div class="eyebrow">SIGNIFICADO CLÍNICO</div>
+                  <span class="badge-clinical">Tendencia saludable</span>
+                  <p>Una pérdida sostenida de <b>0.5–1 kg/semana</b> es considerada saludable según la AND (Academy of Nutrition and Dietetics). Pérdidas más agresivas tienden a llevarse masa magra junto con grasa.</p>
+                  <p class="muted">El ritmo de Catalina (0.2 kg/sem) es conservador. Verificar con pliegues que la pérdida sea predominantemente grasa.</p>
+                  <span class="ref">AND clinical practice guidelines · OMS</span>
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <tr class="row sec-basicas" onclick="expand(this)">
+            <td><span class="chev">▶</span><span class="label-text">% Grasa <span class="formula-mini">Yuhasz</span></span></td>
+            <td class="col-old"><span class="val readonly">23.8</span></td>
+            <td class="col-old"><span class="arrow arrow-down">▼</span><span class="val readonly">23.1</span></td>
+            <td><span class="arrow arrow-down">▼</span><span class="val readonly">22.4</span><span class="tag ok">fitness</span></td>
+          </tr>
+          <tr class="detail sec-basicas" style="display:none">
+            <td colspan="4">
+              <div class="detail-inner">
+                <div class="detail-chart">
+                  <div class="eyebrow">Evolución del % grasa</div>
+                  <svg class="chart-svg" viewBox="0 0 500 140" preserveAspectRatio="none">
+                    <defs><linearGradient id="g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#1F4E3D" stop-opacity="0.2"/><stop offset="100%" stop-color="#1F4E3D" stop-opacity="0"/></linearGradient></defs>
+                    <path d="M 10,28 L 100,35 L 200,50 L 300,70 L 400,90 L 490,98 L 490,140 L 10,140 Z" fill="url(#g2)"/>
+                    <line x1="10" y1="58" x2="500" y2="58" stroke="#B08D2E" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+                    <text x="12" y="55" font-family="Geist Mono" font-size="8" fill="#B08D2E" opacity="0.8">25% Sobrepeso (F)</text>
+                    <path d="M 10,28 L 100,35 L 200,50 L 300,70 L 400,90 L 490,98" fill="none" stroke="#1F4E3D" stroke-width="2"/>
+                    <circle cx="490" cy="98" r="4" fill="#1F4E3D"/>
+                    <text x="495" y="92" font-family="Geist Mono" font-size="9" fill="#1F4E3D" font-weight="600">22.4%</text>
+                  </svg>
+                  <div class="chart-meta">
+                    <span>Inicio <b>26.8 %</b></span><span>Actual <b>22.4 %</b></span><span>Δ <b style="color:var(--ok)">−4.4 pts</b></span>
+                  </div>
+                </div>
+                <div class="detail-clinical">
+                  <div class="eyebrow">SIGNIFICADO CLÍNICO</div>
+                  <span class="badge-clinical">Rango fitness (F · 42a)</span>
+                  <p>En mujeres adultas, ACSM 2021 clasifica el % grasa así:</p>
+                  <div class="ranges-mini">
+                    <div class="r"><span class="dot err"></span>Esencial 10–13 %</div>
+                    <div class="r"><span class="dot ok"></span>Atlético 14–20 %</div>
+                    <div class="r"><span class="dot ok"></span>Fitness 21–24 % <b style="color:var(--accent)">← Catalina</b></div>
+                    <div class="r"><span class="dot warn"></span>Aceptable 25–31 %</div>
+                    <div class="r"><span class="dot err"></span>Obesidad &gt;32 %</div>
+                  </div>
+                  <p class="muted">Pérdida progresiva sin bajar de umbral atlético sugiere preservación adecuada de masa magra.</p>
+                  <span class="ref">ACSM Guidelines 2021 · Yuhasz 1974</span>
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <tr class="row sec-basicas">
+            <td><span class="label-text" style="margin-left:14px">Talla <span class="mono" style="font-size:10px;color:var(--ink-faint)">cm</span></span></td>
+            <td class="col-old"><span class="val locked">165.0</span></td>
+            <td class="col-old"><span class="arrow arrow-flat">●</span><span class="val locked">165.0</span></td>
+            <td><span class="arrow arrow-flat">●</span><span class="val">165.0</span></td>
+          </tr>
+
+          <tr class="row sec-basicas">
+            <td><span class="label-text" style="margin-left:14px">IMC <span class="info-i" onclick="event.stopPropagation()">i<span class="tip"><h5 style="font-family:Inter Tight;font-weight:600;margin-bottom:4px">IMC</h5><div style="font-family:Geist Mono;font-size:11px;background:var(--cream-soft);padding:6px;border-radius:5px">peso(kg) / talla(m)²</div><div style="margin-top:6px">No diferencia masa grasa de magra.</div></span></span></span></td>
+            <td class="col-old"><span class="val readonly">22.1</span></td>
+            <td class="col-old"><span class="arrow arrow-down">▼</span><span class="val readonly">21.7</span></td>
+            <td><span class="arrow arrow-down">▼</span><span class="val readonly">21.3</span><span class="tag ok">normal</span></td>
+          </tr>
+
+          <!-- ===== PERÍMETROS (colapsada) ===== -->
+          <tr class="sec-head" data-sec="perimetros" onclick="toggleSection(this)">
+            <td colspan="4"><span class="sec-chev">▶</span>📐 PERÍMETROS <span class="count">8 medidas</span></td>
+          </tr>
+
+          <tr class="row sec-perimetros hidden" onclick="expand(this)">
+            <td><span class="chev">▶</span><span class="label-text">Cintura <span class="mono" style="font-size:10px;color:var(--ink-faint)">cm</span></span></td>
+            <td class="col-old"><span class="val locked">75.0</span></td>
+            <td class="col-old"><span class="arrow arrow-down">▼</span><span class="val locked">74.0</span></td>
+            <td><span class="arrow arrow-down">▼</span><span class="val">73.0</span><span class="tag ok">&lt;80cm OK</span></td>
+          </tr>
+          <tr class="row sec-perimetros hidden"><td><span class="label-text" style="margin-left:14px">Cadera</span></td><td class="col-old"><span class="val locked">104.0</span></td><td class="col-old"><span class="arrow arrow-down">▼</span><span class="val locked">103.5</span></td><td><span class="arrow arrow-down">▼</span><span class="val">103.0</span></td></tr>
+          <tr class="row sec-perimetros hidden"><td><span class="label-text" style="margin-left:14px">Brazo relajado</span></td><td class="col-old"><span class="val locked">27.0</span></td><td class="col-old"><span class="arrow arrow-down">▼</span><span class="val locked">26.8</span></td><td><span class="arrow arrow-down">▼</span><span class="val">26.5</span></td></tr>
+          <tr class="row sec-perimetros hidden"><td><span class="label-text" style="margin-left:14px">Brazo contraído</span></td><td class="col-old"><span class="val locked">28.0</span></td><td class="col-old"><span class="arrow arrow-flat">●</span><span class="val locked">28.0</span></td><td><span class="arrow arrow-flat">●</span><span class="val">28.0</span></td></tr>
+          <tr class="row sec-perimetros hidden"><td><span class="label-text" style="margin-left:14px">Pantorrilla</span></td><td class="col-old"><span class="val locked">33.5</span></td><td class="col-old"><span class="arrow arrow-down">▼</span><span class="val locked">33.2</span></td><td><span class="arrow arrow-down">▼</span><span class="val">33.0</span></td></tr>
+          <tr class="row sec-perimetros hidden"><td><span class="label-text" style="margin-left:14px">Muslo</span></td><td class="col-old"><span class="val locked">53.0</span></td><td class="col-old"><span class="arrow arrow-down">▼</span><span class="val locked">52.5</span></td><td><span class="arrow arrow-down">▼</span><span class="val">52.0</span></td></tr>
+          <tr class="row sec-perimetros hidden"><td><span class="label-text" style="margin-left:14px">Cuello</span></td><td class="col-old"><span class="val empty">—</span></td><td class="col-old"><span class="val empty">—</span></td><td><span class="val empty">+ agregar</span></td></tr>
+          <tr class="row sec-perimetros hidden"><td><span class="label-text" style="margin-left:14px">Pecho</span></td><td class="col-old"><span class="val empty">—</span></td><td class="col-old"><span class="val empty">—</span></td><td><span class="val empty">+ agregar</span></td></tr>
+
+          <!-- ===== PLIEGUES (colapsada) ===== -->
+          <tr class="sec-head" data-sec="pliegues" onclick="toggleSection(this)">
+            <td colspan="4"><span class="sec-chev">▶</span>🤏 PLIEGUES CUTÁNEOS <span class="count">9 sitios ISAK</span></td>
+          </tr>
+          <tr class="row sec-pliegues hidden"><td><span class="label-text" style="margin-left:14px">Tricipital <span class="mono" style="font-size:10px;color:var(--ink-faint)">mm</span></span></td><td class="col-old"><span class="val locked">15.2</span></td><td class="col-old"><span class="arrow arrow-down">▼</span><span class="val locked">14.5</span></td><td><span class="arrow arrow-down">▼</span><span class="val">14.0</span><span class="tag neutral">P50</span></td></tr>
+          <tr class="row sec-pliegues hidden"><td><span class="label-text" style="margin-left:14px">Bicipital</span></td><td class="col-old"><span class="val locked">7.5</span></td><td class="col-old"><span class="arrow arrow-down">▼</span><span class="val locked">7.2</span></td><td><span class="arrow arrow-down">▼</span><span class="val">7.0</span></td></tr>
+          <tr class="row sec-pliegues hidden"><td><span class="label-text" style="margin-left:14px">Subescapular</span></td><td class="col-old"><span class="val locked">12.0</span></td><td class="col-old"><span class="arrow arrow-down">▼</span><span class="val locked">11.5</span></td><td><span class="arrow arrow-down">▼</span><span class="val">11.0</span></td></tr>
+          <tr class="row sec-pliegues hidden"><td><span class="label-text" style="margin-left:14px">Suprailíaco</span></td><td class="col-old"><span class="val locked">15.0</span></td><td class="col-old"><span class="arrow arrow-down">▼</span><span class="val locked">14.5</span></td><td><span class="arrow arrow-down">▼</span><span class="val">14.0</span></td></tr>
+          <tr class="row sec-pliegues hidden"><td><span class="label-text" style="margin-left:14px">Abdominal</span></td><td class="col-old"><span class="val locked">10.0</span></td><td class="col-old"><span class="arrow arrow-down">▼</span><span class="val locked">9.5</span></td><td><span class="arrow arrow-down">▼</span><span class="val">9.0</span></td></tr>
+          <tr class="row sec-pliegues hidden"><td><span class="label-text" style="margin-left:14px">Muslo</span></td><td class="col-old"><span class="val locked">24.5</span></td><td class="col-old"><span class="arrow arrow-down">▼</span><span class="val locked">23.8</span></td><td><span class="arrow arrow-down">▼</span><span class="val">23.0</span></td></tr>
+          <tr class="row sec-pliegues hidden"><td><span class="label-text" style="margin-left:14px">Axilar medial</span></td><td class="col-old"><span class="val empty">—</span></td><td class="col-old"><span class="val locked">9.0</span></td><td><span class="arrow arrow-down">▼</span><span class="val">8.5</span></td></tr>
+          <tr class="row sec-pliegues hidden"><td><span class="label-text" style="margin-left:14px">Muslo medial</span></td><td class="col-old"><span class="val empty">—</span></td><td class="col-old"><span class="val locked">12.5</span></td><td><span class="arrow arrow-down">▼</span><span class="val">12.0</span></td></tr>
+          <tr class="row sec-pliegues hidden"><td><span class="label-text" style="margin-left:14px">Tórax</span></td><td class="col-old"><span class="val empty">—</span></td><td class="col-old"><span class="val empty">—</span></td><td><span class="val empty">+ agregar</span></td></tr>
+
+          <!-- ===== DIÁMETROS (colapsada) ===== -->
+          <tr class="sec-head" data-sec="diametros" onclick="toggleSection(this)">
+            <td colspan="4"><span class="sec-chev">▶</span>🦴 DIÁMETROS ÓSEOS <span class="count">3 medidas</span></td>
+          </tr>
+          <tr class="row sec-diametros hidden"><td><span class="label-text" style="margin-left:14px">Húmero biep. <span class="mono" style="font-size:10px;color:var(--ink-faint)">cm</span></span></td><td class="col-old"><span class="val locked">6.0</span></td><td class="col-old"><span class="arrow arrow-flat">●</span><span class="val locked">6.0</span></td><td><span class="arrow arrow-flat">●</span><span class="val">6.0</span></td></tr>
+          <tr class="row sec-diametros hidden"><td><span class="label-text" style="margin-left:14px">Fémur biep.</span></td><td class="col-old"><span class="val locked">8.5</span></td><td class="col-old"><span class="arrow arrow-flat">●</span><span class="val locked">8.5</span></td><td><span class="arrow arrow-flat">●</span><span class="val">8.5</span></td></tr>
+          <tr class="row sec-diametros hidden"><td><span class="label-text" style="margin-left:14px">Muñeca</span></td><td class="col-old"><span class="val empty">—</span></td><td class="col-old"><span class="val empty">—</span></td><td><span class="val empty">+ agregar</span></td></tr>
+
+          <!-- ===== ÍNDICES (siempre abierta) ===== -->
+          <tr class="sec-head open" data-sec="indices" onclick="toggleSection(this)">
+            <td colspan="4"><span class="sec-chev">▶</span>📊 ÍNDICES Y DERIVADOS <span class="count">read-only · se calculan</span></td>
+          </tr>
+
+          <tr class="row sec-indices" onclick="expand(this)">
+            <td><span class="chev">▶</span><span class="label-text">ICA (cintura/talla)</span></td>
+            <td class="col-old"><span class="val readonly">0.45</span></td>
+            <td class="col-old"><span class="arrow arrow-down">▼</span><span class="val readonly">0.45</span></td>
+            <td><span class="arrow arrow-down">▼</span><span class="val readonly">0.44</span><span class="tag ok">saludable</span></td>
+          </tr>
+
+          <tr class="row sec-indices" onclick="expand(this)">
+            <td><span class="chev">▶</span><span class="label-text">ICC (cintura/cadera)</span></td>
+            <td class="col-old"><span class="val readonly">0.72</span></td>
+            <td class="col-old"><span class="arrow arrow-down">▼</span><span class="val readonly">0.71</span></td>
+            <td><span class="arrow arrow-flat">●</span><span class="val readonly">0.71</span><span class="tag ok">normal F</span></td>
+          </tr>
+          <tr class="detail sec-indices" style="display:none">
+            <td colspan="4">
+              <div class="detail-inner">
+                <div class="detail-chart">
+                  <div class="eyebrow">Evolución del ICC</div>
+                  <svg class="chart-svg" viewBox="0 0 500 140" preserveAspectRatio="none">
+                    <line x1="10" y1="40" x2="500" y2="40" stroke="#B08D2E" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+                    <text x="12" y="38" font-family="Geist Mono" font-size="8" fill="#B08D2E">0.85 vigilancia (F)</text>
+                    <path d="M 10,72 L 100,75 L 200,78 L 300,80 L 400,82 L 490,85" fill="none" stroke="#1F4E3D" stroke-width="2"/>
+                    <circle cx="490" cy="85" r="4" fill="#1F4E3D"/>
+                    <text x="495" y="80" font-family="Geist Mono" font-size="9" fill="#1F4E3D" font-weight="600">0.71</text>
+                  </svg>
+                </div>
+                <div class="detail-clinical">
+                  <div class="eyebrow">SIGNIFICADO CLÍNICO</div>
+                  <span class="badge-clinical">Riesgo cardiometabólico bajo</span>
+                  <p>El ICC mide la <b>distribución central de la grasa</b>. En F:</p>
+                  <div class="ranges-mini">
+                    <div class="r"><span class="dot ok"></span>&lt;0.80 normal <b style="color:var(--accent)">← Catalina (0.71)</b></div>
+                    <div class="r"><span class="dot warn"></span>0.80–0.85 vigilancia</div>
+                    <div class="r"><span class="dot err"></span>&gt;0.85 riesgo alto</div>
+                  </div>
+                  <span class="ref">OMS 2008 Waist-Hip Ratio Consultation</span>
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <tr class="row sec-indices"><td><span class="label-text" style="margin-left:14px">Agua corporal <span class="formula-mini">Watson</span></span></td><td class="col-old"><span class="val readonly">30.1</span></td><td class="col-old"><span class="arrow arrow-flat">▼</span><span class="val readonly">29.8</span></td><td><span class="arrow arrow-flat">▼</span><span class="val readonly">29.5</span><span class="tag neutral">50.8 %</span></td></tr>
+          <tr class="row sec-indices"><td><span class="label-text" style="margin-left:14px">Masa grasa <span class="mono" style="font-size:10px;color:var(--ink-faint)">kg</span></span></td><td class="col-old"><span class="val readonly">14.3</span></td><td class="col-old"><span class="arrow arrow-good">▼</span><span class="val readonly">13.7</span></td><td><span class="arrow arrow-good">▼</span><span class="val readonly" data-recalc="fat">13.0</span></td></tr>
+          <tr class="row sec-indices"><td><span class="label-text" style="margin-left:14px">Masa libre grasa</span></td><td class="col-old"><span class="val readonly">45.8</span></td><td class="col-old"><span class="arrow arrow-bad">▼</span><span class="val readonly">45.5</span></td><td><span class="arrow arrow-bad">▼</span><span class="val readonly" data-recalc="fat">45.0</span></td></tr>
+          <tr class="row sec-indices"><td><span class="label-text" style="margin-left:14px">Masa magra <span class="formula-mini">Boer</span></span></td><td class="col-old"><span class="val readonly">44.6</span></td><td class="col-old"><span class="arrow arrow-bad">▼</span><span class="val readonly">44.1</span></td><td><span class="arrow arrow-bad">▼</span><span class="val readonly">43.7</span></td></tr>
+          <tr class="row sec-indices"><td><span class="label-text" style="margin-left:14px">Masa residual <span class="formula-mini">ISAK</span></span></td><td class="col-old"><span class="val readonly">12.6</span></td><td class="col-old"><span class="arrow arrow-flat">▼</span><span class="val readonly">12.4</span></td><td><span class="arrow arrow-flat">▼</span><span class="val readonly">12.1</span><span class="tag neutral">20.9 %</span></td></tr>
+          <tr class="row sec-indices"><td><span class="label-text" style="margin-left:14px">Peso ideal <span class="formula-mini">Lorentz</span></span></td><td class="col-old"><span class="val readonly">58.8</span></td><td class="col-old"><span class="arrow arrow-flat">●</span><span class="val readonly">58.8</span></td><td><span class="arrow arrow-flat">●</span><span class="val readonly">58.8</span></td></tr>
+          <tr class="row sec-indices"><td><span class="label-text" style="margin-left:14px">Somatotipo H-C</span></td><td class="col-old"><span class="val readonly">3.5·4.0·2.5</span></td><td class="col-old"><span class="val readonly">3.3·4.1·2.6</span></td><td><span class="val readonly">3.2·4.1·2.6</span><span class="tag neutral">Mesomorfo</span></td></tr>
+
+        </tbody>
+      </table>
+
+      <p class="hint">💡 Click en el nombre del indicador (con ▶) para ver gráfico + interpretación. Click en valor para editar. Las medidas con 🔒 son antiguas — activa "Editar medidas pasadas" arriba para desbloquearlas.</p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// === SECCIONES COLAPSABLES ===
+function toggleSection(head){
+  const sec = head.dataset.sec;
+  const isOpen = head.classList.contains('open');
+  head.classList.toggle('open');
+  document.querySelectorAll('.sec-'+sec).forEach(r => {
+    r.classList.toggle('hidden');
+  });
+}
+
+// === VISTA RESUMIDA/COMPLETA ===
+function setView(btn, view){
+  btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (view === 'completa'){
+    document.querySelectorAll('.sec-head:not(.open)').forEach(h => h.click());
+  } else {
+    // colapsar perimetros / pliegues / diametros
+    ['perimetros','pliegues','diametros'].forEach(s => {
+      const head = document.querySelector(`[data-sec="${s}"]`);
+      if (head && head.classList.contains('open')) head.click();
+    });
+  }
+}
+
+// === DETALLE EXPANDIBLE POR FILA ===
+function expand(row){
+  const detail = row.nextElementSibling;
+  if (!detail || !detail.classList.contains('detail')) return;
+  row.classList.toggle('open');
+  detail.style.display = detail.style.display === 'table-row' ? 'none' : 'table-row';
+}
+
+// === UNLOCK MEDIDAS PASADAS ===
+let unlocked = false;
+function toggleUnlock(){
+  unlocked = !unlocked;
+  document.getElementById('unlockBtn').classList.toggle('active', unlocked);
+  document.getElementById('unlockBtn').textContent = unlocked ? 'Bloquear medidas pasadas' : 'Editar medidas pasadas';
+  document.querySelectorAll('.col-old .val').forEach(v => {
+    if (v.classList.contains('readonly') || v.classList.contains('empty')) return;
+    v.classList.toggle('unlocked', unlocked);
+    v.classList.toggle('locked', !unlocked);
+  });
+}
+
+// === INLINE EDIT (histórico vía toggle global, sin confirm por celda) ===
+document.querySelectorAll('.compare .val').forEach(v => {
+  if (v.classList.contains('readonly') || v.classList.contains('empty')) return;
+
+  // marcar locked inicial
+  const cell = v.closest('td');
+  const isOld = cell && cell.classList.contains('col-old');
+  if (isOld) v.classList.add('locked');
+
+  v.addEventListener('click', e => {
+    e.stopPropagation();
+    const cell = v.closest('td');
+    const isOld = cell && cell.classList.contains('col-old');
+
+    if (isOld && !unlocked){
+      // histórico bloqueado: requiere activar el toggle global (sin confirm por celda)
+      showToast('🔒 Activá "Editar medidas pasadas" para desbloquear históricos');
+      return;
+    }
+    startEdit(v);
+  });
+});
+
+function startEdit(v){
+  v.contentEditable = 'true';
+  v.focus();
+  const range = document.createRange();
+  range.selectNodeContents(v);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+
+  v.addEventListener('blur', function onBlur(){
+    v.contentEditable = 'false';
+    v.removeEventListener('blur', onBlur);
+    triggerRecalc(v);
+    showToast('✓ Guardado · recalculando derivados…');
+  }, {once:true});
+  v.addEventListener('keydown', function onKey(e){
+    if (e.key==='Enter'){e.preventDefault();v.blur()}
+    if (e.key==='Escape'){v.blur()}
+  });
+}
+
+function triggerRecalc(srcVal){
+  // mostrar spinner en derivados durante 1.5s
+  document.querySelectorAll('.val.readonly').forEach(d => d.classList.add('recalc'));
+  setTimeout(() => {
+    document.querySelectorAll('.val.readonly').forEach(d => d.classList.remove('recalc'));
+    showToast('✓ Derivados recalculados');
+  }, 1500);
+}
+
+function showToast(msg){
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#1F4E3D;color:#fff;padding:12px 18px;border-radius:10px;font-family:Geist Mono;font-size:11.5px;box-shadow:0 18px 48px -12px rgba(31,78,61,.5);z-index:300';
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 1800);
+}
+
+</script>
+</body>
+</html>

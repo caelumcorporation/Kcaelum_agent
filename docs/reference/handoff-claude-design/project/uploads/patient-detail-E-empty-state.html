@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ficha paciente — Empty state (paciente nuevo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5EFE4;
+  --bg-elevated: #FFFFFF;
+  --bg-soft: #FBF7EC;
+  --fg: #1A1714;
+  --fg-muted: #5C503F;
+  --fg-faint: #9A8F76;
+  --border: #E5DECE;
+  --border-strong: #D8CFB8;
+  --accent: #1F4E3D;
+  --accent-bright: #2A6B53;
+  --accent-glow: rgba(31, 78, 61, 0.10);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter Tight', sans-serif;
+  background: var(--bg); color: var(--fg);
+  padding: 32px 56px 80px; min-height: 100vh;
+}
+.display, h1, h2 { font-family: 'Big Shoulders Display', sans-serif; letter-spacing: -0.02em; line-height: 1; font-weight: 800; }
+button { font-family: 'Geist', sans-serif; }
+
+.breadcrumb {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg-faint); margin-bottom: 24px;
+}
+
+.header { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: end; }
+.name { font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 64px; line-height: 0.92; letter-spacing: -0.025em; }
+.tags { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; align-items: center; }
+.tag {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  background: var(--bg-elevated); border: 1px solid var(--border-strong);
+  padding: 5px 10px; border-radius: 6px; color: var(--fg-muted);
+}
+.tag-new { background: #F5E8C8; border-color: #D4B872; color: #6B4D0F; font-weight: 500; }
+.contact { font-family: 'Geist Mono', monospace; font-size: 12px; color: var(--fg-muted); margin-top: 10px; }
+
+.actions { display: flex; gap: 8px; align-items: center; }
+.btn { font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 500; padding: 11px 16px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn-primary { background: var(--accent); color: white; border-color: var(--accent); padding: 11px 20px; font-weight: 600; }
+.btn-icon { padding: 11px 13px; }
+
+/* Tabs (algunos vacíos) */
+.tabs { display: flex; gap: 4px; margin-top: 40px; border-bottom: 1px solid var(--border-strong); }
+.tab { font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 500; padding: 14px 20px; color: var(--fg-muted); border-bottom: 2px solid transparent; cursor: pointer; margin-bottom: -1px; }
+.tab.active { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
+.tab.disabled { color: var(--fg-faint); cursor: not-allowed; }
+.tab-count { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--fg-faint); margin-left: 6px; padding: 2px 6px; background: var(--bg-soft); border-radius: 4px; }
+.tab-empty { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--fg-faint); margin-left: 6px; }
+
+/* EMPTY STATE — Onboarding card central */
+.onboarding {
+  margin-top: 56px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 48px 56px;
+  display: grid; grid-template-columns: 1fr 360px; gap: 64px;
+  align-items: start;
+}
+
+.ob-eyebrow {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.16em;
+  color: var(--accent); margin-bottom: 16px;
+}
+.ob-title {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800; font-size: 44px; line-height: 1;
+  letter-spacing: -0.025em; margin-bottom: 16px;
+}
+.ob-desc {
+  font-family: 'Inter Tight', sans-serif; font-size: 15px;
+  color: var(--fg-muted); line-height: 1.55; max-width: 480px;
+}
+
+/* Steps */
+.steps { margin-top: 36px; display: flex; flex-direction: column; gap: 12px; }
+.step {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 20px;
+  align-items: center; padding: 18px 22px;
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: 12px; cursor: pointer;
+  transition: all 0.15s;
+}
+.step:hover { border-color: var(--accent); background: var(--accent-glow); }
+.step-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent); color: white;
+  display: grid; place-items: center;
+  font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 600;
+}
+.step.done .step-num { background: var(--fg-faint); }
+.step.done .step-num::before { content: '✓'; }
+.step.done .step-num span { display: none; }
+.step.done .step-title { text-decoration: line-through; color: var(--fg-faint); }
+
+.step-content { display: flex; flex-direction: column; gap: 4px; }
+.step-title {
+  font-family: 'Geist', sans-serif; font-size: 14px;
+  font-weight: 600; color: var(--fg);
+}
+.step-desc {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  color: var(--fg-muted);
+}
+.step-cta {
+  font-family: 'Geist', sans-serif; font-size: 12px;
+  color: var(--accent); font-weight: 500;
+}
+.step.done .step-cta { color: var(--fg-faint); }
+
+/* Right panel: patient quick info */
+.ob-aside {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 28px;
+}
+.ob-aside-title {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--fg-faint); margin-bottom: 20px;
+}
+.aside-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 12px 0; border-bottom: 1px dashed var(--border);
+}
+.aside-row:last-child { border-bottom: none; }
+.aside-label { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--fg-muted); }
+.aside-val { font-family: 'Big Shoulders Display', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+.aside-val.muted { color: var(--fg-faint); font-weight: 400; font-size: 14px; }
+
+.ob-aside-action {
+  margin-top: 24px; padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.btn-block {
+  width: 100%; justify-content: center;
+  background: var(--accent); color: white; border-color: var(--accent);
+  padding: 12px 16px; font-weight: 600;
+}
+
+/* Bottom hint */
+.hint {
+  margin-top: 24px;
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  color: var(--fg-faint); text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.annotation {
+  position: fixed; right: 24px; bottom: 24px;
+  background: var(--fg); color: var(--bg);
+  padding: 18px 20px; border-radius: 10px;
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  max-width: 290px; line-height: 1.55; z-index: 10;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.annotation strong { font-family: 'Geist', sans-serif; font-size: 12px; display: block; margin-bottom: 8px; color: #7BC4A6; letter-spacing: 0.05em; text-transform: uppercase; }
+.annotation .pros { color: #B7E7CE; margin-top: 8px; display: block; }
+</style>
+</head>
+<body>
+  <div class="annotation">
+    <strong>Empty state · paciente nuevo</strong>
+    En vez de mostrar 8 KPIs vacíos con dashes, una sola card de onboarding con los 4 pasos para activar al paciente.
+    <span class="pros">+ Reduce ansiedad visual. Convierte el "vacío" en checklist accionable.</span>
+  </div>
+
+  <div class="breadcrumb">← Pacientes / María Quispe</div>
+
+  <header class="header">
+    <div>
+      <h1 class="name">María Quispe</h1>
+      <div class="tags">
+        <span class="tag tag-new">⊕ Paciente nueva</span>
+        <span class="tag">F · 34a</span>
+        <span class="tag">Creada hace 2 días</span>
+      </div>
+      <div class="contact">+51 987 123 456 · maria.quispe@ejemplo.com</div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-icon" title="Editar">✏</button>
+      <button class="btn">Enviar mensaje</button>
+      <button class="btn">⋯</button>
+      <button class="btn btn-primary">+ Armar plan ▾</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <div class="tab active">Resumen</div>
+    <div class="tab">Ficha clínica <span class="tab-empty">incompleta</span></div>
+    <div class="tab">Planes <span class="tab-empty">—</span></div>
+    <div class="tab">Mediciones <span class="tab-empty">—</span></div>
+    <div class="tab disabled">Adherencia</div>
+    <div class="tab">Indicaciones <span class="tab-empty">—</span></div>
+    <div class="tab">Notas <span class="tab-empty">—</span></div>
+  </nav>
+
+  <section class="onboarding">
+    <div>
+      <div class="ob-eyebrow">Próximos pasos · onboarding</div>
+      <h2 class="ob-title">Comencemos a trabajar<br>con María</h2>
+      <p class="ob-desc">
+        Aún no tiene plan ni mediciones registradas. Completa estos pasos para
+        activar su seguimiento y poder empezar a verla en el dashboard como
+        cualquier otro paciente.
+      </p>
+
+      <div class="steps">
+        <div class="step done">
+          <div class="step-num"><span>1</span></div>
+          <div class="step-content">
+            <div class="step-title">Datos básicos cargados</div>
+            <div class="step-desc">nombre · teléfono · email · sexo · edad</div>
+          </div>
+          <div class="step-cta">Completado</div>
+        </div>
+
+        <div class="step">
+          <div class="step-num"><span>2</span></div>
+          <div class="step-content">
+            <div class="step-title">Completar ficha clínica</div>
+            <div class="step-desc">antecedentes · alergias · medicamentos · suplementos · objetivo</div>
+          </div>
+          <div class="step-cta">Completar →</div>
+        </div>
+
+        <div class="step">
+          <div class="step-num"><span>3</span></div>
+          <div class="step-content">
+            <div class="step-title">Registrar primera medición</div>
+            <div class="step-desc">peso · altura · cintura · cadera · pliegues (opcional)</div>
+          </div>
+          <div class="step-cta">Registrar →</div>
+        </div>
+
+        <div class="step">
+          <div class="step-num"><span>4</span></div>
+          <div class="step-content">
+            <div class="step-title">Armar primer plan</div>
+            <div class="step-desc">por intercambios · equivalencias · estricto · semanal · IA</div>
+          </div>
+          <div class="step-cta">Armar plan →</div>
+        </div>
+      </div>
+
+      <div class="hint">o salta al paso que necesites · todos son independientes</div>
+    </div>
+
+    <aside class="ob-aside">
+      <div class="ob-aside-title">Lo que sabemos hoy</div>
+
+      <div class="aside-row">
+        <span class="aside-label">Nombre</span>
+        <span class="aside-val">María Quispe</span>
+      </div>
+      <div class="aside-row">
+        <span class="aside-label">Edad · sexo</span>
+        <span class="aside-val">34a · F</span>
+      </div>
+      <div class="aside-row">
+        <span class="aside-label">Teléfono</span>
+        <span class="aside-val" style="font-size: 14px;">+51 987 123 456</span>
+      </div>
+      <div class="aside-row">
+        <span class="aside-label">Objetivo</span>
+        <span class="aside-val muted">no definido</span>
+      </div>
+      <div class="aside-row">
+        <span class="aside-label">Peso</span>
+        <span class="aside-val muted">no registrado</span>
+      </div>
+      <div class="aside-row">
+        <span class="aside-label">Altura</span>
+        <span class="aside-val muted">no registrada</span>
+      </div>
+      <div class="aside-row">
+        <span class="aside-label">Plan</span>
+        <span class="aside-val muted">sin plan</span>
+      </div>
+
+      <div class="ob-aside-action">
+        <button class="btn btn-block">+ Programar primera consulta</button>
+      </div>
+    </aside>
+  </section>
+</body>
+</html>

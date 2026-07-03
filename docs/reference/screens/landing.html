@@ -1,0 +1,134 @@
+<!-- title: Landing -->
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter+Tight:wght@300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  @keyframes kc-pulse{0%,100%{opacity:1}50%{opacity:.5}}
+  @keyframes kc-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .ln-cta:hover{background:#1F4E3D !important;border-color:#1F4E3D !important;}
+  .ln-cta2:hover{border-color:#1A1714 !important;}
+  .ln-price:hover{transform:translateY(-4px);box-shadow:0 20px 44px -18px rgba(26,23,20,.32);}
+  .ln-price{transition:transform .2s ease, box-shadow .2s ease;}
+</style>
+</helmet>
+<div style="background:#F5EFE4;color:#1A1714;font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:'ss01' on;">
+
+  <!-- NAV -->
+  <nav style="position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;backdrop-filter:blur(20px);background:rgba(245,239,228,.72);border-bottom:1px solid rgba(229,222,206,.6);">
+    <span style="font-family:'Big Shoulders Display';font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:-.01em;">Kcaelum</span>
+    <div style="display:flex;gap:30px;font-family:'Geist';font-size:13px;font-weight:500;color:#5C503F;"><span>Producto</span><span>Portal del paciente</span><span>Precios</span><span>Iniciar sesión</span></div>
+    <a class="ln-cta" href="#" style="font-family:'Geist';font-size:13px;font-weight:500;padding:9px 18px;background:#1A1714;color:#F5EFE4;border:1px solid #1A1714;border-radius:7px;text-decoration:none;">Empezar gratis →</a>
+  </nav>
+
+  <!-- HERO -->
+  <section style="padding:80px 48px 60px;">
+    <div style="max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center;">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:10px;font-family:'Geist Mono';font-size:11px;background:rgba(31,78,61,.07);color:#1F4E3D;padding:7px 14px;border-radius:100px;border:1px solid rgba(31,78,61,.18);margin-bottom:28px;"><span style="width:6px;height:6px;border-radius:50%;background:#1F4E3D;box-shadow:0 0 6px #1F4E3D;animation:kc-pulse 2s ease-in-out infinite;"></span>Nuevo · portal del paciente</div>
+        <h1 style="font-family:'Big Shoulders Display';font-weight:800;font-size:clamp(56px,7.5vw,104px);line-height:.88;letter-spacing:-.03em;text-transform:uppercase;margin:0;">Tu consulta<br>nutricional,<br><span style="color:#1F4E3D;">amplificada.</span></h1>
+        <p style="font-family:'Inter Tight';font-size:18px;line-height:1.55;color:#5C503F;max-width:470px;margin:26px 0 0;">Pacientes, planes clínicos y un portal premium donde tus pacientes ven su progreso. WhatsApp, Yape y Plin. Hecho en Perú.</p>
+        <div style="display:flex;gap:10px;margin-top:34px;">
+          <a class="ln-cta" href="#" style="font-family:'Geist';font-size:14px;font-weight:500;padding:14px 24px;background:#1A1714;color:#F5EFE4;border:1px solid #1A1714;border-radius:8px;text-decoration:none;">Empezar gratis →</a>
+          <a class="ln-cta2" href="#" style="font-family:'Geist';font-size:14px;font-weight:500;padding:14px 24px;background:#fff;color:#1A1714;border:1px solid #E5DECE;border-radius:8px;text-decoration:none;">Ver demo</a>
+        </div>
+        <div style="display:flex;gap:22px;margin-top:28px;font-family:'Geist Mono';font-size:11px;color:#5C503F;"><span><span style="color:#1F4E3D;">✓</span> Trial 14 días</span><span><span style="color:#1F4E3D;">✓</span> Sin tarjeta</span><span><span style="color:#1F4E3D;">✓</span> Yape · Plin · Culqi</span></div>
+      </div>
+
+      <!-- preview composition: dashboard card + dark phone -->
+      <div style="position:relative;">
+        <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px -24px rgba(26,23,20,.3);">
+          <div style="background:#FBF7EC;padding:10px 14px;display:flex;gap:7px;align-items:center;border-bottom:1px solid #E5DECE;"><span style="width:10px;height:10px;border-radius:50%;background:#E5847A;"></span><span style="width:10px;height:10px;border-radius:50%;background:#E0C57A;"></span><span style="width:10px;height:10px;border-radius:50%;background:#8FB37A;"></span><span style="flex:1;text-align:center;font-family:'Geist Mono';font-size:10px;color:#9A8F76;">nutricion.kcaelum.com</span></div>
+          <div style="padding:24px 26px;">
+            <div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;margin-bottom:6px;">Resumen · hoy</div>
+            <div style="font-family:'Inter Tight';font-weight:600;font-size:26px;letter-spacing:-.02em;margin-bottom:18px;">Buen día, Bruno.</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+              <div style="background:#FBF7EC;border:1px solid #E5DECE;border-radius:9px;padding:13px;"><div style="font-family:'Geist Mono';font-size:8px;text-transform:uppercase;color:#9A8F76;">Pacientes</div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:28px;">42</div></div>
+              <div style="background:#FBF7EC;border:1px solid #E5DECE;border-radius:9px;padding:13px;"><div style="font-family:'Geist Mono';font-size:8px;text-transform:uppercase;color:#9A8F76;">Adherencia</div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:28px;">87%</div></div>
+              <div style="background:#1F4E3D;border-radius:9px;padding:13px;color:#fff;"><div style="font-family:'Geist Mono';font-size:8px;text-transform:uppercase;color:rgba(255,255,255,.6);">Mes</div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:28px;">S/4 158</div></div>
+            </div>
+            <div style="margin-top:14px;height:90px;background:#14120E;border-radius:10px;display:flex;align-items:flex-end;padding:14px;"><svg viewBox="0 0 360 56" preserveAspectRatio="none" style="width:100%;height:56px;"><path d="M4,44 L60,32 L120,36 L180,22 L240,26 L310,12 L356,8" fill="none" stroke="#4FB58C" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+          </div>
+        </div>
+        <!-- dark phone floating -->
+        <div style="position:absolute;right:-18px;bottom:-34px;width:150px;background:#000;border-radius:26px;padding:5px;box-shadow:0 24px 50px -16px rgba(26,23,20,.5);">
+          <div style="background:#0E0D0B;border-radius:22px;overflow:hidden;padding:12px;">
+            <div style="font-family:'Geist Mono';font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:#6B6358;margin-bottom:6px;">Día 40</div>
+            <div style="font-family:'Big Shoulders Display';font-weight:800;font-size:18px;text-transform:uppercase;color:#EFE9DC;line-height:.85;">Vamos,<br><span style="color:#4FB58C;">Briana</span></div>
+            <div style="background:#16140F;border:1px solid #221F18;border-radius:12px;padding:11px;margin-top:10px;"><div style="font-family:'Geist Mono';font-size:6.5px;text-transform:uppercase;color:#6B6358;">Restante</div><div style="font-family:'Big Shoulders Display';font-weight:900;font-size:30px;color:#EFE9DC;line-height:.8;">670</div><div style="height:5px;border-radius:3px;background:#221F18;margin-top:8px;overflow:hidden;"><span style="display:block;width:64%;height:100%;background:linear-gradient(90deg,#2A6B53,#4FB58C);"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div style="overflow:hidden;background:#1A1714;border-top:1px solid #E5DECE;border-bottom:1px solid #E5DECE;padding:14px 0;margin-top:40px;">
+    <div style="display:inline-flex;white-space:nowrap;gap:56px;animation:kc-scroll 38s linear infinite;">
+      <span style="font-family:'Geist Mono';font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:rgba(239,233,220,.5);">Plan clínico en 30s &nbsp;·&nbsp; Portal del paciente &nbsp;·&nbsp; Antropometría ISAK &nbsp;·&nbsp; 220+ alimentos peruanos &nbsp;·&nbsp; WhatsApp &nbsp;·&nbsp; Yape · Plin · Culqi &nbsp;·&nbsp;</span>
+      <span style="font-family:'Geist Mono';font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:rgba(239,233,220,.5);">Plan clínico en 30s &nbsp;·&nbsp; Portal del paciente &nbsp;·&nbsp; Antropometría ISAK &nbsp;·&nbsp; 220+ alimentos peruanos &nbsp;·&nbsp; WhatsApp &nbsp;·&nbsp; Yape · Plin · Culqi &nbsp;·&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section style="padding:90px 48px;background:#FBF7EC;">
+    <div style="max-width:1440px;margin:0 auto;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:30px;margin-bottom:48px;">
+        <h2 style="font-family:'Big Shoulders Display';font-weight:700;font-size:clamp(36px,4.5vw,60px);line-height:1;letter-spacing:-.025em;text-transform:uppercase;max-width:640px;margin:0;">Lo que tu consulta no tenía <span style="color:#5C503F;font-weight:500;">hasta hoy.</span></h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:14px;">
+        <div style="grid-row:span 2;background:linear-gradient(170deg,#fff,#FBF7EC);border:1px solid #E5DECE;border-radius:16px;padding:30px;display:flex;flex-direction:column;">
+          <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#1F4E3D;margin-bottom:18px;">01 · Portal del paciente</div>
+          <h3 style="font-family:'Inter Tight';font-weight:600;font-size:30px;letter-spacing:-.025em;line-height:1.1;margin:0 0 12px;">Un portal premium que tus pacientes abren todos los días.</h3>
+          <p style="font-family:'Geist';font-size:14px;line-height:1.6;color:#5C503F;max-width:440px;margin:0;">Su plan, su progreso, sus mediciones y un chat directo contigo — con tu marca y tu color. La cara que justifica tu ticket.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:28px;">
+          <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#1F4E3D;margin-bottom:16px;">02 · Plan clínico</div>
+          <div style="font-family:'Big Shoulders Display';font-weight:800;font-size:64px;line-height:.9;letter-spacing:-.04em;margin-bottom:10px;">30<span style="font-family:'Inter Tight';font-weight:300;font-size:24px;color:#5C503F;">s</span></div>
+          <h3 style="font-family:'Inter Tight';font-weight:600;font-size:20px;letter-spacing:-.02em;margin:0 0 8px;">Planes generados con tu criterio.</h3>
+          <p style="font-family:'Geist';font-size:13.5px;line-height:1.55;color:#5C503F;margin:0;">Macros, intercambios y porciones con alimentos peruanos.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:28px;">
+          <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#1F4E3D;margin-bottom:16px;">03 · Cobros locales</div>
+          <div style="font-family:'Big Shoulders Display';font-weight:800;font-size:64px;line-height:.9;letter-spacing:-.04em;margin-bottom:10px;">3</div>
+          <h3 style="font-family:'Inter Tight';font-weight:600;font-size:20px;letter-spacing:-.02em;margin:0 0 8px;">Yape, Plin y Culqi en un clic.</h3>
+          <p style="font-family:'Geist';font-size:13.5px;line-height:1.55;color:#5C503F;margin:0;">Cobra con los métodos que tus pacientes ya usan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section style="padding:90px 48px;">
+    <div style="max-width:1100px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:48px;"><div style="font-family:'Geist Mono';font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;margin-bottom:14px;">Precios</div><h2 style="font-family:'Big Shoulders Display';font-weight:800;font-size:clamp(36px,4.5vw,56px);line-height:1;letter-spacing:-.025em;text-transform:uppercase;margin:0;">Empieza gratis, escala cuando crezcas</h2></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+        <div class="ln-price" style="background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:28px;"><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Starter</div><div style="font-family:'Big Shoulders Display';font-weight:900;font-size:48px;line-height:.85;">S/ 0</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;margin-top:4px;">trial 14 días</div><div style="font-family:'Geist';font-size:13px;color:#5C503F;line-height:2;margin-top:18px;">· Hasta 10 pacientes<br>· Planes manuales<br>· WhatsApp manual</div></div>
+        <div class="ln-price" style="background:#1F4E3D;border-radius:16px;padding:28px;color:#fff;position:relative;"><span style="position:absolute;top:18px;right:18px;font-family:'Geist Mono';font-size:9px;text-transform:uppercase;background:rgba(255,255,255,.16);padding:4px 9px;border-radius:100px;">Popular</span><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:12px;">Pro</div><div style="font-family:'Big Shoulders Display';font-weight:900;font-size:48px;line-height:.85;">S/ 79<span style="font-family:'Geist Mono';font-size:13px;color:rgba(255,255,255,.6);font-weight:400;">/mes</span></div><div style="font-family:'Geist';font-size:13px;color:rgba(255,255,255,.85);line-height:2;margin-top:18px;">· Pacientes ilimitados<br>· Planes con IA + portal<br>· Agentes de WhatsApp</div></div>
+        <div class="ln-price" style="background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:28px;"><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Clínica</div><div style="font-family:'Big Shoulders Display';font-weight:900;font-size:48px;line-height:.85;">S/ 199<span style="font-family:'Geist Mono';font-size:13px;color:#9A8F76;font-weight:400;">/mes</span></div><div style="font-family:'Geist';font-size:13px;color:#5C503F;line-height:2;margin-top:18px;">· Todo lo de Pro<br>· Multi-nutricionista<br>· Subdominio propio</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding:0 48px 90px;">
+    <div style="max-width:1440px;margin:0 auto;background:#1A1714;border-radius:24px;padding:64px 56px;text-align:center;color:#EFE9DC;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(79,181,140,.18),transparent 70%);"></div>
+      <div style="position:relative;">
+        <h2 style="font-family:'Big Shoulders Display';font-weight:800;font-size:clamp(40px,5.5vw,72px);line-height:.92;letter-spacing:-.025em;text-transform:uppercase;margin:0 0 18px;">Tu consultorio,<br><span style="color:#4FB58C;">en otra liga.</span></h2>
+        <p style="font-family:'Inter Tight';font-size:18px;color:rgba(239,233,220,.75);max-width:480px;margin:0 auto 30px;line-height:1.5;">Prueba KCAELUM gratis 14 días. Sin tarjeta, sin compromiso.</p>
+        <a href="#" style="display:inline-block;font-family:'Geist';font-size:15px;font-weight:600;padding:15px 30px;background:#4FB58C;color:#0E0D0B;border-radius:10px;text-decoration:none;">Empezar gratis →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="padding:40px 48px;border-top:1px solid #E5DECE;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+    <span style="font-family:'Big Shoulders Display';font-weight:800;font-size:18px;text-transform:uppercase;">Kcaelum</span>
+    <div style="font-family:'Geist';font-size:12.5px;color:#9A8F76;display:flex;gap:22px;"><span>Términos</span><span>Privacidad</span><span>Contacto</span></div>
+    <span style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">© 2026 · Hecho en Perú 🇵🇪</span>
+  </footer>
+
+</div>
+</x-dc>

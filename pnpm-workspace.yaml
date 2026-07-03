@@ -1,0 +1,11 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "packages/integrations/*"
+
+# pnpm v10+ lee los overrides desde este archivo, no desde package.json.
+# Pinneamos @types/react y @types/react-dom a v19 porque Expo SDK 52 jala v18
+# por transitivas y rompe el typecheck de Next 15 si no forzamos la versión.
+overrides:
+  "@types/react": "19.2.15"
+  "@types/react-dom": "19.2.3"

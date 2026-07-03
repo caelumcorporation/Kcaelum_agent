@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#1F4E3D">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#1F4E3D"/>
+    <text x="600" y="470" text-anchor="middle" font-family="'Big Shoulders Display',Impact,sans-serif" font-weight="900" font-size="300" fill="#F5EFE4" letter-spacing="-8">K</text>
+    <circle cx="600" cy="600" r="14" fill="#4FB58C"/>
+  </svg>
+</template>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter+Tight:wght@300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  @keyframes kc-pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .card{transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;}
+  .card:hover{transform:translateY(-3px);border-color:#1F4E3D;box-shadow:0 14px 30px -16px rgba(26,23,20,.3);}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F5EFE4;color:#1A1714;font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:'ss01' on;padding:52px 60px 96px;">
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:56px;">
+    <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:-.01em;">Kcaelum</span>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9A8F76;">Handoff · Claude Code</span>
+  </div>
+
+  <div style="max-width:1100px;">
+    <div style="display:inline-flex;align-items:center;gap:10px;font-family:'Geist Mono',monospace;font-size:11px;background:rgba(31,78,61,.07);color:#1F4E3D;padding:7px 14px;border-radius:100px;border:1px solid rgba(31,78,61,.18);margin-bottom:26px;"><span style="width:6px;height:6px;border-radius:50%;background:#1F4E3D;box-shadow:0 0 6px #1F4E3D;animation:kc-pulse 2s ease-in-out infinite;"></span>Sistema de diseño completo</div>
+    <h1 style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(52px,7vw,96px);line-height:.88;letter-spacing:-.025em;text-transform:uppercase;margin:0;">Paquete de<br><span style="color:#1F4E3D;">handoff</span></h1>
+    <p style="font-family:'Inter Tight',sans-serif;font-size:18px;line-height:1.55;color:#5C503F;max-width:640px;margin:24px 0 0;">Todas las pantallas de KCAELUM + los tokens, en un solo lugar. Haz clic en cualquier tarjeta para abrir la pantalla.</p>
+  </div>
+
+  <!-- build order -->
+  <div style="margin-top:44px;max-width:1100px;background:#1A1714;border-radius:18px;padding:30px 34px;color:#EFE9DC;">
+    <div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7BC4A6;margin-bottom:18px;">Orden recomendado para implementar</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;">
+      <div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:30px;color:#4FB58C;line-height:.9;">1</div><div style="font-family:'Inter Tight';font-weight:600;font-size:15px;margin:6px 0 4px;">Tokens</div><div style="font-family:'Geist';font-size:12.5px;color:rgba(239,233,220,.7);line-height:1.45;">Variables CSS claro/oscuro + par deep/bright del acento.</div></div>
+      <div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:30px;color:#4FB58C;line-height:.9;">2</div><div style="font-family:'Inter Tight';font-weight:600;font-size:15px;margin:6px 0 4px;">Chrome + motion</div><div style="font-family:'Geist';font-size:12.5px;color:rgba(239,233,220,.7);line-height:1.45;">Header + sidebar + keyframes + count-up reutilizables.</div></div>
+      <div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:30px;color:#4FB58C;line-height:.9;">3</div><div style="font-family:'Inter Tight';font-weight:600;font-size:15px;margin:6px 0 4px;">Pantallas nutri</div><div style="font-family:'Geist';font-size:12.5px;color:rgba(239,233,220,.7);line-height:1.45;">Componer contenido sobre el chrome, pantalla por pantalla.</div></div>
+      <div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:30px;color:#4FB58C;line-height:.9;">4</div><div style="font-family:'Inter Tight';font-weight:600;font-size:15px;margin:6px 0 4px;">Portal paciente</div><div style="font-family:'Geist';font-size:12.5px;color:rgba(239,233,220,.7);line-height:1.45;">Modo oscuro, mobile-first, acento heredado del nutri.</div></div>
+    </div>
+  </div>
+
+  <!-- FUNDAMENTO -->
+  <div style="display:flex;align-items:center;gap:14px;margin:56px 0 20px;max-width:1100px;"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;">Fundamento</span><span style="height:1px;flex:1;background:#D8CFB8;"></span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1100px;">
+    <a class="card" href="Design%20Tokens%20-%20Handoff.dc.html" style="text-decoration:none;color:inherit;background:#1F4E3D;border:1px solid #1F4E3D;border-radius:16px;padding:24px;display:block;"><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:10px;">Fuente de verdad</div><div style="font-family:'Inter Tight';font-weight:600;font-size:21px;color:#fff;">Design Tokens →</div><div style="font-family:'Geist';font-size:13px;color:rgba(255,255,255,.8);margin-top:8px;line-height:1.5;">Colores, tipografía, componentes, movimiento, reglas de oro.</div></a>
+    <a class="card" href="Landing.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:24px;display:block;"><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:10px;">Marca</div><div style="font-family:'Inter Tight';font-weight:600;font-size:21px;">Landing →</div><div style="font-family:'Geist';font-size:13px;color:#5C503F;margin-top:8px;line-height:1.5;">Hero, features, precios, CTA. Big Shoulders en grande.</div></a>
+    <a class="card" href="catalogo/00-indice.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:24px;display:block;"><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:10px;">Estados</div><div style="font-family:'Inter Tight';font-weight:600;font-size:21px;">Catálogo Lote 4 →</div><div style="font-family:'Geist';font-size:13px;color:#5C503F;margin-top:8px;line-height:1.5;">Vacío · loading · error de cada pantalla nueva.</div></a>
+  </div>
+
+  <!-- NUTRI -->
+  <div style="display:flex;align-items:center;gap:14px;margin:48px 0 20px;max-width:1100px;"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;">App del nutricionista</span><span style="height:1px;flex:1;background:#D8CFB8;"></span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1100px;">
+    <a class="card" href="Dashboard%20Cockpit.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:22px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#1F4E3D;margin-bottom:9px;">Página completa · con motion</div><div style="font-family:'Inter Tight';font-weight:600;font-size:18px;">Dashboard cockpit →</div></a>
+    <a class="card" href="Ficha%20Workspace.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:22px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#1F4E3D;margin-bottom:9px;">Página completa · con motion</div><div style="font-family:'Inter Tight';font-weight:600;font-size:18px;">Ficha-workspace →</div></a>
+    <a class="card" href="Finanzas.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:22px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#1F4E3D;margin-bottom:9px;">Página completa · con motion</div><div style="font-family:'Inter Tight';font-weight:600;font-size:18px;">Finanzas →</div></a>
+    <a class="card" href="Pantallas%20Nutri%201%20-%20Uso%20diario.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:22px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;margin-bottom:9px;">Set 1 · contenido</div><div style="font-family:'Inter Tight';font-weight:600;font-size:18px;">Pacientes · Citas · Alimentos · Adherencia →</div></a>
+    <a class="card" href="Pantallas%20Nutri%202%20-%20Biblioteca.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:22px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;margin-bottom:9px;">Set 2 · contenido</div><div style="font-family:'Inter Tight';font-weight:600;font-size:18px;">Planes · Plantillas · Recetas · Packs →</div></a>
+    <a class="card" href="Pantallas%20Nutri%203%20-%20Plan%20Builder.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:22px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;margin-bottom:9px;">Set 3 · contenido</div><div style="font-family:'Inter Tight';font-weight:600;font-size:18px;">Plan Builder →</div></a>
+    <a class="card" href="Pantallas%20Nutri%204%20-%20Settings%20%2B%20Auth.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:22px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;margin-bottom:9px;">Set 4 · contenido</div><div style="font-family:'Inter Tight';font-weight:600;font-size:18px;">Settings · Login · Signup →</div></a>
+  </div>
+
+  <!-- PORTAL -->
+  <div style="display:flex;align-items:center;gap:14px;margin:48px 0 20px;max-width:1100px;"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;">Portal del paciente · oscuro cinemático</span><span style="height:1px;flex:1;background:#D8CFB8;"></span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1100px;">
+    <a class="card" href="Portal%20Paciente.dc.html" style="text-decoration:none;color:inherit;background:#14120E;border:1px solid #221F18;border-radius:16px;padding:22px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#4FB58C;margin-bottom:9px;">Mobile</div><div style="font-family:'Inter Tight';font-weight:600;font-size:18px;color:#EFE9DC;">Home · Plan · Mediciones →</div></a>
+    <a class="card" href="Portal%20Paciente%20-%20Agenda%20Chat%20Perfil.dc.html" style="text-decoration:none;color:inherit;background:#14120E;border:1px solid #221F18;border-radius:16px;padding:22px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#4FB58C;margin-bottom:9px;">Mobile</div><div style="font-family:'Inter Tight';font-weight:600;font-size:18px;color:#EFE9DC;">Agenda · Chat · Perfil →</div></a>
+    <a class="card" href="Portal%20Paciente%20-%20Invitacion.dc.html" style="text-decoration:none;color:inherit;background:#14120E;border:1px solid #221F18;border-radius:16px;padding:22px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#4FB58C;margin-bottom:9px;">Mobile · entrada</div><div style="font-family:'Inter Tight';font-weight:600;font-size:18px;color:#EFE9DC;">Invitación · Crear cuenta →</div></a>
+    <a class="card" href="Portal%20Paciente%20-%20Direcciones.dc.html" style="text-decoration:none;color:inherit;background:#14120E;border:1px solid #221F18;border-radius:16px;padding:22px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#6B6358;margin-bottom:9px;">Referencia</div><div style="font-family:'Inter Tight';font-weight:600;font-size:18px;color:#EFE9DC;">3 direcciones de alma →</div></a>
+    <a class="card" href="Portal%20-%20Acento%20tuneable.dc.html" style="text-decoration:none;color:inherit;background:#14120E;border:1px solid #221F18;border-radius:16px;padding:22px;display:block;"><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#6B6358;margin-bottom:9px;">Referencia</div><div style="font-family:'Inter Tight';font-weight:600;font-size:18px;color:#EFE9DC;">Acento tuneable · 4 colores →</div></a>
+  </div>
+
+  <div style="max-width:1100px;margin-top:40px;font-family:'Geist Mono',monospace;font-size:11px;color:#9A8F76;line-height:1.7;">Nota para CC · las páginas completas (cockpit, ficha, finanzas) traen el chrome + el sistema de movimiento. Los "sets de contenido" muestran solo el área &lt;main&gt; — componer con ese mismo chrome. El portal usa el modo oscuro con el acento del nutri heredado (par deep/bright).</div>
+
+</div>
+</x-dc>
+</body>
+</html>

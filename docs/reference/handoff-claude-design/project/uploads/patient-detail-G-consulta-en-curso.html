@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Consulta en curso · stepper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5EFE4;
+  --bg-elevated: #FFFFFF;
+  --bg-soft: #FBF7EC;
+  --fg: #1A1714;
+  --fg-muted: #5C503F;
+  --fg-faint: #9A8F76;
+  --border: #E5DECE;
+  --border-strong: #D8CFB8;
+  --accent: #1F4E3D;
+  --accent-bright: #2A6B53;
+  --accent-glow: rgba(31, 78, 61, 0.10);
+  --warn: #D4B872;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter Tight', sans-serif;
+  background: var(--bg); color: var(--fg);
+  min-height: 100vh;
+}
+.display, h1, h2 { font-family: 'Big Shoulders Display', sans-serif; letter-spacing: -0.02em; line-height: 1; font-weight: 800; }
+button { font-family: 'Geist', sans-serif; }
+
+/* Top bar */
+.topbar {
+  display: grid; grid-template-columns: auto 1fr auto;
+  gap: 24px; align-items: center;
+  padding: 16px 40px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-strong);
+  position: sticky; top: 0; z-index: 10;
+}
+.tb-back {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg-muted); cursor: pointer;
+}
+.tb-center { display: flex; gap: 14px; align-items: center; justify-content: center; }
+.tb-name {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800; font-size: 22px; letter-spacing: -0.01em;
+}
+.tb-badge {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  padding: 4px 10px; border-radius: 5px;
+  background: var(--accent-glow); color: var(--accent);
+  border: 1px solid var(--accent);
+  display: inline-flex; gap: 6px; align-items: center;
+}
+.tb-timer {
+  font-family: 'Geist Mono', monospace; font-size: 13px;
+  color: var(--fg-muted);
+  display: inline-flex; gap: 6px; align-items: center;
+}
+.dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); animation: pulse 1.5s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+.tb-actions { display: flex; gap: 8px; }
+.btn {
+  font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 500;
+  padding: 10px 16px; border-radius: 8px;
+  border: 1px solid var(--border-strong); background: var(--bg-elevated);
+  color: var(--fg); cursor: pointer;
+}
+.btn-primary {
+  background: var(--accent); color: white; border-color: var(--accent);
+  font-weight: 600;
+}
+.btn-ghost { border: none; background: transparent; color: var(--fg-muted); }
+.btn-warn {
+  background: var(--bg-soft); border-color: var(--warn); color: #6B4D0F;
+}
+
+/* Layout */
+.layout {
+  display: grid; grid-template-columns: 1fr 320px;
+  min-height: calc(100vh - 64px);
+}
+
+/* Main */
+.main { padding: 32px 40px 64px; }
+
+/* Stepper */
+.stepper {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 0; margin-bottom: 40px;
+  position: relative;
+}
+.stepper::before {
+  content: ''; position: absolute;
+  left: 24px; right: 24px; top: 14px;
+  height: 1px; background: var(--border-strong);
+  z-index: 0;
+}
+.step {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  position: relative; z-index: 1;
+  cursor: pointer;
+}
+.step-circle {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  display: grid; place-items: center;
+  font-family: 'Geist Mono', monospace; font-size: 12px;
+  color: var(--fg-faint); font-weight: 600;
+}
+.step.done .step-circle {
+  background: var(--accent); color: white; border-color: var(--accent);
+}
+.step.done .step-circle::before { content: '✓'; }
+.step.done .step-circle span { display: none; }
+.step.active .step-circle {
+  background: var(--bg-elevated); border: 2px solid var(--accent);
+  color: var(--accent);
+}
+.step-name {
+  font-family: 'Geist', sans-serif; font-size: 12px;
+  color: var(--fg-faint); font-weight: 500;
+  text-align: center;
+}
+.step.done .step-name { color: var(--fg-muted); }
+.step.active .step-name { color: var(--fg); font-weight: 600; }
+
+/* Content */
+.content-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px 36px;
+}
+.content-eyebrow {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--accent); margin-bottom: 10px;
+}
+.content-title {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800; font-size: 36px; line-height: 1;
+  letter-spacing: -0.02em; margin-bottom: 28px;
+}
+
+.field-group { margin-bottom: 24px; }
+.field-label {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--fg-faint); margin-bottom: 10px;
+  display: block;
+}
+.input, textarea.input {
+  width: 100%;
+  font-family: 'Geist', sans-serif; font-size: 14px;
+  padding: 11px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px; background: var(--bg-soft);
+  color: var(--fg); resize: vertical;
+}
+.input:focus { outline: none; border-color: var(--accent); background: var(--bg-elevated); }
+
+/* Chips */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  font-family: 'Geist', sans-serif; font-size: 12px;
+  padding: 7px 14px; border-radius: 20px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated); color: var(--fg-muted);
+  cursor: pointer;
+}
+.chip.active {
+  background: var(--accent); color: white; border-color: var(--accent);
+  font-weight: 500;
+}
+.chip.warn-active {
+  background: rgba(212, 184, 114, 0.2); color: #6B4D0F;
+  border-color: var(--warn); font-weight: 500;
+}
+
+/* Slider */
+.slider-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 16px;
+  align-items: center;
+}
+.slider {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 6px;
+  background: var(--border-strong); border-radius: 3px;
+  outline: none;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); cursor: pointer;
+  border: 3px solid var(--bg-elevated);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.slider-val {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800; font-size: 28px; min-width: 48px;
+  text-align: right; color: var(--accent);
+}
+
+/* Stepper actions */
+.step-actions {
+  display: flex; gap: 12px; justify-content: space-between;
+  margin-top: 32px; padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--border-strong);
+  padding: 32px 28px;
+}
+.sb-title {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--fg-faint); margin-bottom: 20px;
+}
+
+.sb-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.sb-label { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--fg-muted); }
+.sb-val { font-family: 'Big Shoulders Display', sans-serif; font-weight: 700; font-size: 18px; }
+
+.sb-section { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+.sb-block {
+  background: var(--bg-soft); border-radius: 10px;
+  padding: 14px 16px;
+}
+.sb-block-label {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  color: var(--fg-faint); text-transform: uppercase; letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+.sb-block-val {
+  font-family: 'Geist', sans-serif; font-size: 13px;
+  color: var(--fg); line-height: 1.5;
+}
+
+.alert-row {
+  display: flex; gap: 8px; padding: 10px 12px;
+  background: rgba(212, 184, 114, 0.15);
+  border: 1px solid var(--warn); border-radius: 8px;
+  margin-top: 12px;
+}
+.alert-icon {
+  font-family: 'Geist Mono', monospace; color: #6B4D0F;
+  font-size: 13px;
+}
+.alert-text {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  color: #6B4D0F; line-height: 1.5;
+}
+
+.annotation {
+  position: fixed; right: 24px; bottom: 24px;
+  background: var(--fg); color: var(--bg);
+  padding: 18px 20px; border-radius: 10px;
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  max-width: 290px; line-height: 1.55; z-index: 20;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.annotation strong { font-family: 'Geist', sans-serif; font-size: 12px; display: block; margin-bottom: 8px; color: #7BC4A6; letter-spacing: 0.05em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="annotation">
+    <strong>G · Consulta en curso</strong>
+    Pantalla dedicada. Topbar minimal + stepper de 5 pasos. Sidebar derecho con resumen del paciente para no perder contexto.
+  </div>
+
+  <header class="topbar">
+    <div class="tb-back">← Salir de la consulta</div>
+    <div class="tb-center">
+      <span class="tb-name">Bruno Chavez</span>
+      <span class="tb-badge">⊡ Virtual · Meet</span>
+      <span class="tb-timer"><span class="dot"></span> En curso · 12:47</span>
+    </div>
+    <div class="tb-actions">
+      <button class="btn">Guardar y pausar</button>
+      <button class="btn btn-primary">Finalizar consulta →</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="main">
+      <nav class="stepper">
+        <div class="step done">
+          <div class="step-circle"><span>1</span></div>
+          <div class="step-name">Anamnesis</div>
+        </div>
+        <div class="step active">
+          <div class="step-circle"><span>2</span></div>
+          <div class="step-name">Mediciones</div>
+        </div>
+        <div class="step">
+          <div class="step-circle"><span>3</span></div>
+          <div class="step-name">Plan</div>
+        </div>
+        <div class="step">
+          <div class="step-circle"><span>4</span></div>
+          <div class="step-name">Pago</div>
+        </div>
+        <div class="step">
+          <div class="step-circle"><span>5</span></div>
+          <div class="step-name">Próxima cita</div>
+        </div>
+      </nav>
+
+      <div class="content-card">
+        <div class="content-eyebrow">Paso 2 · Mediciones</div>
+        <h2 class="content-title">Registremos las medidas de hoy</h2>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+          <div class="field-group" style="margin: 0;">
+            <label class="field-label">Peso (kg)</label>
+            <div class="slider-row">
+              <input type="range" class="slider" min="40" max="120" value="71.8">
+              <span class="slider-val">71.8</span>
+            </div>
+          </div>
+          <div class="field-group" style="margin: 0;">
+            <label class="field-label">Cintura (cm)</label>
+            <div class="slider-row">
+              <input type="range" class="slider" min="50" max="130" value="86">
+              <span class="slider-val">86</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+          <div class="field-group" style="margin: 0;">
+            <label class="field-label">Cadera (cm)</label>
+            <input class="input" value="98" type="text">
+          </div>
+          <div class="field-group" style="margin: 0;">
+            <label class="field-label">% grasa (opcional)</label>
+            <input class="input" placeholder="—" type="text">
+          </div>
+          <div class="field-group" style="margin: 0;">
+            <label class="field-label">Σ6 pliegues</label>
+            <input class="input" placeholder="—" type="text">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Observaciones de la medición</label>
+          <textarea class="input" rows="2" placeholder="Cambios visibles, edema, postura..."></textarea>
+        </div>
+
+        <div class="step-actions">
+          <button class="btn">← Volver a Anamnesis</button>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn">Saltar este paso</button>
+            <button class="btn btn-primary">Guardar y continuar →</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sb-title">Datos del paciente</div>
+
+      <div class="sb-row">
+        <span class="sb-label">Objetivo</span>
+        <span class="sb-val" style="font-size: 13px;">Bajar peso</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Edad · sexo</span>
+        <span class="sb-val">28a · F</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Altura</span>
+        <span class="sb-val">174cm</span>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-title">Medición anterior · 25 may</div>
+        <div class="sb-row">
+          <span class="sb-label">Peso</span>
+          <span class="sb-val">72.5<span style="font-family: 'Geist Mono'; font-size: 11px; color: var(--fg-muted); margin-left: 3px; font-weight: 400;">kg</span></span>
+        </div>
+        <div class="sb-row">
+          <span class="sb-label">Cintura</span>
+          <span class="sb-val">88<span style="font-family: 'Geist Mono'; font-size: 11px; color: var(--fg-muted); margin-left: 3px; font-weight: 400;">cm</span></span>
+        </div>
+        <div class="sb-row">
+          <span class="sb-label">IMC</span>
+          <span class="sb-val">23.9</span>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-title">Plan vigente</div>
+        <div class="sb-block">
+          <div class="sb-block-label">Bajada controlada</div>
+          <div class="sb-block-val">1850 kcal · 5 comidas<br>C 185 · P 130 · G 68</div>
+        </div>
+        <div class="alert-row">
+          <span class="alert-icon">⚠</span>
+          <span class="alert-text">Adherencia 7d: 72% · racha 3d. Refuerzo recomendado.</span>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-title">Banderas clínicas</div>
+        <div class="sb-block">
+          <div class="sb-block-val" style="color: var(--fg-faint); font-style: italic;">Sin alergias ni medicamentos registrados.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

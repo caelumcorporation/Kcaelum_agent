@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter+Tight:wght@400..700&family=Geist:wght@300..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+</helmet>
+<div style="min-width:100%;width:max-content;min-height:100vh;box-sizing:border-box;padding:48px;background:#e7e5df;font-family:'Geist',sans-serif;color:#1A1714;-webkit-font-smoothing:antialiased;">
+
+  <div style="margin-bottom:34px;max-width:820px;">
+    <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1F4E3D;margin-bottom:12px;">Workflow consulta v2 · 04</div>
+    <h1 style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:52px;line-height:.9;letter-spacing:-.02em;text-transform:uppercase;margin:0;">Anamnesis ·<br>Seguimiento</h1>
+    <p style="font-family:'Inter Tight',sans-serif;font-size:16px;line-height:1.55;color:#5C503F;max-width:640px;margin:18px 0 0;">El mismo Paso 1, pero para una consulta de control. Campos enfocados en la evolución: relato de la semana, síntomas, cumplimiento reportado y cambios de medicación. Quick action para copiar la anamnesis anterior.</p>
+  </div>
+
+  <div style="display:flex;gap:38px;align-items:flex-start;">
+
+    <!-- helper: stepper block repeated -->
+    <!-- FRAME 1 · VACÍA -->
+    <div style="flex:none;width:760px;">
+      <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Vacía</div>
+      <div style="background:#F5EFE4;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden;">
+        <div style="display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;padding:14px 24px;background:#fff;border-bottom:1px solid #D8CFB8;">
+          <span style="font-family:'Geist Mono';font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#5C503F;">← Salir</span>
+          <div style="display:flex;gap:12px;align-items:center;justify-content:center;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:20px;">María Quispe</span><span style="font-family:'Geist Mono';font-size:9px;text-transform:uppercase;letter-spacing:.1em;background:rgba(31,78,61,.1);color:#1F4E3D;border:1px solid #1F4E3D;padding:3px 8px;border-radius:5px;">Virtual · Meet</span><span style="font-family:'Geist Mono';font-size:11px;color:#5C503F;">En curso · 04:52</span></div>
+          <span style="font-family:'Geist';font-size:12px;font-weight:600;color:#fff;background:#1F4E3D;padding:9px 14px;border-radius:8px;">Finalizar →</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);position:relative;padding:22px 24px 0;">
+          <div style="position:absolute;left:48px;right:48px;top:36px;height:1px;background:#D8CFB8;"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;"><div style="width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #1F4E3D;color:#1F4E3D;display:grid;place-items:center;font-family:'Geist Mono';font-size:12px;font-weight:600;">1</div><span style="font-size:12px;font-weight:600;">Anamnesis</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;"><div style="width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #D8CFB8;color:#9A8F76;display:grid;place-items:center;font-family:'Geist Mono';font-size:12px;">2</div><span style="font-size:12px;color:#9A8F76;">Mediciones</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;"><div style="width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #D8CFB8;color:#9A8F76;display:grid;place-items:center;font-family:'Geist Mono';font-size:12px;">3</div><span style="font-size:12px;color:#9A8F76;">Plan</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;"><div style="width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #D8CFB8;color:#9A8F76;display:grid;place-items:center;font-family:'Geist Mono';font-size:12px;">4</div><span style="font-size:12px;color:#9A8F76;">Pago</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;"><div style="width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #D8CFB8;color:#9A8F76;display:grid;place-items:center;font-family:'Geist Mono';font-size:12px;">5</div><span style="font-size:12px;color:#9A8F76;">Próxima cita</span></div>
+        </div>
+        <div style="padding:24px;">
+          <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:28px 30px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;">
+              <div><div style="font-family:'Geist Mono';font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#1F4E3D;margin-bottom:8px;">Paso 1 · Anamnesis · Control</div><h2 style="font-family:'Big Shoulders Display';font-weight:800;font-size:34px;line-height:1;letter-spacing:-.02em;margin:0;">¿Cómo se sintió María?</h2></div>
+              <div style="display:flex;align-items:center;gap:8px;background:#FBF7EC;border:1px solid #E5DECE;border-radius:9px;padding:7px 10px;"><span style="font-family:'Geist Mono';font-size:10px;color:#5C503F;">¿Primera consulta?</span><span style="font-family:'Geist';font-size:12px;color:#9A8F76;padding:4px 8px;">Sí</span><span style="font-family:'Geist';font-size:12px;font-weight:600;background:#1F4E3D;color:#fff;padding:4px 11px;border-radius:6px;">No</span></div>
+            </div>
+            <!-- quick action -->
+            <div style="display:flex;align-items:center;gap:10px;background:#FBF7EC;border:1px dashed #D8CFB8;border-radius:10px;padding:11px 15px;margin-bottom:22px;cursor:pointer;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1F4E3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span style="font-family:'Geist';font-size:12.5px;color:#1F4E3D;font-weight:500;">Copiar anamnesis de la consulta anterior</span><span style="font-family:'Geist Mono';font-size:10px;color:#9A8F76;margin-left:auto;">15 jun 2026</span></div>
+            <!-- relato -->
+            <div style="margin-bottom:22px;"><label style="display:block;font-family:'Geist Mono';font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#9A8F76;margin-bottom:9px;">Relato de la semana</label><div style="background:#FBF7EC;border:1px solid #D8CFB8;border-radius:8px;padding:13px 14px;font-family:'Geist';font-size:13.5px;color:#B8AE93;min-height:70px;">Cómo se sintió, energía, apetito, adherencia percibida…</div></div>
+            <!-- síntomas -->
+            <div style="margin-bottom:24px;"><label style="display:block;font-family:'Geist Mono';font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#9A8F76;margin-bottom:9px;">Síntomas</label><div style="display:flex;gap:6px;flex-wrap:wrap;"><span style="font-family:'Geist';font-size:12px;padding:6px 13px;border-radius:20px;border:1px solid #D8CFB8;background:#fff;color:#5C503F;">Energía baja</span><span style="font-family:'Geist';font-size:12px;padding:6px 13px;border-radius:20px;border:1px solid #D8CFB8;background:#fff;color:#5C503F;">Mal sueño</span><span style="font-family:'Geist';font-size:12px;padding:6px 13px;border-radius:20px;border:1px solid #D8CFB8;background:#fff;color:#5C503F;">Hambre constante</span><span style="font-family:'Geist';font-size:12px;padding:6px 13px;border-radius:20px;border:1px solid #D8CFB8;background:#fff;color:#5C503F;">Ansiedad</span><span style="font-family:'Geist';font-size:12px;padding:6px 13px;border-radius:20px;border:1px solid #D8CFB8;background:#fff;color:#5C503F;">Digestión pesada</span><span style="font-family:'Geist';font-size:12px;padding:6px 13px;border-radius:20px;border:1px solid #D8CFB8;background:#fff;color:#5C503F;">Antojos dulces</span><span style="font-family:'Geist';font-size:12px;padding:6px 13px;border-radius:20px;border:1px solid #D8CFB8;background:#fff;color:#5C503F;">Estreñimiento</span></div></div>
+            <!-- cumplimiento -->
+            <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin-bottom:8px;">
+              <div><label style="display:block;font-family:'Geist Mono';font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#9A8F76;margin-bottom:14px;">Cumplimiento del plan reportado</label><div style="display:flex;align-items:center;gap:16px;"><div style="flex:1;height:6px;border-radius:3px;background:#D8CFB8;position:relative;"><span style="position:absolute;left:0;top:50%;transform:translate(0,-50%);width:22px;height:22px;border-radius:50%;background:#1F4E3D;border:3px solid #fff;box-shadow:0 0 0 1px #1F4E3D;"></span></div><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:28px;color:#9A8F76;min-width:60px;text-align:right;">—%</span></div></div>
+              <div><label style="display:block;font-family:'Geist Mono';font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#9A8F76;margin-bottom:9px;">Cambios en medicación</label><div style="background:#FBF7EC;border:1px solid #D8CFB8;border-radius:8px;padding:11px 13px;font-family:'Geist';font-size:12.5px;color:#B8AE93;">Nuevos, suspensiones, dosis…</div></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:26px;padding-top:20px;border-top:1px solid #E5DECE;"><span style="font-family:'Geist';font-size:13px;color:#9A8F76;padding:10px 0;">Paso 1 de 5</span><div style="display:flex;gap:8px;"><span style="font-family:'Geist';font-size:13px;font-weight:500;color:#5C503F;border:1px solid #D8CFB8;background:#fff;padding:10px 16px;border-radius:8px;">Saltar</span><span style="font-family:'Geist';font-size:13px;font-weight:600;color:#fff;background:#1F4E3D;padding:10px 18px;border-radius:8px;">Guardar y continuar →</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRAME 2 · PRE-LLENADA + ALERTA -->
+    <div style="flex:none;width:760px;">
+      <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Pre-llenada (consulta anterior) + alerta</div>
+      <div style="background:#F5EFE4;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden;">
+        <div style="display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;padding:14px 24px;background:#fff;border-bottom:1px solid #D8CFB8;">
+          <span style="font-family:'Geist Mono';font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#5C503F;">← Salir</span>
+          <div style="display:flex;gap:12px;align-items:center;justify-content:center;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:20px;">María Quispe</span><span style="font-family:'Geist Mono';font-size:9px;text-transform:uppercase;letter-spacing:.1em;background:rgba(31,78,61,.1);color:#1F4E3D;border:1px solid #1F4E3D;padding:3px 8px;border-radius:5px;">Virtual · Meet</span><span style="font-family:'Geist Mono';font-size:11px;color:#5C503F;">En curso · 07:30</span></div>
+          <span style="font-family:'Geist';font-size:12px;font-weight:600;color:#fff;background:#1F4E3D;padding:9px 14px;border-radius:8px;">Finalizar →</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);position:relative;padding:22px 24px 0;">
+          <div style="position:absolute;left:48px;right:48px;top:36px;height:1px;background:#D8CFB8;"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;"><div style="width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #1F4E3D;color:#1F4E3D;display:grid;place-items:center;font-family:'Geist Mono';font-size:12px;font-weight:600;">1</div><span style="font-size:12px;font-weight:600;">Anamnesis</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;"><div style="width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #D8CFB8;color:#9A8F76;display:grid;place-items:center;font-family:'Geist Mono';font-size:12px;">2</div><span style="font-size:12px;color:#9A8F76;">Mediciones</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;"><div style="width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #D8CFB8;color:#9A8F76;display:grid;place-items:center;font-family:'Geist Mono';font-size:12px;">3</div><span style="font-size:12px;color:#9A8F76;">Plan</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;"><div style="width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #D8CFB8;color:#9A8F76;display:grid;place-items:center;font-family:'Geist Mono';font-size:12px;">4</div><span style="font-size:12px;color:#9A8F76;">Pago</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;"><div style="width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #D8CFB8;color:#9A8F76;display:grid;place-items:center;font-family:'Geist Mono';font-size:12px;">5</div><span style="font-size:12px;color:#9A8F76;">Próxima cita</span></div>
+        </div>
+        <div style="padding:24px;">
+          <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:28px 30px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;">
+              <div><div style="font-family:'Geist Mono';font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#1F4E3D;margin-bottom:8px;">Paso 1 · Anamnesis · Control</div><h2 style="font-family:'Big Shoulders Display';font-weight:800;font-size:34px;line-height:1;letter-spacing:-.02em;margin:0;">¿Cómo se sintió María?</h2></div>
+              <div style="display:flex;align-items:center;gap:8px;background:#FBF7EC;border:1px solid #E5DECE;border-radius:9px;padding:7px 10px;"><span style="font-family:'Geist Mono';font-size:10px;color:#5C503F;">¿Primera consulta?</span><span style="font-family:'Geist';font-size:12px;color:#9A8F76;padding:4px 8px;">Sí</span><span style="font-family:'Geist';font-size:12px;font-weight:600;background:#1F4E3D;color:#fff;padding:4px 11px;border-radius:6px;">No</span></div>
+            </div>
+            <!-- alerta crítica -->
+            <div style="display:flex;gap:12px;background:#FBEDEC;border:1px solid #E7BDB9;border-left:4px solid #B3261E;border-radius:10px;padding:13px 16px;margin-bottom:22px;"><span style="font-size:15px;line-height:1.2;">🚨</span><div style="flex:1;"><div style="font-family:'Geist';font-size:13px;font-weight:600;color:#1A1714;">Adherencia bajó 30% esta semana vs la anterior.</div><div style="font-family:'Geist';font-size:12px;color:#7C4A45;margin-top:2px;">Conversar antes de ajustar el plan. <span style="color:#B3261E;text-decoration:underline;cursor:pointer;">Ver reporte →</span></div></div></div>
+            <div style="margin-bottom:22px;"><label style="display:block;font-family:'Geist Mono';font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#9A8F76;margin-bottom:9px;">Relato de la semana <span style="color:#1F4E3D;background:rgba(31,78,61,.08);border:1px solid rgba(31,78,61,.2);padding:1px 7px;border-radius:5px;margin-left:6px;letter-spacing:.04em;">Copiado · editado</span></label><div style="background:#fff;border:1px solid #D8CFB8;border-radius:8px;padding:13px 14px;font-family:'Geist';font-size:13.5px;color:#1A1714;line-height:1.55;">Semana difícil — mucho trabajo, comió fuera 3 veces (pollo a la brasa, ceviche). Energía baja a media tarde. Sí caminó pero no entrenó.</div></div>
+            <div style="margin-bottom:24px;"><label style="display:block;font-family:'Geist Mono';font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#9A8F76;margin-bottom:9px;">Síntomas</label><div style="display:flex;gap:6px;flex-wrap:wrap;"><span style="font-family:'Geist';font-size:12px;padding:6px 13px;border-radius:20px;border:1px solid #1F4E3D;background:#1F4E3D;color:#fff;font-weight:500;">Energía baja</span><span style="font-family:'Geist';font-size:12px;padding:6px 13px;border-radius:20px;border:1px solid #1F4E3D;background:#1F4E3D;color:#fff;font-weight:500;">Antojos dulces</span><span style="font-family:'Geist';font-size:12px;padding:6px 13px;border-radius:20px;border:1px solid #D8CFB8;background:#fff;color:#5C503F;">Mal sueño</span><span style="font-family:'Geist';font-size:12px;padding:6px 13px;border-radius:20px;border:1px solid #D8CFB8;background:#fff;color:#5C503F;">Ansiedad</span></div></div>
+            <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin-bottom:8px;">
+              <div><label style="display:block;font-family:'Geist Mono';font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#9A8F76;margin-bottom:14px;">Cumplimiento del plan reportado · <span style="color:#A6772A;">Bajo</span></label><div style="display:flex;align-items:center;gap:16px;"><div style="flex:1;height:6px;border-radius:3px;background:#D8CFB8;position:relative;"><div style="position:absolute;left:0;top:0;width:48%;height:100%;background:#A6772A;border-radius:3px;"></div><span style="position:absolute;left:48%;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:#A6772A;border:3px solid #fff;box-shadow:0 0 0 1px #A6772A;"></span></div><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:28px;color:#A6772A;min-width:60px;text-align:right;">48%</span></div></div>
+              <div><label style="display:block;font-family:'Geist Mono';font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#9A8F76;margin-bottom:9px;">Cambios en medicación</label><div style="background:#FBF7EC;border:1px solid #D8CFB8;border-radius:8px;padding:11px 13px;font-family:'Geist';font-size:12.5px;color:#1A1714;">Sin cambios · Metformina 850 mg</div></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:26px;padding-top:20px;border-top:1px solid #E5DECE;"><span style="font-family:'Geist';font-size:13px;color:#9A8F76;padding:10px 0;">Copiado de la consulta del 15 jun</span><div style="display:flex;gap:8px;"><span style="font-family:'Geist';font-size:13px;font-weight:500;color:#5C503F;border:1px solid #D8CFB8;background:#fff;padding:10px 16px;border-radius:8px;">Saltar</span><span style="font-family:'Geist';font-size:13px;font-weight:600;color:#fff;background:#1F4E3D;padding:10px 18px;border-radius:8px;">Guardar y continuar →</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRAME 3 · MOBILE -->
+    <div style="flex:none;width:390px;">
+      <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Mobile · control con alerta</div>
+      <div style="background:#F5EFE4;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:#fff;border-bottom:1px solid #D8CFB8;"><span style="font-family:'Geist Mono';font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#5C503F;">← Salir</span><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:16px;">María Quispe</span><span style="font-family:'Geist Mono';font-size:10px;color:#5C503F;">07:30</span></div>
+        <div style="display:flex;align-items:center;gap:6px;padding:14px 16px;background:#fff;border-bottom:1px solid #E5DECE;"><span style="width:24px;height:24px;flex:none;border-radius:50%;background:#fff;border:2px solid #1F4E3D;color:#1F4E3D;display:grid;place-items:center;font-family:'Geist Mono';font-size:11px;font-weight:600;">1</span><span style="font-size:13px;font-weight:600;">Anamnesis · Control</span><span style="font-family:'Geist Mono';font-size:10px;color:#9A8F76;margin-left:auto;">1 / 5</span></div>
+        <div style="padding:16px;">
+          <h2 style="font-family:'Big Shoulders Display';font-weight:800;font-size:26px;line-height:1;letter-spacing:-.02em;margin:0 0 14px;">¿Cómo se sintió María?</h2>
+          <div style="display:flex;gap:10px;background:#FBEDEC;border:1px solid #E7BDB9;border-left:4px solid #B3261E;border-radius:9px;padding:11px 13px;margin-bottom:16px;"><span style="font-size:14px;">🚨</span><div style="font-family:'Geist';font-size:11.5px;line-height:1.45;"><strong>Adherencia bajó 30%.</strong> <span style="color:#B3261E;text-decoration:underline;">Ver reporte →</span></div></div>
+          <div style="display:flex;align-items:center;gap:9px;background:#FBF7EC;border:1px dashed #D8CFB8;border-radius:9px;padding:10px 13px;margin-bottom:16px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F4E3D" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span style="font-family:'Geist';font-size:12px;color:#1F4E3D;font-weight:500;">Copiar anamnesis anterior</span></div>
+          <label style="display:block;font-family:'Geist Mono';font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#9A8F76;margin-bottom:8px;">Relato de la semana</label>
+          <div style="background:#FBF7EC;border:1px solid #D8CFB8;border-radius:8px;padding:12px;font-family:'Geist';font-size:13px;color:#B8AE93;min-height:64px;margin-bottom:16px;">Cómo se sintió, energía, apetito…</div>
+          <label style="display:block;font-family:'Geist Mono';font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#9A8F76;margin-bottom:8px;">Cumplimiento reportado</label>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;"><div style="flex:1;height:6px;border-radius:3px;background:#D8CFB8;position:relative;"><span style="position:absolute;left:0;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#1F4E3D;border:3px solid #fff;box-shadow:0 0 0 1px #1F4E3D;"></span></div><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:24px;color:#9A8F76;">—%</span></div>
+          <button style="width:100%;font-family:'Geist';font-size:14px;font-weight:600;color:#fff;background:#1F4E3D;padding:13px;border-radius:9px;border:none;">Guardar y continuar →</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!-- title: Bloque H · Seguridad -->
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter+Tight:wght@300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+</helmet>
+<div style="width:max-content;min-width:100%;min-height:100vh;box-sizing:border-box;padding:48px 56px 80px;background:#C7BCA1;font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+    <a href="00-indice.dc.html" style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5C503F;text-decoration:none;">← Índice</a>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5C503F;">Sistema v8 · locked</span>
+  </div>
+  <div style="display:flex;align-items:flex-end;gap:18px;margin-bottom:48px;">
+    <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:72px;line-height:.8;color:#1F4E3D;">H</span>
+    <div style="padding-bottom:6px;">
+      <div style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:34px;line-height:.9;text-transform:uppercase;color:#1A1714;letter-spacing:-.02em;">Seguridad</div>
+      <div style="font-family:'Geist Mono',monospace;font-size:12px;color:#5C503F;margin-top:6px;">2FA · sesiones activas · consentimiento · upload de marca · editor de cuestionario</div>
+    </div>
+  </div>
+
+  <!-- ░░░ 32 · Activar 2FA ░░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1A1714;font-weight:500;">32 · Activar 2FA</span>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;color:#9A8F76;">3 pasos + backup codes</span>
+    <span style="height:1px;flex:1;background:#A89E84;"></span>
+  </div>
+  <div style="display:flex;gap:40px;align-items:flex-start;margin-bottom:72px;flex-wrap:wrap;">
+
+    <!-- paso 1 QR -->
+    <div style="flex:none;width:560px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">32 · 2FA · <span style="color:#1F4E3D;">paso 1 · escanear QR</span></div>
+      <div style="height:540px;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;border:1px solid #B8AE93;position:relative;background:#F5EFE4;">
+        <div style="position:absolute;inset:0;background:rgba(26,23,20,.5);"></div>
+        <div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;">
+          <div style="background:#fff;border-radius:16px;width:100%;max-width:460px;box-shadow:0 24px 60px rgba(26,23,20,.3);overflow:hidden;">
+            <div style="padding:22px 28px 0;"><div style="display:flex;gap:6px;margin-bottom:18px;"><span style="height:5px;flex:1;border-radius:3px;background:#1F4E3D;"></span><span style="height:5px;flex:1;border-radius:3px;background:#E5DECE;"></span><span style="height:5px;flex:1;border-radius:3px;background:#E5DECE;"></span></div><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#1F4E3D;margin-bottom:7px;">Verificación en dos pasos · 1 de 3</div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:26px;line-height:1;letter-spacing:-.02em;">Escanea el código</div></div>
+            <div style="padding:18px 28px;display:flex;gap:20px;align-items:center;">
+              <div style="width:128px;height:128px;flex:none;border:1px solid #E5DECE;border-radius:10px;background:#fff;padding:8px;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:2px;">
+                <span style="background:#1A1714;grid-column:1/4;grid-row:1/2;"></span><span style="background:#1A1714;grid-column:6/8;grid-row:1/2;"></span><span style="background:#1A1714;grid-column:1/2;grid-row:2/4;"></span><span style="background:#1A1714;grid-column:3/4;grid-row:3/4;"></span><span style="background:#1A1714;grid-column:6/8;grid-row:2/4;"></span><span style="background:#1A1714;grid-column:4/6;grid-row:4/5;"></span><span style="background:#1A1714;grid-column:2/3;grid-row:5/6;"></span><span style="background:#1A1714;grid-column:4/5;grid-row:5/7;"></span><span style="background:#1A1714;grid-column:6/8;grid-row:6/8;"></span><span style="background:#1A1714;grid-column:1/3;grid-row:6/8;"></span>
+              </div>
+              <div><p style="font-family:'Inter Tight';font-size:13.5px;color:#5C503F;line-height:1.5;margin:0 0 12px;">Ábrelo en Google Authenticator o Authy.</p><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9A8F76;margin-bottom:6px;">o ingresa la clave</div><div style="background:#FBF7EC;border:1px solid #E5DECE;border-radius:7px;padding:8px 10px;font-family:'Geist Mono';font-size:12px;color:#1A1714;letter-spacing:.05em;">K7QX · 4M2P · 9ZRA · TB6C</div></div>
+            </div>
+            <div style="padding:14px 28px;border-top:1px solid #E5DECE;background:#FBF7EC;display:flex;justify-content:flex-end;gap:10px;"><button style="font-family:'Geist';font-size:13px;font-weight:500;padding:11px 16px;border-radius:8px;border:1px solid #D8CFB8;background:#fff;color:#1A1714;cursor:pointer;">Cancelar</button><button style="font-family:'Geist';font-size:13px;font-weight:600;padding:11px 18px;border-radius:8px;border:1px solid #1F4E3D;background:#1F4E3D;color:#fff;cursor:pointer;">Ya lo escaneé →</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- paso 2 OTP -->
+    <div style="flex:none;width:560px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">32 · 2FA · <span style="color:#1F4E3D;">paso 2 · verificar OTP</span></div>
+      <div style="height:540px;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;border:1px solid #B8AE93;position:relative;background:#F5EFE4;">
+        <div style="position:absolute;inset:0;background:rgba(26,23,20,.5);"></div>
+        <div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;">
+          <div style="background:#fff;border-radius:16px;width:100%;max-width:440px;box-shadow:0 24px 60px rgba(26,23,20,.3);overflow:hidden;">
+            <div style="padding:22px 28px 0;"><div style="display:flex;gap:6px;margin-bottom:18px;"><span style="height:5px;flex:1;border-radius:3px;background:#1F4E3D;"></span><span style="height:5px;flex:1;border-radius:3px;background:#1F4E3D;"></span><span style="height:5px;flex:1;border-radius:3px;background:#E5DECE;"></span></div><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#1F4E3D;margin-bottom:7px;">Verificación en dos pasos · 2 de 3</div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:26px;line-height:1;letter-spacing:-.02em;">Ingresa el código de 6 dígitos</div></div>
+            <div style="padding:24px 28px;">
+              <div style="display:flex;gap:9px;justify-content:center;">
+                <span style="width:46px;height:56px;border:1.5px solid #1F4E3D;border-radius:9px;display:grid;place-items:center;font-family:'Geist Mono';font-size:24px;color:#1A1714;">4</span>
+                <span style="width:46px;height:56px;border:1.5px solid #1F4E3D;border-radius:9px;display:grid;place-items:center;font-family:'Geist Mono';font-size:24px;color:#1A1714;">8</span>
+                <span style="width:46px;height:56px;border:1.5px solid #1F4E3D;border-radius:9px;display:grid;place-items:center;font-family:'Geist Mono';font-size:24px;color:#1A1714;">1</span>
+                <span style="width:46px;height:56px;border:1.5px solid #D8CFB8;border-radius:9px;display:grid;place-items:center;font-family:'Geist Mono';font-size:24px;color:#9A8F76;">2</span>
+                <span style="width:46px;height:56px;border:1.5px solid #D8CFB8;border-radius:9px;background:#FBF7EC;"></span>
+                <span style="width:46px;height:56px;border:1.5px solid #D8CFB8;border-radius:9px;background:#FBF7EC;"></span>
+              </div>
+              <div style="text-align:center;font-family:'Geist Mono';font-size:11px;color:#9A8F76;margin-top:16px;">El código cambia cada 30 segundos</div>
+            </div>
+            <div style="padding:14px 28px;border-top:1px solid #E5DECE;background:#FBF7EC;display:flex;justify-content:flex-end;gap:10px;"><button style="font-family:'Geist';font-size:13px;font-weight:500;padding:11px 16px;border-radius:8px;border:1px solid #D8CFB8;background:#fff;color:#1A1714;cursor:pointer;">Atrás</button><button style="font-family:'Geist';font-size:13px;font-weight:600;padding:11px 18px;border-radius:8px;border:1px solid #1F4E3D;background:#1F4E3D;color:#fff;cursor:pointer;">Verificar →</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- paso 3 backup codes -->
+    <div style="flex:none;width:560px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">32 · 2FA · <span style="color:#1F4E3D;">paso 3 · códigos de respaldo</span></div>
+      <div style="height:540px;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;border:1px solid #B8AE93;position:relative;background:#F5EFE4;">
+        <div style="position:absolute;inset:0;background:rgba(26,23,20,.5);"></div>
+        <div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;">
+          <div style="background:#fff;border-radius:16px;width:100%;max-width:460px;box-shadow:0 24px 60px rgba(26,23,20,.3);overflow:hidden;">
+            <div style="padding:22px 28px 0;"><div style="display:flex;gap:6px;margin-bottom:18px;"><span style="height:5px;flex:1;border-radius:3px;background:#1F4E3D;"></span><span style="height:5px;flex:1;border-radius:3px;background:#1F4E3D;"></span><span style="height:5px;flex:1;border-radius:3px;background:#1F4E3D;"></span></div><div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;"><span style="width:30px;height:30px;border-radius:50%;background:#1F4E3D;color:#fff;display:grid;place-items:center;font-size:15px;">✓</span><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:24px;line-height:1;letter-spacing:-.02em;">2FA activado</div></div><p style="font-family:'Inter Tight';font-size:13.5px;color:#5C503F;line-height:1.5;margin:0 0 4px;">Guarda estos códigos en un lugar seguro. Te permiten entrar si pierdes tu teléfono.</p></div>
+            <div style="padding:16px 28px;">
+              <div style="background:#FBF7EC;border:1px solid #E5DECE;border-radius:10px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:9px 22px;font-family:'Geist Mono';font-size:13px;color:#1A1714;letter-spacing:.05em;">
+                <span>4F2A-9K1P</span><span>7QXB-3MR8</span><span>1ZTC-6N4V</span><span>8WPK-2QL5</span><span>5RBN-7XA3</span><span>9MQF-4KT2</span>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:12px;"><button style="flex:1;font-family:'Geist';font-size:12.5px;font-weight:500;padding:9px;border-radius:8px;border:1px solid #D8CFB8;background:#fff;color:#1A1714;cursor:pointer;">⧉ Copiar</button><button style="flex:1;font-family:'Geist';font-size:12.5px;font-weight:500;padding:9px;border-radius:8px;border:1px solid #D8CFB8;background:#fff;color:#1A1714;cursor:pointer;">↓ Descargar</button></div>
+            </div>
+            <div style="padding:14px 28px;border-top:1px solid #E5DECE;background:#FBF7EC;display:flex;justify-content:flex-end;"><button style="font-family:'Geist';font-size:13px;font-weight:600;padding:11px 18px;border-radius:8px;border:1px solid #1F4E3D;background:#1F4E3D;color:#fff;cursor:pointer;">Ya los guardé · Finalizar</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░░ 33 · Sesiones activas ░░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1A1714;font-weight:500;">33 · Sesiones activas</span>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;color:#9A8F76;">device · IP · ubicación · cerrar sesión</span>
+    <span style="height:1px;flex:1;background:#A89E84;"></span>
+  </div>
+  <div style="display:flex;gap:40px;align-items:flex-start;margin-bottom:72px;">
+    <div style="flex:none;width:780px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">33 · Sesiones · <span style="color:#1F4E3D;">con data</span></div>
+      <div style="background:#F5EFE4;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;border:1px solid #B8AE93;padding:30px 34px;">
+        <div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;margin-bottom:10px;">Configuración / Seguridad</div>
+        <div style="font-family:'Big Shoulders Display';font-weight:800;font-size:32px;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:20px;">Sesiones activas</div>
+        <div style="background:#fff;border:1px solid #E5DECE;border-radius:12px;overflow:hidden;">
+          <div style="display:flex;align-items:center;gap:16px;padding:16px 22px;border-bottom:1px solid #F0EBDA;"><span style="width:38px;height:38px;border-radius:9px;background:rgba(31,78,61,.1);color:#1F4E3D;display:grid;place-items:center;font-size:17px;flex:none;">▤</span><div style="flex:1;"><div style="font-family:'Inter Tight';font-weight:600;font-size:14px;">MacBook Pro · Chrome <span style="font-family:'Geist Mono';font-size:9px;text-transform:uppercase;background:rgba(31,78,61,.1);color:#1F4E3D;padding:2px 7px;border-radius:100px;margin-left:6px;">Este dispositivo</span></div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;margin-top:3px;">Lima, Perú · 190.232.41.x · activa ahora</div></div><span style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">—</span></div>
+          <div style="display:flex;align-items:center;gap:16px;padding:16px 22px;border-bottom:1px solid #F0EBDA;"><span style="width:38px;height:38px;border-radius:9px;background:#FBF7EC;border:1px solid #E5DECE;color:#5C503F;display:grid;place-items:center;font-size:17px;flex:none;">▢</span><div style="flex:1;"><div style="font-family:'Inter Tight';font-weight:600;font-size:14px;">iPhone 14 · App KCAELUM</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;margin-top:3px;">Lima, Perú · 181.65.20.x · hace 2 horas</div></div><button style="font-family:'Geist';font-size:12px;font-weight:500;padding:7px 13px;border-radius:7px;border:1px solid #D8CFB8;background:#fff;color:#1A1714;cursor:pointer;">Cerrar sesión</button></div>
+          <div style="display:flex;align-items:center;gap:16px;padding:16px 22px;"><span style="width:38px;height:38px;border-radius:9px;background:rgba(179,38,30,.07);border:1px solid rgba(179,38,30,.2);color:#B3261E;display:grid;place-items:center;font-size:17px;flex:none;">▤</span><div style="flex:1;"><div style="font-family:'Inter Tight';font-weight:600;font-size:14px;">Windows · Edge <span style="font-family:'Geist Mono';font-size:9px;text-transform:uppercase;background:rgba(179,38,30,.1);color:#B3261E;padding:2px 7px;border-radius:100px;margin-left:6px;">Desconocido</span></div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;margin-top:3px;">Arequipa, Perú · 200.48.12.x · hace 3 días</div></div><button style="font-family:'Geist';font-size:12px;font-weight:500;padding:7px 13px;border-radius:7px;border:1px solid #B3261E;background:#fff;color:#B3261E;cursor:pointer;">Cerrar sesión</button></div>
+        </div>
+        <div style="margin-top:14px;text-align:right;"><button style="font-family:'Geist';font-size:12.5px;font-weight:500;padding:9px 16px;border-radius:8px;border:1px solid #B3261E;background:rgba(179,38,30,.04);color:#B3261E;cursor:pointer;">Cerrar todas las demás sesiones</button></div>
+      </div>
+    </div>
+
+    <!-- 35 upload de marca -->
+    <div style="flex:none;width:560px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">35 · Upload de marca · <span style="color:#1F4E3D;">drag & drop + preview</span></div>
+      <div style="background:#F5EFE4;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;border:1px solid #B8AE93;padding:30px 34px;">
+        <div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;margin-bottom:10px;">Configuración / Mi marca</div>
+        <div style="font-family:'Big Shoulders Display';font-weight:800;font-size:28px;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:18px;">Logo del consultorio</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;margin-bottom:8px;">Actual</div><div style="background:#fff;border:1px solid #E5DECE;border-radius:10px;padding:24px;display:grid;place-items:center;height:120px;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:22px;text-transform:uppercase;">Camborda Nutri</span></div></div>
+          <div><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#1F4E3D;margin-bottom:8px;">Nuevo</div><div style="background:rgba(31,78,61,.04);border:1.5px dashed #1F4E3D;border-radius:10px;padding:18px;display:grid;place-items:center;height:120px;text-align:center;"><div><div style="font-size:20px;color:#1F4E3D;margin-bottom:6px;">↥</div><div style="font-family:'Geist';font-size:12px;color:#1A1714;font-weight:500;">Arrastra una imagen</div><div style="font-family:'Geist Mono';font-size:10px;color:#9A8F76;margin-top:3px;">o haz clic para elegir</div></div></div></div>
+        </div>
+        <div style="margin-top:12px;background:#FBF7EC;border:1px solid #E5DECE;border-radius:8px;padding:10px 14px;font-family:'Geist Mono';font-size:11px;color:#5C503F;line-height:1.6;">PNG, JPG o SVG · máx. 2 MB · recomendado 512×512 px</div>
+        <div style="margin-top:10px;background:rgba(179,38,30,.06);border:1px solid rgba(179,38,30,.3);border-radius:8px;padding:10px 14px;font-family:'Geist';font-size:12px;color:#B3261E;display:flex;gap:8px;align-items:center;">⚠ El archivo supera los 2 MB. Comprime la imagen e inténtalo otra vez.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░░ 34 · Consentimiento informado ░░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1A1714;font-weight:500;">34 · Consentimiento informado · paso 0 onboarding</span>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;color:#9A8F76;">desktop + móvil</span>
+    <span style="height:1px;flex:1;background:#A89E84;"></span>
+  </div>
+  <div style="display:flex;gap:40px;align-items:flex-start;margin-bottom:72px;">
+
+    <!-- desktop -->
+    <div style="flex:none;width:680px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">34 · Consentimiento · <span style="color:#1F4E3D;">desktop · sin aceptar no avanza</span></div>
+      <div style="background:#F5EFE4;height:560px;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;border:1px solid #B8AE93;display:flex;flex-direction:column;">
+        <div style="padding:20px 32px;border-bottom:1px solid #E5DECE;display:flex;justify-content:space-between;align-items:center;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:18px;text-transform:uppercase;">Kcaelum</span><span style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;">Onboarding · paso 0 de 6</span></div>
+        <div style="flex:1;display:grid;place-items:center;padding:32px 48px;">
+          <div style="width:100%;max-width:480px;">
+            <div style="font-family:'Geist Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1F4E3D;margin-bottom:12px;">Antes de empezar</div>
+            <h2 style="font-family:'Big Shoulders Display';font-weight:800;font-size:34px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 14px;">Consentimiento informado</h2>
+            <div style="background:#fff;border:1px solid #E5DECE;border-radius:10px;padding:16px 18px;font-family:'Geist';font-size:13px;color:#5C503F;line-height:1.6;max-height:140px;overflow:hidden;position:relative;">Autorizo a mi nutricionista a registrar y tratar mis datos personales y de salud (peso, antecedentes, hábitos) con la finalidad de elaborar y dar seguimiento a mi plan nutricional. Entiendo que este servicio es de apoyo nutricional y no reemplaza la atención médica…<div style="position:absolute;bottom:0;left:0;right:0;height:40px;background:linear-gradient(transparent,#fff);"></div></div>
+            <div style="font-family:'Geist';font-size:12px;color:#1F4E3D;margin-top:8px;cursor:pointer;">Leer texto completo ▾</div>
+            <label style="display:flex;gap:11px;align-items:flex-start;margin-top:18px;cursor:pointer;"><span style="width:20px;height:20px;border:1.5px solid #D8CFB8;border-radius:5px;background:#fff;flex:none;margin-top:1px;"></span><span style="font-family:'Geist';font-size:13px;color:#1A1714;line-height:1.5;">He leído y acepto el consentimiento informado y el tratamiento de mis datos de salud.</span></label>
+            <button style="width:100%;margin-top:20px;background:#D8CFB8;color:#fff;border:1px solid #D8CFB8;border-radius:8px;padding:13px;font-family:'Geist';font-size:14px;font-weight:600;cursor:not-allowed;">Continuar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- mobile -->
+    <div style="flex:none;width:360px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">34 · Consentimiento · <span style="color:#1F4E3D;">móvil · aceptado</span></div>
+      <div style="display:flex;justify-content:center;background:#C7BCA1;border-radius:3px;">
+        <div style="width:300px;background:#1A1714;border-radius:34px;padding:10px;box-shadow:0 8px 24px rgba(26,23,20,.3);">
+          <div style="background:#F5EFE4;border-radius:26px;overflow:hidden;height:600px;display:flex;flex-direction:column;">
+            <div style="padding:16px 20px 10px;text-align:center;border-bottom:1px solid #E5DECE;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:16px;text-transform:uppercase;">Kcaelum</span><div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#9A8F76;margin-top:3px;">Paso 0 de 6</div></div>
+            <div style="flex:1;padding:22px 20px;overflow:hidden;">
+              <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#1F4E3D;margin-bottom:10px;">Antes de empezar</div>
+              <h2 style="font-family:'Big Shoulders Display';font-weight:800;font-size:26px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 12px;">Consentimiento informado</h2>
+              <div style="background:#fff;border:1px solid #E5DECE;border-radius:10px;padding:14px;font-family:'Geist';font-size:12px;color:#5C503F;line-height:1.6;max-height:170px;overflow:hidden;position:relative;">Autorizo el registro y tratamiento de mis datos personales y de salud con la finalidad de elaborar mi plan nutricional. Entiendo que es un servicio de apoyo y no reemplaza atención médica…<div style="position:absolute;bottom:0;left:0;right:0;height:36px;background:linear-gradient(transparent,#fff);"></div></div>
+              <label style="display:flex;gap:10px;align-items:flex-start;margin-top:16px;"><span style="width:20px;height:20px;border:1.5px solid #1F4E3D;border-radius:5px;background:#1F4E3D;flex:none;display:grid;place-items:center;color:#fff;font-size:12px;margin-top:1px;">✓</span><span style="font-family:'Geist';font-size:12px;color:#1A1714;line-height:1.5;">He leído y acepto el consentimiento y el tratamiento de mis datos.</span></label>
+            </div>
+            <div style="padding:14px 20px 22px;"><button style="width:100%;background:#1F4E3D;color:#fff;border:none;border-radius:10px;padding:14px;font-family:'Geist';font-size:14px;font-weight:600;">Continuar →</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- editor cuestionario -->
+    <div style="flex:none;width:900px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">Pendiente técnico · Editor de cuestionario · <span style="color:#1F4E3D;">drag & drop + preview</span></div>
+      <div style="background:#F5EFE4;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;border:1px solid #B8AE93;padding:28px 32px;">
+        <div style="font-family:'Big Shoulders Display';font-weight:800;font-size:26px;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:18px;">Plantilla de cuestionario · Anamnesis</div>
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:20px;">
+          <div>
+            <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;margin-bottom:10px;">Pasos · arrastra para reordenar</div>
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <div style="background:#fff;border:1px solid #E5DECE;border-radius:10px;padding:13px 16px;display:flex;align-items:center;gap:12px;"><span style="color:#9A8F76;cursor:grab;">⠿</span><div style="flex:1;"><div style="font-family:'Inter Tight';font-weight:600;font-size:14px;">Datos generales</div><div style="font-family:'Geist Mono';font-size:10px;color:#9A8F76;">3 preguntas · texto, número</div></div><span style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">✎</span></div>
+              <div style="background:#fff;border:1.5px solid #1F4E3D;border-radius:10px;padding:13px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 16px rgba(31,78,61,.12);"><span style="color:#1F4E3D;cursor:grabbing;">⠿</span><div style="flex:1;"><div style="font-family:'Inter Tight';font-weight:600;font-size:14px;color:#1F4E3D;">Antecedentes de salud</div><div style="font-family:'Geist Mono';font-size:10px;color:#9A8F76;">5 preguntas · sí/no, texto largo</div></div><span style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">✎</span></div>
+              <div style="background:#fff;border:1px solid #E5DECE;border-radius:10px;padding:13px 16px;display:flex;align-items:center;gap:12px;"><span style="color:#9A8F76;cursor:grab;">⠿</span><div style="flex:1;"><div style="font-family:'Inter Tight';font-weight:600;font-size:14px;">Hábitos alimentarios</div><div style="font-family:'Geist Mono';font-size:10px;color:#9A8F76;">4 preguntas · opción múltiple</div></div><span style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">✎</span></div>
+              <div style="border:1.5px dashed #D8CFB8;border-radius:10px;padding:12px;text-align:center;font-family:'Geist';font-size:13px;color:#5C503F;">+ Agregar paso</div>
+            </div>
+          </div>
+          <div>
+            <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;margin-bottom:10px;">Vista del paciente</div>
+            <div style="background:#fff;border:1px solid #E5DECE;border-radius:12px;padding:18px;">
+              <div style="font-family:'Geist Mono';font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#1F4E3D;margin-bottom:8px;">Paso 2 de 4</div>
+              <div style="font-family:'Inter Tight';font-weight:600;font-size:16px;margin-bottom:14px;">Antecedentes de salud</div>
+              <div style="font-family:'Geist';font-size:12.5px;color:#1A1714;margin-bottom:7px;">¿Tienes alguna condición médica?</div>
+              <div style="display:flex;gap:6px;margin-bottom:14px;"><span style="font-family:'Geist';font-size:12px;padding:6px 14px;border-radius:7px;background:#1F4E3D;color:#fff;">Sí</span><span style="font-family:'Geist';font-size:12px;padding:6px 14px;border-radius:7px;background:#FBF7EC;border:1px solid #E5DECE;color:#5C503F;">No</span></div>
+              <div style="font-family:'Geist';font-size:12.5px;color:#1A1714;margin-bottom:7px;">¿Cuál? Detalla brevemente</div>
+              <div style="background:#FBF7EC;border:1px solid #E5DECE;border-radius:7px;padding:10px;font-family:'Geist';font-size:12px;color:#9A8F76;min-height:50px;">Escribe aquí…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>

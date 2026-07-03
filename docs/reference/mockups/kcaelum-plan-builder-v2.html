@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kcaelum — Plan Builder v2 (mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter+Tight:wght@300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5EFE4;
+  --cream-soft: #FBF7EC;
+  --cream-white: #FFFFFF;
+  --ink: #1A1714;
+  --ink-muted: #5C503F;
+  --ink-faint: #9A8F76;
+  --border: #E5DECE;
+  --border-strong: #D5CCB8;
+  --accent: #1F4E3D;
+  --accent-bright: #2A6B53;
+  --accent-glow: rgba(31,78,61,0.10);
+  --accent-glow-strong: rgba(31,78,61,0.22);
+  --danger: #B3261E;
+  --warn: #B08D2E;
+  --warn-soft: #FBF1D6;
+  --shadow-sm: 0 1px 2px rgba(26,23,20,0.06);
+  --shadow-md: 0 4px 12px -2px rgba(26,23,20,0.08);
+  --shadow-lg: 0 18px 60px -12px rgba(26,23,20,0.15);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Geist', -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--accent); color: white; }
+
+/* Hover global v8 — botones/links con border */
+button[class*="border"]:not(:disabled):not([aria-disabled="true"]):hover,
+a[class*="border"]:not([aria-disabled="true"]):hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* TOP BAR */
+.topbar {
+  background: var(--cream-white);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.brand {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.breadcrumb {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.breadcrumb span { color: var(--ink); font-weight: 600; }
+.topbar-actions { display: flex; gap: 8px; align-items: center; }
+
+/* BUTTONS */
+.btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'Geist', sans-serif;
+}
+.btn-primary { background: var(--ink); color: white; border-color: var(--ink); }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); box-shadow: 0 6px 16px -6px var(--accent-glow-strong); }
+.btn-secondary { background: var(--cream-white); color: var(--ink); border-color: var(--border-strong); }
+.btn-outline { background: transparent; color: var(--accent); border-color: var(--accent); }
+.btn-outline:hover { background: var(--accent); color: white; }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+.btn-ghost { background: transparent; color: var(--ink-muted); border: none; }
+.btn-ghost:hover { background: var(--cream); color: var(--ink); }
+
+/* STEPPER */
+.wizard-stepper {
+  background: var(--cream-white);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.steps { display: flex; align-items: center; gap: 12px; flex: 1; }
+.step {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--ink-faint);
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  border: 1px solid transparent;
+}
+.step:hover { background: var(--cream); }
+.step.active {
+  background: var(--accent-glow); color: var(--accent);
+  border-color: var(--accent-bright); font-weight: 600;
+}
+.step.done { color: var(--accent); }
+.step-num {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--cream); color: var(--ink-faint);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600;
+  font-family: 'Geist Mono', monospace;
+}
+.step.active .step-num { background: var(--accent); color: white; }
+.step.done .step-num { background: var(--accent); color: white; }
+.step-connector { width: 32px; height: 1px; background: var(--border); }
+
+/* LAYOUT */
+.main { padding: 24px 28px 40px; max-width: 1500px; margin: 0 auto; }
+.step-panel { display: none; }
+.step-panel.active { display: block; }
+
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px;
+}
+.eyebrow {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: var(--ink-faint);
+}
+.h-section {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-top: 4px;
+}
+.panel {
+  background: var(--cream-white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+/* ───────── STEP 1: FORMATO ───────── */
+.format-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.format-card {
+  background: var(--cream-white);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.format-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.format-card.selected {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, var(--cream-white) 0%, var(--accent-glow) 100%);
+}
+.format-card .badge-corner {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--accent-bright); color: white;
+  font-family: 'Geist Mono', monospace;
+  font-size: 9px; font-weight: 600;
+  padding: 2px 6px; border-radius: 4px; letter-spacing: 0.05em;
+}
+.format-icon {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-glow); color: var(--accent);
+  border-radius: 10px; font-size: 18px;
+}
+.format-card h3 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 16px; font-weight: 600;
+  color: var(--ink); letter-spacing: -0.01em;
+}
+.format-card h3 .paren { font-weight: 400; color: var(--ink-muted); font-size: 14px; }
+.format-card p { font-size: 12px; color: var(--ink-muted); line-height: 1.45; }
+.format-card .meta {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px; color: var(--ink-faint);
+  text-transform: uppercase; letter-spacing: 0.06em; margin-top: auto;
+}
+
+/* Tengo una base — bloque grande */
+.base-panel {
+  background: linear-gradient(135deg, var(--cream-soft) 0%, var(--cream-white) 100%);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 16px;
+  padding: 24px 26px;
+}
+.base-panel-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+}
+.base-panel-header .icon-big {
+  width: 48px; height: 48px;
+  background: var(--accent-glow); color: var(--accent);
+  border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.base-panel-header h3 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 17px; font-weight: 600;
+}
+.base-panel-header p { font-size: 13px; color: var(--ink-muted); }
+.base-options {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+.base-option {
+  display: flex; gap: 14px;
+  padding: 16px 18px;
+  background: var(--cream-white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer; transition: all 0.15s;
+}
+.base-option .ico {
+  width: 38px; height: 38px;
+  background: var(--cream-soft);
+  border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--accent); font-size: 18px; flex-shrink: 0;
+}
+.base-option:hover { border-color: var(--accent); box-shadow: 0 4px 12px -4px var(--accent-glow-strong); }
+.base-option-text { display: flex; flex-direction: column; gap: 2px; }
+.base-option-text strong { font-size: 14px; color: var(--ink); }
+.base-option-text span { font-size: 12px; color: var(--ink-muted); line-height: 1.4; }
+
+/* ───────── STEP 2: OBJETIVOS ───────── */
+table.days-table { width: 100%; border-collapse: collapse; }
+.days-table th, .days-table td {
+  text-align: left; padding: 10px 12px; font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+.days-table th {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px; color: var(--ink-faint);
+  text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;
+}
+.days-table input[type=text] {
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 6px 10px; font-size: 13px;
+  background: var(--cream-soft); color: var(--ink); width: 220px;
+  font-family: 'Geist', sans-serif;
+}
+.days-table tr.selected td { background: var(--accent-glow); }
+.row-check {
+  width: 16px; height: 16px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 4px; display: inline-block;
+  vertical-align: middle; cursor: pointer;
+}
+.row-check.checked {
+  background: var(--accent); border-color: var(--accent); position: relative;
+}
+.row-check.checked::after {
+  content: '✓'; color: white;
+  position: absolute; top: -3px; left: 2px; font-size: 13px;
+}
+.add-row {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px; color: var(--accent);
+  padding: 8px 10px;
+  display: inline-flex; align-items: center; gap: 6px;
+  cursor: pointer; margin-bottom: 8px;
+}
+
+/* Aviso condicional cuando formato es Estricto */
+.estricto-notice {
+  background: var(--warn-soft);
+  border: 1.5px solid var(--warn);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.estricto-notice .ico {
+  width: 36px; height: 36px;
+  background: var(--warn); color: white;
+  border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.estricto-notice h4 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px; font-weight: 600; margin-bottom: 4px;
+}
+.estricto-notice p {
+  font-size: 13px; color: var(--ink-muted); line-height: 1.5;
+}
+
+.objective-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px; margin-top: 18px;
+}
+.field-group { display: flex; flex-direction: column; gap: 6px; }
+.field-group label {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+.field-group input, .field-group select {
+  border: 1px solid var(--border-strong);
+  border-radius: 8px; padding: 9px 12px;
+  font-size: 14px;
+  color: var(--ink); background: var(--cream-white);
+  font-family: 'Geist', sans-serif;
+}
+.field-group input:focus, .field-group select:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.calc-summary {
+  background: var(--cream-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px; margin-top: 12px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.calc-item { display: flex; flex-direction: column; gap: 2px; }
+.calc-item .lbl {
+  font-family: 'Geist Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase; color: var(--ink-faint); letter-spacing: 0.08em;
+}
+.calc-item .val {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 18px; font-weight: 600;
+}
+.calc-item .val.editable {
+  background: white; border: 1px solid var(--accent-bright);
+  border-radius: 6px; padding: 2px 8px;
+  width: 100px; outline: none;
+}
+.calc-item .val.editable:focus { box-shadow: 0 0 0 3px var(--accent-glow); }
+.calc-item .val small { font-size: 11px; color: var(--ink-muted); font-weight: 400; }
+
+/* Macros con selector de modo (%/g/g·kg) */
+.macros-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; align-items: start; margin-top: 14px;
+}
+.macros-sliders { display: flex; flex-direction: column; gap: 14px; }
+.macro-row { display: flex; flex-direction: column; gap: 6px; }
+.macro-header {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 13px;
+}
+.macro-name { font-weight: 600; color: var(--ink); }
+.macro-mode-selector {
+  display: inline-flex; gap: 0;
+  background: var(--cream-soft);
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 2px; margin-left: 8px;
+}
+.macro-mode-selector button {
+  background: transparent; border: none;
+  padding: 3px 8px; font-size: 10px;
+  font-family: 'Geist Mono', monospace;
+  color: var(--ink-muted); cursor: pointer;
+  border-radius: 4px;
+}
+.macro-mode-selector button.active {
+  background: var(--accent); color: white; font-weight: 600;
+}
+.macro-value-input {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--cream-white);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px; padding: 4px 8px;
+}
+.macro-value-input input {
+  border: none; background: transparent; outline: none;
+  width: 50px; text-align: right;
+  font-family: 'Geist Mono', monospace; font-size: 13px; font-weight: 600;
+}
+.macro-value-input .unit {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px; color: var(--ink-faint);
+}
+.macro-row-display {
+  display: flex; gap: 8px; align-items: center;
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  color: var(--ink-muted);
+}
+.macro-slider {
+  position: relative; height: 8px;
+  background: var(--cream-soft); border-radius: 999px; overflow: hidden;
+}
+.macro-slider .fill { position: absolute; left: 0; top: 0; height: 100%; }
+.macro-row.p .fill { background: linear-gradient(90deg, #d44b62, #c33a52); }
+.macro-row.c .fill { background: linear-gradient(90deg, #4a9fd4, #3a8bc2); }
+.macro-row.g .fill { background: linear-gradient(90deg, #e8b94a, #d4a838); }
+.donut {
+  width: 200px; height: 200px; margin: 0 auto; position: relative;
+}
+.donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.donut-center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.donut-center .kcal {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-size: 28px; font-weight: 800;
+  color: var(--ink); letter-spacing: -0.02em;
+}
+.donut-center .kcal-label {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px; color: var(--ink-faint);
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+/* ───────── STEP 3: PLAN BUILDER ───────── */
+.builder-mode-selector {
+  background: var(--cream-white);
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 18px; margin-bottom: 18px;
+  display: flex; gap: 6px; align-items: center;
+}
+.builder-mode-selector .label {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.10em; color: var(--ink-faint);
+  margin-right: 8px;
+}
+.builder-mode-btn {
+  background: transparent; border: 1px solid var(--border);
+  padding: 7px 12px; border-radius: 8px;
+  font-size: 12px; color: var(--ink-muted);
+  cursor: pointer; transition: all 0.15s;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'Geist', sans-serif;
+}
+.builder-mode-btn.active {
+  background: var(--accent); color: white; border-color: var(--accent);
+  font-weight: 600;
+}
+.builder-mode-btn:not(.active):hover { border-color: var(--accent); color: var(--accent); }
+
+.builder-shell { display: grid; grid-template-columns: 1fr 320px; gap: 18px; }
+.builder-main { display: flex; flex-direction: column; gap: 14px; }
+.builder-toolbar {
+  background: var(--cream-white);
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap;
+}
+.toolbar-title { display: flex; flex-direction: column; gap: 2px; }
+.toolbar-title strong {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 600; font-size: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.toolbar-title .dates {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px; color: var(--ink-faint);
+}
+.day-tabs { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.day-tab {
+  padding: 6px 12px;
+  background: var(--cream-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px; color: var(--ink-muted);
+  cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  transition: all 0.15s;
+}
+.day-tab:hover { border-color: var(--ink); color: var(--ink); }
+.day-tab.active { background: var(--accent); color: white; border-color: var(--accent); }
+.day-tab .target {
+  font-family: 'Geist Mono', monospace; font-size: 10px; opacity: 0.85;
+}
+.day-tab.add {
+  background: transparent; border-style: dashed; color: var(--accent);
+}
+
+/* Builder variant container */
+.builder-variant { display: none; }
+.builder-variant.active { display: flex; flex-direction: column; gap: 14px; }
+
+/* INTERCAMBIOS INTA matrix */
+.builder-intercambios {
+  background: var(--cream-white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.matrix-toolbar {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--cream-soft);
+}
+.matrix-actions { display: flex; gap: 6px; }
+.matrix-scroll { overflow-x: auto; }
+table.matrix {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  min-width: 1000px;
+}
+.matrix th, .matrix td {
+  padding: 0; text-align: center; vertical-align: middle;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+.matrix th:first-child, .matrix td:first-child {
+  position: sticky; left: 0; z-index: 2;
+  background: var(--cream-white);
+  text-align: left;
+}
+.matrix th { background: var(--cream-soft); padding: 12px 8px; vertical-align: top; }
+.matrix .col-grupo { cursor: pointer; transition: background 0.15s; }
+.matrix .col-grupo:hover { background: var(--accent-glow); }
+.col-grupo .total {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px; color: var(--accent);
+  font-weight: 600; margin-bottom: 2px;
+}
+.col-grupo .name { font-size: 11.5px; color: var(--ink); line-height: 1.3; font-weight: 500; }
+.meal-row td { padding: 10px 6px; min-width: 90px; height: 70px; }
+.meal-row td:first-child { padding: 10px 14px; }
+.meal-name {
+  font-weight: 600; color: var(--ink); font-size: 13px;
+  display: flex; align-items: center; gap: 6px;
+}
+.meal-name .menu-dots {
+  color: var(--ink-faint); cursor: pointer;
+  padding: 2px 4px; border-radius: 4px;
+}
+.meal-name .menu-dots:hover { background: var(--cream-soft); color: var(--ink); }
+.meal-hora {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px; color: var(--ink-faint); margin-top: 2px;
+}
+.stepper { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+.stepper .controls {
+  display: flex; align-items: center; gap: 0;
+  background: var(--cream-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden;
+}
+.stepper button {
+  background: transparent; border: none;
+  width: 22px; height: 22px;
+  font-size: 14px; color: var(--ink-muted);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.stepper button:hover { background: var(--accent-glow); color: var(--accent); }
+.stepper input {
+  width: 36px; height: 22px;
+  border: none; background: transparent;
+  text-align: center;
+  font-family: 'Geist Mono', monospace; font-size: 13px; font-weight: 600;
+  color: var(--ink);
+}
+.stepper input:focus { outline: none; }
+.stepper.has-value .controls {
+  background: linear-gradient(180deg, white 0%, var(--accent-glow) 100%);
+  border-color: var(--accent);
+}
+.stepper .dot-active { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+
+tr.totals-row { background: var(--cream-soft); }
+tr.totals-row td {
+  padding: 12px 6px; font-weight: 600;
+  border-top: 2px solid var(--accent); border-bottom: none;
+}
+tr.totals-row td:first-child {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px; color: var(--ink-faint);
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.totals-row .kcal {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 16px; font-weight: 700;
+}
+.totals-row .macros {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px; color: var(--ink-faint); margin-top: 2px;
+}
+.matrix .col-analysis {
+  background: var(--cream-soft);
+  border-left: 2px solid var(--accent);
+}
+.analysis-cell {
+  display: flex; flex-direction: column; gap: 2px; font-size: 11px;
+}
+.analysis-cell .kcal {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 15px; font-weight: 700;
+}
+.analysis-cell .macros {
+  font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--ink-faint);
+}
+.add-comida-row td { padding: 8px 14px; background: transparent; border-bottom: none; }
+.add-btn {
+  width: 100%; padding: 8px;
+  background: transparent;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 8px;
+  color: var(--accent); font-size: 12px; font-weight: 500;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  transition: all 0.15s;
+  font-family: 'Geist', sans-serif;
+}
+.add-btn:hover { border-color: var(--accent); background: var(--accent-glow); }
+
+/* FLEXIBLE (equivalencias) — cards verticales */
+.flex-meals { display: flex; flex-direction: column; gap: 14px; }
+.flex-meal-card {
+  background: var(--cream-white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.flex-meal-header {
+  padding: 12px 18px;
+  background: var(--cream-soft);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px;
+}
+.flex-meal-title { display: flex; align-items: center; gap: 10px; }
+.flex-meal-title select {
+  border: none; background: transparent;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px; font-weight: 600; color: var(--ink);
+  cursor: pointer;
+}
+.flex-meal-time {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px; color: var(--ink-faint);
+  background: var(--cream-white); padding: 3px 8px;
+  border: 1px solid var(--border); border-radius: 6px;
+}
+.flex-meal-actions {
+  display: flex; gap: 4px;
+}
+.flex-meal-actions button {
+  width: 28px; height: 28px;
+  background: transparent; border: none;
+  color: var(--ink-muted); cursor: pointer;
+  border-radius: 6px;
+}
+.flex-meal-actions button:hover { background: var(--cream-white); color: var(--ink); }
+.flex-meal-body { padding: 14px 18px; }
+.flex-group {
+  background: var(--cream-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px; margin-bottom: 10px;
+}
+.flex-group-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.flex-group-title {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; gap: 8px;
+}
+.flex-group-title .gp-num {
+  background: var(--accent); color: white;
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px; font-weight: 600;
+  padding: 2px 6px; border-radius: 4px;
+}
+.flex-group-options {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.flex-option {
+  background: var(--cream-white);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px;
+  display: grid;
+  grid-template-columns: 60px 1fr 60px 80px;
+  align-items: center; gap: 10px;
+  font-size: 12.5px;
+}
+.flex-option .qty {
+  font-family: 'Geist Mono', monospace;
+  font-weight: 600; color: var(--ink);
+}
+.flex-option .name { color: var(--ink); }
+.flex-option .name small { color: var(--ink-muted); font-size: 11px; margin-left: 4px; }
+.flex-option .kcal {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  color: var(--accent); text-align: right; font-weight: 600;
+}
+.flex-option .menu-dots {
+  color: var(--ink-faint); cursor: pointer;
+  text-align: right; font-size: 14px;
+}
+.flex-meal-footer {
+  border-top: 1px dashed var(--border);
+  padding-top: 10px; margin-top: 8px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px;
+}
+.flex-meal-totals {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px; color: var(--ink-muted);
+}
+.flex-meal-totals strong { color: var(--ink); }
+
+/* ESTRICTO — tabla semanal */
+.builder-estricto {
+  background: var(--cream-white);
+  border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+}
+.estricto-scroll { overflow-x: auto; }
+table.estricto-table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  min-width: 1100px;
+}
+.estricto-table th, .estricto-table td {
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  vertical-align: top;
+}
+.estricto-table th {
+  background: var(--cream-soft); padding: 10px 12px;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 600; font-size: 13px;
+  text-align: left;
+}
+.estricto-table th .day-actions {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.estricto-table th .day-totals {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px; color: var(--ink-muted); font-weight: 400;
+  margin-top: 2px;
+}
+.estricto-table th .day-libre {
+  font-family: 'Geist Mono', monospace;
+  font-size: 9px; color: var(--ink-faint);
+  text-transform: uppercase; font-weight: 400;
+}
+.estricto-table th:first-child {
+  background: var(--cream-white); position: sticky; left: 0; z-index: 2;
+}
+.estricto-table td:first-child {
+  background: var(--cream-soft); position: sticky; left: 0; z-index: 1;
+  padding: 12px 14px; font-weight: 600; font-size: 13px;
+  width: 130px;
+}
+.estricto-table td { padding: 8px 10px; min-width: 130px; font-size: 12px; }
+.estricto-cell-item {
+  background: var(--cream-white);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px;
+  font-size: 11.5px; color: var(--ink);
+  margin-bottom: 4px;
+}
+.estricto-cell-item .qty {
+  font-family: 'Geist Mono', monospace; font-weight: 600; color: var(--accent);
+}
+.estricto-cell-add {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px; color: var(--ink-faint);
+  cursor: pointer;
+  border: 1px dashed var(--border-strong);
+  border-radius: 6px; padding: 4px 8px;
+  text-align: center;
+}
+.estricto-cell-add:hover { border-color: var(--accent); color: var(--accent); }
+.estricto-table td.libre {
+  background: repeating-linear-gradient(45deg, transparent, transparent 8px, var(--cream-soft) 8px, var(--cream-soft) 16px);
+  color: var(--ink-faint);
+  text-align: center;
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  vertical-align: middle;
+  padding: 30px 6px;
+}
+
+/* TEXTO LIBRE — editor rich */
+.builder-texto {
+  background: var(--cream-white);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 0; overflow: hidden;
+}
+.texto-toolbar {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--cream-soft);
+  display: flex; align-items: center; gap: 6px;
+  flex-wrap: wrap;
+}
+.texto-toolbar button {
+  background: transparent; border: 1px solid transparent;
+  padding: 4px 10px; border-radius: 6px;
+  font-size: 12px; cursor: pointer;
+  color: var(--ink-muted);
+}
+.texto-toolbar button:hover { background: var(--cream-white); color: var(--ink); border-color: var(--border); }
+.texto-toolbar .divider { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+.texto-toolbar .insert-food {
+  background: var(--accent); color: white;
+  border-color: var(--accent); font-weight: 600;
+}
+.texto-toolbar .insert-food:hover { background: var(--accent-bright); }
+.texto-section {
+  border-bottom: 1px dashed var(--border);
+}
+.texto-section:last-child { border-bottom: none; }
+.texto-section-header {
+  padding: 12px 18px;
+  background: var(--cream-soft);
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer;
+}
+.texto-section-title {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px; font-weight: 600;
+  display: flex; align-items: center; gap: 8px;
+}
+.texto-section-toggle {
+  color: var(--ink-faint); font-size: 12px;
+  font-family: 'Geist Mono', monospace;
+}
+.texto-section-body {
+  padding: 14px 18px; min-height: 80px;
+  font-size: 14px; line-height: 1.7;
+  color: var(--ink);
+}
+.texto-section-body[contenteditable]:focus { outline: 1px dashed var(--accent); outline-offset: -8px; }
+.texto-food-chip {
+  background: var(--accent-glow);
+  color: var(--accent);
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  padding: 2px 8px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 1px solid var(--accent-bright);
+}
+.texto-food-chip .qty { font-weight: 600; }
+
+/* IA generator */
+.builder-ia {
+  background: var(--cream-white);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px;
+}
+.ia-step { display: none; }
+.ia-step.active { display: block; }
+.ia-prompt-header {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 18px;
+}
+.ia-icon {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+  border-radius: 12px; color: white;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.ia-prompt-header h3 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 18px; font-weight: 600;
+}
+.ia-prompt-header p { color: var(--ink-muted); font-size: 13px; line-height: 1.5; }
+.ia-context-card {
+  background: var(--accent-glow);
+  border: 1px solid var(--accent-bright);
+  border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 18px;
+}
+.ia-context-title {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px; color: var(--accent);
+  text-transform: uppercase; letter-spacing: 0.10em;
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.ia-context-items {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.ia-context-tag {
+  background: var(--cream-white);
+  border: 1px solid var(--accent);
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  padding: 3px 8px; border-radius: 6px;
+  color: var(--accent);
+}
+.ia-instructions {
+  width: 100%; min-height: 100px;
+  border: 1px solid var(--border-strong); border-radius: 10px;
+  padding: 14px; font-size: 14px;
+  font-family: 'Geist', sans-serif; resize: vertical;
+}
+.ia-instructions:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.ia-quickconstraints {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+}
+.ia-chip {
+  background: var(--cream-soft);
+  border: 1px solid var(--border);
+  padding: 5px 10px; border-radius: 999px;
+  font-size: 11.5px; cursor: pointer;
+  color: var(--ink-muted);
+}
+.ia-chip.active { background: var(--accent); color: white; border-color: var(--accent); }
+.ia-streaming {
+  background: var(--cream-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 13px; line-height: 1.7;
+  color: var(--ink); max-height: 320px; overflow-y: auto;
+  position: relative;
+}
+.ia-streaming::after {
+  content: '▌'; color: var(--accent);
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* SIDEBAR ANALYSIS (compartido entre builders) */
+.sidebar {
+  background: var(--cream-white);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px;
+  position: sticky; top: 156px;
+  align-self: start;
+  display: flex; flex-direction: column; gap: 16px;
+  max-height: calc(100vh - 180px);
+  overflow-y: auto;
+}
+.sb-section { padding-bottom: 14px; border-bottom: 1px dashed var(--border); }
+.sb-section:last-child { border-bottom: none; padding-bottom: 0; }
+.sb-eyebrow {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--ink-faint); margin-bottom: 8px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.toggle-group {
+  display: flex; background: var(--cream-soft);
+  border-radius: 6px; padding: 2px;
+}
+.toggle-group button {
+  flex: 1; background: transparent; border: none;
+  padding: 5px 8px; font-size: 10.5px;
+  color: var(--ink-muted); border-radius: 4px;
+  cursor: pointer; font-weight: 500;
+  font-family: 'Geist', sans-serif;
+}
+.toggle-group button.active {
+  background: var(--cream-white); color: var(--ink); box-shadow: var(--shadow-sm);
+}
+.sb-table { width: 100%; border-collapse: collapse; }
+.sb-table th, .sb-table td {
+  text-align: right; padding: 6px 4px;
+  font-family: 'Geist Mono', monospace; font-size: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.sb-table th:first-child, .sb-table td:first-child { text-align: left; }
+.sb-table th {
+  font-size: 9px; color: var(--ink-faint);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  font-weight: 500; padding-bottom: 8px;
+}
+.sb-table td:first-child {
+  color: var(--ink); font-family: 'Geist', sans-serif;
+  font-weight: 500; font-size: 12px;
+}
+.sb-table .restante.positive { color: var(--accent); }
+.sb-table .restante.negative { color: var(--danger); }
+.sb-mini-bar {
+  height: 4px; background: var(--cream-soft);
+  border-radius: 999px; overflow: hidden; margin-top: 4px;
+}
+.sb-mini-bar .fill { height: 100%; background: var(--accent); }
+
+/* VALIDADOR CLÍNICO — sidebar y diferenciales */
+.validator-list { display: flex; flex-direction: column; gap: 6px; }
+.validator-item {
+  padding: 8px 10px; border-radius: 8px;
+  background: var(--cream-soft);
+  border-left: 3px solid;
+  display: flex; gap: 8px; font-size: 11.5px;
+  line-height: 1.4;
+}
+.validator-item.ok { border-color: var(--accent); }
+.validator-item.warn { border-color: var(--warn); }
+.validator-item.danger { border-color: var(--danger); }
+.validator-item .ico { font-size: 13px; flex-shrink: 0; }
+.validator-item .ico.ok { color: var(--accent); }
+.validator-item .ico.warn { color: var(--warn); }
+.validator-item .ico.danger { color: var(--danger); }
+.validator-item strong { color: var(--ink); }
+
+/* MODAL */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(26,23,20,0.45);
+  display: none;
+  align-items: center; justify-content: center; z-index: 200;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--cream-white);
+  border-radius: 14px;
+  width: 720px; max-width: 94vw; max-height: 88vh;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  box-shadow: var(--shadow-lg);
+}
+.modal-header {
+  padding: 18px 22px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-title {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 18px; font-weight: 600;
+}
+.modal-close {
+  background: transparent; border: none;
+  font-size: 18px; color: var(--ink-muted);
+  cursor: pointer; padding: 4px 8px; border-radius: 6px;
+}
+.modal-close:hover { background: var(--cream-soft); color: var(--ink); }
+.modal-body { padding: 20px 22px; overflow-y: auto; flex: 1; }
+.modal-footer {
+  padding: 14px 22px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; background: var(--cream-soft);
+}
+
+/* DIFERENCIALES — banner / cards / panels */
+.diferenciales-banner {
+  background: linear-gradient(135deg, var(--ink) 0%, #2A2520 100%);
+  color: var(--cream);
+  padding: 22px 26px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px; align-items: center;
+}
+.diferenciales-banner h3 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 18px; font-weight: 600;
+  color: white; margin-bottom: 4px;
+}
+.diferenciales-banner p { color: var(--cream); opacity: 0.75; font-size: 13px; }
+.diferenciales-banner .features {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;
+}
+.diferenciales-banner .feat-chip {
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.20);
+  font-family: 'Geist Mono', monospace; font-size: 10.5px;
+  padding: 4px 10px; border-radius: 999px;
+  color: white;
+}
+.diferenciales-banner .feat-chip .icon { color: var(--accent-bright); margin-right: 4px; }
+
+/* Special diet picker */
+.diet-special-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+}
+.diet-special-card {
+  background: var(--cream-white);
+  border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 12px; cursor: pointer;
+  display: flex; flex-direction: column; gap: 4px;
+  text-align: center; align-items: center;
+}
+.diet-special-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.diet-special-card .ico { font-size: 22px; margin-bottom: 4px; }
+.diet-special-card .name { font-weight: 600; font-size: 12.5px; color: var(--ink); }
+.diet-special-card .sub {
+  font-family: 'Geist Mono', monospace; font-size: 9.5px; color: var(--ink-faint);
+}
+
+/* Foot note */
+.foot-note {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px; color: var(--ink-faint);
+  text-align: center; padding: 20px 0;
+  border-top: 1px dashed var(--border); margin-top: 32px;
+}
+.foot-note .accent { color: var(--accent); font-weight: 600; }
+
+/* Utilidades */
+.flex { display: flex; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.hidden { display: none !important; }
+
+@media (max-width: 1024px) {
+  .format-grid { grid-template-columns: repeat(3, 1fr); }
+  .builder-shell { grid-template-columns: 1fr; }
+  .objective-grid { grid-template-columns: 1fr 1fr; }
+  .base-options { grid-template-columns: 1fr; }
+  .diet-special-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .format-grid { grid-template-columns: 1fr; }
+  .objective-grid { grid-template-columns: 1fr; }
+  .diet-special-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div style="display:flex; align-items:center; gap:24px;">
+    <div class="brand">KCAELUM</div>
+    <div class="breadcrumb">← Volver al paciente / <span>Plan de Sling Julio</span></div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn btn-ghost btn-sm">⌘ Atajos</button>
+    <button class="btn btn-secondary btn-sm">↩ Anterior</button>
+    <button class="btn btn-primary btn-sm" id="btn-next">Siguiente →</button>
+  </div>
+</div>
+
+<!-- WIZARD STEPPER -->
+<div class="wizard-stepper">
+  <div class="steps">
+    <div class="step done" data-step="1"><span class="step-num">✓</span> Formato</div>
+    <span class="step-connector"></span>
+    <div class="step done" data-step="2"><span class="step-num">✓</span> Objetivos</div>
+    <span class="step-connector"></span>
+    <div class="step active" data-step="3"><span class="step-num">3</span> Plan</div>
+    <span class="step-connector"></span>
+    <div class="step" data-step="4"><span class="step-num">4</span> Resumen</div>
+  </div>
+  <div style="font-family:'Geist Mono',monospace; font-size:11px; color:var(--ink-faint);">
+    Auto-guardado · hace 3 seg
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ============ STEP 1: FORMATO ============ -->
+<div class="step-panel" data-panel="1">
+  <div class="panel-header">
+    <div>
+      <div class="eyebrow">Paso 1 · Formato</div>
+      <h2 class="h-section">¿Cómo quieres armar el plan?</h2>
+    </div>
+  </div>
+  <div class="format-grid">
+    <div class="format-card selected" data-format="intercambios">
+      <div class="format-icon">⇄</div>
+      <h3>Intercambios INTA</h3>
+      <p>Matriz de comidas × grupos nutricionales. Tu paciente sustituye libremente dentro del grupo.</p>
+      <div class="meta">Recomendado · Clínico</div>
+    </div>
+    <div class="format-card" data-format="flexible">
+      <div class="format-icon">⚡</div>
+      <h3>Flexible <span class="paren">(equivalencias)</span></h3>
+      <p>Días modelo personalizables (Día entreno / descanso / lo que quieras) con varias opciones por comida.</p>
+      <div class="meta">Pacientes con hábitos</div>
+    </div>
+    <div class="format-card" data-format="estricto">
+      <div class="format-icon">▦</div>
+      <h3>Estricto</h3>
+      <p>Tabla Lun-Dom, alimento por alimento. Días libres opcionales (puedes dejar fines de semana al criterio del paciente).</p>
+      <div class="meta">Alto control · Deportistas</div>
+    </div>
+    <div class="format-card" data-format="texto">
+      <div class="format-icon">¶</div>
+      <h3>Texto libre</h3>
+      <p>Editor sin estructura, prosa libre con atajos para insertar alimentos del catálogo.</p>
+      <div class="meta">Casos edge · indicaciones</div>
+    </div>
+    <div class="format-card" data-format="ia">
+      <div class="format-icon">✦</div>
+      <span class="badge-corner">BETA</span>
+      <h3>Generar con IA</h3>
+      <p>Claude arma el primer plan basado en tu anamnesis, condiciones, preferencias y objetivos. Tú revisas y ajustas.</p>
+      <div class="meta">Anthropic · 8 seg</div>
+    </div>
+  </div>
+
+  <!-- "Tengo una base" — bloque grande -->
+  <div class="base-panel">
+    <div class="base-panel-header">
+      <div class="icon-big">↩</div>
+      <div>
+        <h3>¿Ya tienes una base? Parte de ahí</h3>
+        <p>Reusá una plantilla guardada o iterá sobre un plan anterior del mismo paciente.</p>
+      </div>
+    </div>
+    <div class="base-options">
+      <div class="base-option">
+        <div class="ico">📑</div>
+        <div class="base-option-text">
+          <strong>Una de mis plantillas</strong>
+          <span>Tu librería de plantillas reutilizables · 12 disponibles · "Hipertrofia masculino 80kg", "Pérdida grasa femenino", etc.</span>
+        </div>
+      </div>
+      <div class="base-option">
+        <div class="ico">📋</div>
+        <div class="base-option-text">
+          <strong>Un plan anterior del paciente</strong>
+          <span>3 planes previos de Sling Julio · iterá sobre el último o cargá uno antiguo como punto de partida.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STEP 2: OBJETIVOS ============ -->
+<div class="step-panel" data-panel="2">
+  <div class="panel-header">
+    <div>
+      <div class="eyebrow">Paso 2 · Objetivos</div>
+      <h2 class="h-section">Targets calóricos y distribución de macros</h2>
+    </div>
+  </div>
+
+  <!-- Aviso condicional cuando formato es ESTRICTO -->
+  <div class="estricto-notice hidden" id="estricto-notice">
+    <div class="ico">i</div>
+    <div>
+      <h4>Plan Estricto: usa 7 días reales (Lun → Dom)</h4>
+      <p>En modo Estricto no defines días modelo — cada día de la semana se llena con sus alimentos. Podés dejar días sin llenar (libres). El target calórico es uno solo para todos los días con plan.</p>
+    </div>
+  </div>
+
+  <!-- Días modelo (solo si formato es Intercambios / Flexible / IA) -->
+  <div class="panel" id="dias-modelo-panel">
+    <div class="sb-eyebrow">1. Establece objetivos por día modelo</div>
+    <table class="days-table">
+      <thead>
+        <tr>
+          <th style="width:40px"></th>
+          <th>Día modelo</th>
+          <th style="text-align:right">Calorías</th>
+          <th style="text-align:right">Proteínas</th>
+          <th style="text-align:right">Carbos</th>
+          <th style="text-align:right">Grasas</th>
+          <th style="width:40px"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="selected">
+          <td><span class="row-check checked"></span></td>
+          <td><input type="text" value="Día de entrenamiento"></td>
+          <td style="text-align:right; font-family:'Geist Mono',monospace;">1856 kcal</td>
+          <td style="text-align:right; font-family:'Geist Mono',monospace;">125 g</td>
+          <td style="text-align:right; font-family:'Geist Mono',monospace;">169 g</td>
+          <td style="text-align:right; font-family:'Geist Mono',monospace;">75 g</td>
+          <td><span style="cursor:pointer; color:var(--danger)">🗑</span></td>
+        </tr>
+        <tr>
+          <td><span class="row-check"></span></td>
+          <td><input type="text" value="Día de descanso"></td>
+          <td style="text-align:right; font-family:'Geist Mono',monospace;">1656 kcal</td>
+          <td style="text-align:right; font-family:'Geist Mono',monospace;">120 g</td>
+          <td style="text-align:right; font-family:'Geist Mono',monospace;">130 g</td>
+          <td style="text-align:right; font-family:'Geist Mono',monospace;">70 g</td>
+          <td><span style="cursor:pointer; color:var(--danger)">🗑</span></td>
+        </tr>
+        <tr>
+          <td><span class="row-check"></span></td>
+          <td><input type="text" value="Cheat day (sábado)"></td>
+          <td style="text-align:right; font-family:'Geist Mono',monospace;">2400 kcal</td>
+          <td style="text-align:right; font-family:'Geist Mono',monospace;">130 g</td>
+          <td style="text-align:right; font-family:'Geist Mono',monospace;">280 g</td>
+          <td style="text-align:right; font-family:'Geist Mono',monospace;">90 g</td>
+          <td><span style="cursor:pointer; color:var(--danger)">🗑</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="add-row">+ Agregar día modelo</div>
+    <div style="font-size:12px; color:var(--ink-faint); margin-top:6px;">
+      💡 Los días sin marcar serán <strong style="color:var(--ink-muted)">días libres</strong> (el paciente come a criterio). Nombre 100% libre — usá "Pre-competencia", "Día vegetariano", "Lo que sea".
+    </div>
+  </div>
+
+  <!-- Calculadora calórica -->
+  <div class="panel">
+    <div class="sb-eyebrow">2. Calorías target — calculadora con override manual</div>
+    <div class="objective-grid">
+      <div class="field-group">
+        <label>Fórmula metabolismo basal</label>
+        <select>
+          <option>Mifflin-St Jeor</option>
+          <option selected>Harris-Benedict Revisada</option>
+          <option>Harris-Benedict Original</option>
+          <option>OMS / FAO</option>
+          <option>Katch-McArdle (req. % grasa)</option>
+          <option>Cunningham (req. masa magra)</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Nivel de actividad</label>
+        <select>
+          <option>Sedentario</option>
+          <option>Ligeramente activo</option>
+          <option selected>Moderadamente activo</option>
+          <option>Muy activo</option>
+          <option>Atleta</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Ajuste sobre GET</label>
+        <input type="text" value="-10%   (-241 kcal)">
+      </div>
+    </div>
+    <div class="calc-summary">
+      <div class="calc-item">
+        <span class="lbl">BMR</span>
+        <span class="val">1750 <small>kcal</small></span>
+      </div>
+      <div class="calc-item">
+        <span class="lbl">GET (TDEE)</span>
+        <span class="val">2406 <small>kcal</small></span>
+      </div>
+      <div class="calc-item">
+        <span class="lbl">Calculado</span>
+        <span class="val">2165 <small>kcal</small></span>
+      </div>
+      <div class="calc-item">
+        <span class="lbl">⚡ Target manual (editable)</span>
+        <input type="text" class="val editable" value="1856">
+        <span style="font-family:'Geist Mono',monospace; font-size:9px; color:var(--ink-faint);">kcal · día entreno</span>
+      </div>
+    </div>
+    <div style="font-size:12px; color:var(--ink-muted); margin-top:10px;">
+      💡 El target final es <strong>editable manualmente</strong>. La calculadora sugiere pero vos decidís.
+    </div>
+  </div>
+
+  <!-- Macros con selector de modo -->
+  <div class="panel">
+    <div class="sb-eyebrow">3. Distribución de macros · modo configurable por macro</div>
+    <div class="macros-grid">
+      <div class="macros-sliders">
+        <!-- Proteína -->
+        <div class="macro-row p">
+          <div class="macro-header">
+            <span>
+              <span class="macro-name">Proteína</span>
+              <span class="macro-mode-selector">
+                <button>%</button>
+                <button class="active">g/kg</button>
+                <button>g</button>
+              </span>
+            </span>
+            <div class="macro-value-input">
+              <input type="text" value="2.2">
+              <span class="unit">g/kg</span>
+            </div>
+          </div>
+          <div class="macro-row-display">
+            <span>35% del total</span>
+            <span>·</span>
+            <span>189 g</span>
+            <span>·</span>
+            <span>756 kcal</span>
+          </div>
+          <div class="macro-slider"><div class="fill" style="width:35%"></div></div>
+        </div>
+        <!-- Carbo -->
+        <div class="macro-row c">
+          <div class="macro-header">
+            <span>
+              <span class="macro-name">Carbohidrato</span>
+              <span class="macro-mode-selector">
+                <button class="active">%</button>
+                <button>g/kg</button>
+                <button>g</button>
+              </span>
+            </span>
+            <div class="macro-value-input">
+              <input type="text" value="27">
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="macro-row-display">
+            <span>27% del total</span>
+            <span>·</span>
+            <span>146 g</span>
+            <span>·</span>
+            <span>584 kcal</span>
+          </div>
+          <div class="macro-slider"><div class="fill" style="width:27%"></div></div>
+        </div>
+        <!-- Grasa -->
+        <div class="macro-row g">
+          <div class="macro-header">
+            <span>
+              <span class="macro-name">Grasa</span>
+              <span class="macro-mode-selector">
+                <button>%</button>
+                <button>g/kg</button>
+                <button class="active">g</button>
+              </span>
+            </span>
+            <div class="macro-value-input">
+              <input type="text" value="91">
+              <span class="unit">g</span>
+            </div>
+          </div>
+          <div class="macro-row-display">
+            <span>38% del total</span>
+            <span>·</span>
+            <span>91 g</span>
+            <span>·</span>
+            <span>819 kcal</span>
+          </div>
+          <div class="macro-slider"><div class="fill" style="width:38%"></div></div>
+        </div>
+        <div style="margin-top:8px; padding:10px 12px; background:var(--accent-glow); border-radius:8px; font-size:12px; color:var(--ink-muted);">
+          💡 Cambiá el modo de cada macro independientemente. Por ej: proteína en g/kg (para deportistas), carbo en %, grasa en g.
+        </div>
+      </div>
+      <div class="donut">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#d44b62" stroke-width="14" stroke-dasharray="88 252" stroke-dashoffset="0"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#4a9fd4" stroke-width="14" stroke-dasharray="68 252" stroke-dashoffset="-88"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#e8b94a" stroke-width="14" stroke-dasharray="96 252" stroke-dashoffset="-156"/>
+        </svg>
+        <div class="donut-center">
+          <div class="kcal">1856</div>
+          <div class="kcal-label">kcal target</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STEP 3: PLAN (5 BUILDERS) ============ -->
+<div class="step-panel active" data-panel="3">
+
+  <!-- DIFERENCIALES BANNER -->
+  <div class="diferenciales-banner">
+    <div>
+      <h3>Diferenciales Kcaelum vs Almendra</h3>
+      <p>Funcionalidad pura (sin IA) que ninguna otra plataforma tiene.</p>
+      <div class="features">
+        <span class="feat-chip"><span class="icon">●</span> Lista de compras con precios PE</span>
+        <span class="feat-chip"><span class="icon">●</span> Multi-semana con progresión auto</span>
+        <span class="feat-chip"><span class="icon">●</span> Co-creación desde portal paciente</span>
+        <span class="feat-chip"><span class="icon">●</span> Validador clínico por reglas</span>
+        <span class="feat-chip"><span class="icon">●</span> Dietas especiales 1-click</span>
+      </div>
+    </div>
+    <button class="btn btn-outline" style="background:var(--accent); color:white; border-color:var(--accent);">Ver todos →</button>
+  </div>
+
+  <!-- Builder mode selector (para previsualizar los 5) -->
+  <div class="builder-mode-selector">
+    <span class="label">Modo:</span>
+    <button class="builder-mode-btn active" data-builder="intercambios">⇄ Intercambios INTA</button>
+    <button class="builder-mode-btn" data-builder="flexible">⚡ Flexible (equivalencias)</button>
+    <button class="builder-mode-btn" data-builder="estricto">▦ Estricto</button>
+    <button class="builder-mode-btn" data-builder="texto">¶ Texto libre</button>
+    <button class="builder-mode-btn" data-builder="ia">✦ Generar con IA</button>
+  </div>
+
+  <div class="builder-shell">
+    <div class="builder-main">
+
+      <!-- TOOLBAR común a todos los builders -->
+      <div class="builder-toolbar">
+        <div class="toolbar-title">
+          <strong>
+            <span id="plan-title">Plan por intercambios — Sling Julio</span>
+            <span id="plan-badge" style="font-family:'Geist Mono',monospace; font-size:10px; color:var(--accent); background:var(--accent-glow); padding:2px 6px; border-radius:4px;">INTA</span>
+          </strong>
+          <span class="dates">📅 25/06/2026 — 01/07/2026 · 1 semana</span>
+        </div>
+        <div class="day-tabs" id="day-tabs">
+          <div class="day-tab active">🏋️ Día entreno <span class="target">1856 kcal</span></div>
+          <div class="day-tab">😴 Día descanso <span class="target">1656 kcal</span></div>
+          <div class="day-tab">🎉 Cheat sábado <span class="target">2400 kcal</span></div>
+          <div class="day-tab add">+ Día modelo</div>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-secondary btn-sm">⚙ Acciones</button>
+          <button class="btn btn-outline btn-sm">👁 Ver como paciente</button>
+        </div>
+      </div>
+
+      <!-- BUILDER 1: INTERCAMBIOS INTA -->
+      <div class="builder-variant active" data-builder-variant="intercambios">
+        <div class="builder-intercambios">
+          <div class="matrix-toolbar">
+            <span class="eyebrow">Matriz comidas × grupos de intercambio</span>
+            <div class="matrix-actions">
+              <button class="btn btn-secondary btn-sm">+ Comida</button>
+              <button class="btn btn-secondary btn-sm">+ Grupo</button>
+              <button class="btn btn-secondary btn-sm">📋 Duplicar día</button>
+              <button class="btn btn-ghost btn-sm">🧹 Limpiar</button>
+            </div>
+          </div>
+          <div class="matrix-scroll">
+            <table class="matrix">
+              <thead>
+                <tr>
+                  <th style="min-width:160px">Comida</th>
+                  <th class="col-grupo" onclick="openModal('group-modal')">
+                    <div class="total">4 porc.</div>
+                    <div class="name">🍎 Frutas</div>
+                  </th>
+                  <th class="col-grupo">
+                    <div class="total">4 porc.</div>
+                    <div class="name">🥩 AOA bajos grasa</div>
+                  </th>
+                  <th class="col-grupo">
+                    <div class="total">1.5 porc.</div>
+                    <div class="name">🥩 AOA moderados</div>
+                  </th>
+                  <th class="col-grupo">
+                    <div class="total">2 porc.</div>
+                    <div class="name">🥚 AOA muy bajos</div>
+                  </th>
+                  <th class="col-grupo">
+                    <div class="total" style="color:var(--ink-faint)">0</div>
+                    <div class="name">🌾 Cereales</div>
+                  </th>
+                  <th class="col-grupo">
+                    <div class="total" style="color:var(--ink-faint)">0</div>
+                    <div class="name">🥑 Grasas mono</div>
+                  </th>
+                  <th class="col-grupo">
+                    <div class="total" style="color:var(--ink-faint)">0</div>
+                    <div class="name">🌱 Leguminosas</div>
+                  </th>
+                  <th class="col-grupo">
+                    <div class="total" style="color:var(--ink-faint)">0</div>
+                    <div class="name">🥬 Verduras</div>
+                  </th>
+                  <th class="col-analysis" style="min-width:90px"><div class="name">📊 Análisis</div></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="meal-row">
+                  <td><div class="meal-name">🌅 Desayuno <span class="menu-dots">⋯</span></div><div class="meal-hora">07:30 · 💬 nota</div></td>
+                  <td><div class="stepper"><div class="controls"><button>−</button><input type="text" value="0"><button>+</button></div></div></td>
+                  <td><div class="stepper has-value"><div class="controls"><button>−</button><input type="text" value="0.5"><button>+</button></div><span class="dot-active"></span></div></td>
+                  <td><div class="stepper"><div class="controls"><button>−</button><input type="text" value="0"><button>+</button></div></div></td>
+                  <td><div class="stepper"><div class="controls"><button>−</button><input type="text" value="0"><button>+</button></div></div></td>
+                  <td><div class="stepper"><div class="controls"><button>−</button><input type="text" value="0"><button>+</button></div></div></td>
+                  <td><div class="stepper"><div class="controls"><button>−</button><input type="text" value="0"><button>+</button></div></div></td>
+                  <td><div class="stepper"><div class="controls"><button>−</button><input type="text" value="0"><button>+</button></div></div></td>
+                  <td><div class="stepper"><div class="controls"><button>−</button><input type="text" value="0"><button>+</button></div></div></td>
+                  <td class="col-analysis"><div class="analysis-cell"><span class="kcal">30 kcal</span><span class="macros">P 4 · C 0 · G 0</span></div></td>
+                </tr>
+                <tr class="meal-row">
+                  <td><div class="meal-name">☕ Media mañana <span class="menu-dots">⋯</span></div><div class="meal-hora">10:30</div></td>
+                  <td><div class="stepper has-value"><div class="controls"><button>−</button><input type="text" value="1"><button>+</button></div><span class="dot-active"></span></div></td>
+                  <td><div class="stepper has-value"><div class="controls"><button>−</button><input type="text" value="1.5"><button>+</button></div><span class="dot-active"></span></div></td>
+                  <td><div class="stepper"><div class="controls"><button>−</button><input type="text" value="0"><button>+</button></div></div></td>
+                  <td><div class="stepper"><div class="controls"><button>−</button><input type="text" value="0"><button>+</button></div></div></td>
+                  <td><div class="stepper"><div class="controls"><button>−</button><input type="text" value="0"><button>+</button></div></div></td>
+                  <td><div class="stepper"><div class="controls"><button>−</button><input type="text" value="0"><button>+</button></div></div></td>
+                  <td><div class="stepper"><div class="controls"><button>−</button><input type="text" value="0"><button>+</button></div></div></td>
+                  <td><div class="stepper has-value"><div class="controls"><button>−</button><input type="text" value="1"><button>+</button></div><span class="dot-active"></span></div></td>
+                  <td class="col-analysis"><div class="analysis-cell"><span class="kcal">189 kcal</span><span class="macros">P 17 · C 26 · G 4</span></div></td>
+                </tr>
+                <tr class="meal-row">
+                  <td><div class="meal-name">🍽 Almuerzo <span class="menu-dots">⋯</span></div><div class="meal-hora">13:30 · 💬 sin sal</div></td>
+                  <td><div class="stepper"><div class="controls"><button>−</button><input type="text" value="0"><button>+</button></div></div></td>
+                  <td><div class="stepper has-value"><div class="controls"><button>−</button><input type="text" value="0.5"><button>+</button></div><span class="dot-active"></span></div></td>
+                  <td><div class="stepper has-value"><div class="controls"><button>−</button><input type="text" value="1.5"><button>+</button></div><span class="dot-active"></span></div></td>
+                  <td><div class="stepper"><div class="controls"><button>−</button><input type="text" value="0"><button>+</button></div></div></td>
+                  <td><div class="stepper has-value"><div class="controls"><button>−</button><input type="text" value="2"><button>+</button></div><span class="dot-active"></span></div></td>
+                  <td><div class="stepper has-value"><div class="controls"><button>−</button><input type="text" value="1"><button>+</button></div><span class="dot-active"></span></div></td>
+                  <td><div class="stepper"><div class="controls"><button>−</button><input type="text" value="0"><button>+</button></div></div></td>
+                  <td><div class="stepper has-value"><div class="controls"><button>−</button><input type="text" value="2"><button>+</button></div><span class="dot-active"></span></div></td>
+                  <td class="col-analysis"><div class="analysis-cell"><span class="kcal">615 kcal</span><span class="macros">P 46 · C 71 · G 18</span></div></td>
+                </tr>
+                <tr class="add-comida-row">
+                  <td colspan="10"><button class="add-btn">+ Agregar comida (snack pre-entreno, segunda cena, etc.)</button></td>
+                </tr>
+                <tr class="totals-row">
+                  <td>Total / objetivo</td>
+                  <td><span class="kcal">152</span><div class="macros">kcal · 2 porc</div></td>
+                  <td><span class="kcal">238</span><div class="macros">kcal · 3 porc</div></td>
+                  <td><span class="kcal">125</span><div class="macros">kcal · 1.5</div></td>
+                  <td><span class="kcal">97</span><div class="macros">kcal · 2</div></td>
+                  <td><span class="kcal">270</span><div class="macros">kcal · 3</div></td>
+                  <td><span class="kcal">135</span><div class="macros">kcal · 1.5</div></td>
+                  <td><span class="kcal">110</span><div class="macros">kcal · 1</div></td>
+                  <td><span class="kcal">335</span><div class="macros">kcal · 5</div></td>
+                  <td class="col-analysis"><div class="analysis-cell"><span class="kcal" style="color:var(--accent)">1462 / 1856</span><span class="macros">79% target</span></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUILDER 2: FLEXIBLE (equivalencias) -->
+      <div class="builder-variant" data-builder-variant="flexible">
+        <div class="flex-meals">
+
+          <div class="flex-meal-card">
+            <div class="flex-meal-header">
+              <div class="flex-meal-title">
+                <select><option>🌅 Desayuno</option><option>☕ Media mañana</option><option>🍽 Almuerzo</option></select>
+                <span class="flex-meal-time">07:30</span>
+              </div>
+              <div class="flex-meal-actions">
+                <button title="Comentario">💬</button>
+                <button title="Mover">⇕</button>
+                <button title="Duplicar">📋</button>
+                <button title="Eliminar">🗑</button>
+              </div>
+            </div>
+            <div class="flex-meal-body">
+              <div class="flex-group">
+                <div class="flex-group-header">
+                  <div class="flex-group-title">
+                    <span class="gp-num">G1</span>
+                    Carbohidrato — elige una opción
+                  </div>
+                  <button class="btn btn-ghost btn-sm">+ Opción</button>
+                </div>
+                <div class="flex-group-options">
+                  <div class="flex-option">
+                    <span class="qty">1/3 taza</span>
+                    <span class="name">Avena en hojuelas</span>
+                    <span class="kcal">110 kcal</span>
+                    <span class="menu-dots">⋯</span>
+                  </div>
+                  <div class="flex-option">
+                    <span class="qty">2 unidad</span>
+                    <span class="name">Pan integral</span>
+                    <span class="kcal">120 kcal</span>
+                    <span class="menu-dots">⋯</span>
+                  </div>
+                  <div class="flex-option">
+                    <span class="qty">100 g</span>
+                    <span class="name">Camote sancochado</span>
+                    <span class="kcal">105 kcal</span>
+                    <span class="menu-dots">⋯</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex-group">
+                <div class="flex-group-header">
+                  <div class="flex-group-title">
+                    <span class="gp-num">G2</span>
+                    Proteína — elige una opción
+                  </div>
+                  <button class="btn btn-ghost btn-sm">+ Opción</button>
+                </div>
+                <div class="flex-group-options">
+                  <div class="flex-option">
+                    <span class="qty">3 unidad</span>
+                    <span class="name">Clara de huevo <small>+ 1 yema</small></span>
+                    <span class="kcal">95 kcal</span>
+                    <span class="menu-dots">⋯</span>
+                  </div>
+                  <div class="flex-option">
+                    <span class="qty">150 g</span>
+                    <span class="name">Yogurt griego sin azúcar</span>
+                    <span class="kcal">90 kcal</span>
+                    <span class="menu-dots">⋯</span>
+                  </div>
+                </div>
+              </div>
+              <button class="add-btn">+ Grupo de equivalencias</button>
+              <div class="flex-meal-footer">
+                <span class="flex-meal-totals"><strong>~205 kcal</strong> · P 18 · C 22 · G 4</span>
+                <span style="font-family:'Geist Mono',monospace; font-size:11px; color:var(--ink-faint);">3 opciones en G1 · 2 en G2</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex-meal-card">
+            <div class="flex-meal-header">
+              <div class="flex-meal-title">
+                <select><option>🍽 Almuerzo</option></select>
+                <span class="flex-meal-time">13:30</span>
+              </div>
+              <div class="flex-meal-actions">
+                <button>💬</button><button>⇕</button><button>📋</button><button>🗑</button>
+              </div>
+            </div>
+            <div class="flex-meal-body">
+              <div class="flex-group">
+                <div class="flex-group-header">
+                  <div class="flex-group-title"><span class="gp-num">G1</span> Carbohidrato</div>
+                  <button class="btn btn-ghost btn-sm">+ Opción</button>
+                </div>
+                <div class="flex-group-options">
+                  <div class="flex-option">
+                    <span class="qty">1 taza</span>
+                    <span class="name">Arroz integral cocido</span>
+                    <span class="kcal">215 kcal</span>
+                    <span class="menu-dots">⋯</span>
+                  </div>
+                  <div class="flex-option">
+                    <span class="qty">200 g</span>
+                    <span class="name">Quinua cocida</span>
+                    <span class="kcal">220 kcal</span>
+                    <span class="menu-dots">⋯</span>
+                  </div>
+                </div>
+              </div>
+              <button class="add-btn">+ Grupo de equivalencias</button>
+              <div class="flex-meal-footer">
+                <span class="flex-meal-totals"><strong>~218 kcal</strong> promedio</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="add-btn" style="padding:14px;">+ Agregar comida</button>
+        </div>
+      </div>
+
+      <!-- BUILDER 3: ESTRICTO (tabla 7 días) -->
+      <div class="builder-variant" data-builder-variant="estricto">
+        <div class="builder-estricto">
+          <div class="matrix-toolbar">
+            <span class="eyebrow">Tabla semanal · 7 días · días libres permitidos</span>
+            <div class="matrix-actions">
+              <button class="btn btn-secondary btn-sm">+ Alimento (al día activo)</button>
+              <button class="btn btn-secondary btn-sm">📋 Copiar día Lunes → resto</button>
+              <button class="btn btn-ghost btn-sm">🧹 Marcar día como libre</button>
+            </div>
+          </div>
+          <div class="estricto-scroll">
+            <table class="estricto-table">
+              <thead>
+                <tr>
+                  <th>Comida</th>
+                  <th>Lunes <div class="day-totals">1820 kcal · ✓</div></th>
+                  <th>Martes <div class="day-totals">1855 kcal · ✓</div></th>
+                  <th>Miércoles <div class="day-totals">1830 kcal · ✓</div></th>
+                  <th>Jueves <div class="day-totals">1850 kcal · ✓</div></th>
+                  <th>Viernes <div class="day-totals">1845 kcal · ✓</div></th>
+                  <th>Sábado <div class="day-libre">LIBRE</div></th>
+                  <th>Domingo <div class="day-libre">LIBRE</div></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>🌅 Desayuno · 07:30</td>
+                  <td>
+                    <div class="estricto-cell-item"><span class="qty">2u</span> Huevos revueltos</div>
+                    <div class="estricto-cell-item"><span class="qty">30g</span> Avena</div>
+                    <div class="estricto-cell-item"><span class="qty">1u</span> Plátano</div>
+                  </td>
+                  <td>
+                    <div class="estricto-cell-item"><span class="qty">150g</span> Yogurt griego</div>
+                    <div class="estricto-cell-item"><span class="qty">25g</span> Granola</div>
+                  </td>
+                  <td>
+                    <div class="estricto-cell-item"><span class="qty">2u</span> Pan integral</div>
+                    <div class="estricto-cell-item"><span class="qty">60g</span> Pechuga pavo</div>
+                  </td>
+                  <td>
+                    <div class="estricto-cell-item"><span class="qty">2u</span> Huevos pochados</div>
+                    <div class="estricto-cell-item"><span class="qty">40g</span> Palta</div>
+                  </td>
+                  <td>
+                    <div class="estricto-cell-item"><span class="qty">100g</span> Avena cocida</div>
+                    <div class="estricto-cell-item"><span class="qty">15g</span> Almendras</div>
+                  </td>
+                  <td class="libre">Día libre · come a criterio</td>
+                  <td class="libre">Día libre · come a criterio</td>
+                </tr>
+                <tr>
+                  <td>☕ Media mañana · 10:30</td>
+                  <td><div class="estricto-cell-item"><span class="qty">1u</span> Manzana</div><div class="estricto-cell-add">+ alimento</div></td>
+                  <td><div class="estricto-cell-item"><span class="qty">15g</span> Almendras</div></td>
+                  <td><div class="estricto-cell-item"><span class="qty">1u</span> Plátano</div></td>
+                  <td><div class="estricto-cell-item"><span class="qty">150g</span> Yogurt</div></td>
+                  <td><div class="estricto-cell-item"><span class="qty">1 sobre</span> Whey</div></td>
+                  <td class="libre"></td>
+                  <td class="libre"></td>
+                </tr>
+                <tr>
+                  <td>🍽 Almuerzo · 13:30</td>
+                  <td>
+                    <div class="estricto-cell-item"><span class="qty">150g</span> Pechuga pollo</div>
+                    <div class="estricto-cell-item"><span class="qty">150g</span> Arroz integral</div>
+                    <div class="estricto-cell-item"><span class="qty">150g</span> Brócoli</div>
+                  </td>
+                  <td>
+                    <div class="estricto-cell-item"><span class="qty">180g</span> Pescado blanco</div>
+                    <div class="estricto-cell-item"><span class="qty">200g</span> Camote</div>
+                  </td>
+                  <td><div class="estricto-cell-add">+ alimento</div></td>
+                  <td><div class="estricto-cell-add">+ alimento</div></td>
+                  <td><div class="estricto-cell-add">+ alimento</div></td>
+                  <td class="libre"></td>
+                  <td class="libre"></td>
+                </tr>
+                <tr>
+                  <td>🥤 Media tarde · 17:00</td>
+                  <td><div class="estricto-cell-item"><span class="qty">15g</span> Almendras</div></td>
+                  <td><div class="estricto-cell-item"><span class="qty">1 sobre</span> Whey</div></td>
+                  <td><div class="estricto-cell-item"><span class="qty">1u</span> Manzana</div></td>
+                  <td><div class="estricto-cell-add">+ alimento</div></td>
+                  <td><div class="estricto-cell-add">+ alimento</div></td>
+                  <td class="libre"></td>
+                  <td class="libre"></td>
+                </tr>
+                <tr>
+                  <td>🌙 Cena · 20:00</td>
+                  <td>
+                    <div class="estricto-cell-item"><span class="qty">120g</span> Salmón</div>
+                    <div class="estricto-cell-item"><span class="qty">200g</span> Ensalada</div>
+                  </td>
+                  <td>
+                    <div class="estricto-cell-item"><span class="qty">150g</span> Atún</div>
+                    <div class="estricto-cell-item"><span class="qty">100g</span> Quinua</div>
+                  </td>
+                  <td><div class="estricto-cell-add">+ alimento</div></td>
+                  <td><div class="estricto-cell-add">+ alimento</div></td>
+                  <td><div class="estricto-cell-add">+ alimento</div></td>
+                  <td class="libre"></td>
+                  <td class="libre"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUILDER 4: TEXTO LIBRE -->
+      <div class="builder-variant" data-builder-variant="texto">
+        <div class="builder-texto">
+          <div class="texto-toolbar">
+            <button title="Negrita"><b>B</b></button>
+            <button title="Cursiva"><i>I</i></button>
+            <button title="Subrayar"><u>U</u></button>
+            <span class="divider"></span>
+            <button title="Lista">•&nbsp;Lista</button>
+            <button title="Numerada">1.&nbsp;Lista</button>
+            <span class="divider"></span>
+            <button class="insert-food">⊕ Insertar alimento del catálogo</button>
+            <button title="Tabla">⊞ Tabla</button>
+            <span class="divider"></span>
+            <button title="Voice-to-plan">🎙 Dictado</button>
+          </div>
+
+          <div class="texto-section">
+            <div class="texto-section-header">
+              <div class="texto-section-title">🌅 Desayuno · 07:30</div>
+              <span class="texto-section-toggle">▼</span>
+            </div>
+            <div class="texto-section-body" contenteditable="true">
+              Tomá un vaso de agua tibia con limón al despertar (10–15 min antes del desayuno). Luego prepará:
+              <br><br>
+              <span class="texto-food-chip"><span class="qty">30g</span> avena cocida</span>
+              con
+              <span class="texto-food-chip"><span class="qty">200ml</span> leche descremada</span>,
+              <span class="texto-food-chip"><span class="qty">1u</span> plátano</span>
+              y
+              <span class="texto-food-chip"><span class="qty">15g</span> nueces</span>.
+              <br><br>
+              <em>Nota:</em> si entrenás temprano, posponé el plátano para post-entreno.
+            </div>
+          </div>
+
+          <div class="texto-section">
+            <div class="texto-section-header">
+              <div class="texto-section-title">☕ Media mañana · 10:30</div>
+              <span class="texto-section-toggle">▼</span>
+            </div>
+            <div class="texto-section-body" contenteditable="true">
+              Snack ligero — una fruta + una porción de grasa saludable:
+              <br>
+              • <span class="texto-food-chip"><span class="qty">1u</span> manzana</span> con
+              <span class="texto-food-chip"><span class="qty">2 cdas</span> mantequilla de maní natural</span>
+              <br>
+              • <em>o</em> 30g almendras + 1 mandarina
+            </div>
+          </div>
+
+          <div class="texto-section">
+            <div class="texto-section-header">
+              <div class="texto-section-title">🍽 Almuerzo · 13:30</div>
+              <span class="texto-section-toggle">▼</span>
+            </div>
+            <div class="texto-section-body" contenteditable="true" style="color:var(--ink-faint); font-style:italic;">
+              Empezá a escribir el almuerzo aquí…
+            </div>
+          </div>
+
+          <div class="texto-section">
+            <div class="texto-section-header">
+              <div class="texto-section-title">+ Agregar sección</div>
+              <span class="texto-section-toggle"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUILDER 5: GENERAR CON IA -->
+      <div class="builder-variant" data-builder-variant="ia">
+        <div class="builder-ia">
+          <!-- Sub-step 1: prompt -->
+          <div class="ia-step active" data-iastep="1">
+            <div class="ia-prompt-header">
+              <div class="ia-icon">✦</div>
+              <div>
+                <h3>Generador IA · Claude Sonnet 4.6</h3>
+                <p>Genero el plan a partir de la anamnesis del paciente + tus instrucciones específicas.</p>
+              </div>
+            </div>
+
+            <div class="ia-context-card">
+              <div class="ia-context-title"><span>📋</span> Contexto que voy a usar (auto-cargado de la ficha)</div>
+              <div class="ia-context-items">
+                <span class="ia-context-tag">Edad 29</span>
+                <span class="ia-context-tag">M · 78kg · 175cm</span>
+                <span class="ia-context-tag">Goal: hipertrofia</span>
+                <span class="ia-context-tag">Target 1856 kcal/día</span>
+                <span class="ia-context-tag">P 35% C 27% G 38%</span>
+                <span class="ia-context-tag">Crossfit 5x/sem</span>
+                <span class="ia-context-tag">No tolera lactosa</span>
+                <span class="ia-context-tag">Anemia leve (hierro bajo)</span>
+                <span class="ia-context-tag">Prefiere comer poco temprano</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom:14px;">
+              <label style="font-family:'Geist Mono',monospace; font-size:10px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.08em; display:block; margin-bottom:6px;">Instrucciones adicionales (opcional)</label>
+              <textarea class="ia-instructions" placeholder="ej. 'el paciente viaja mucho, prioriza comidas que sean fáciles de preparar fuera de casa'"></textarea>
+
+              <div class="ia-quickconstraints">
+                <span style="font-size:11px; color:var(--ink-faint); margin-right:4px;">Restricciones rápidas:</span>
+                <span class="ia-chip active">+ Sin lácteos</span>
+                <span class="ia-chip">+ Sin gluten</span>
+                <span class="ia-chip">+ Vegetariano</span>
+                <span class="ia-chip">+ Vegano</span>
+                <span class="ia-chip">+ Cetogénica</span>
+                <span class="ia-chip">+ Low FODMAP</span>
+                <span class="ia-chip">+ Alto en hierro</span>
+                <span class="ia-chip">+ Económico</span>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+              <button class="btn btn-secondary btn-sm">Regenerar prompt</button>
+              <button class="btn btn-primary" onclick="ialStep(2)">✦ Generar plan</button>
+            </div>
+          </div>
+
+          <!-- Sub-step 2: streaming -->
+          <div class="ia-step" data-iastep="2">
+            <div class="ia-prompt-header">
+              <div class="ia-icon">✦</div>
+              <div>
+                <h3>Generando plan…</h3>
+                <p>Claude está armando el plan. Podés editar cualquier comida una vez termine.</p>
+              </div>
+            </div>
+            <div class="ia-streaming">
+✦ Analizando contexto del paciente…<br>
+✦ Distribuyendo macros 1856 kcal entre 5 comidas (anti-lactosa, alto hierro)…<br>
+<br>
+<strong>🌅 Desayuno (07:30) — 380 kcal</strong><br>
+&nbsp;&nbsp;30g avena cocida en agua + 150ml leche almendras<br>
+&nbsp;&nbsp;2 huevos revueltos + 1 cdta aceite de oliva<br>
+&nbsp;&nbsp;1 mandarina<br>
+<br>
+<strong>☕ Media mañana (10:30) — 220 kcal</strong><br>
+&nbsp;&nbsp;1 manzana + 15g nueces<br>
+&nbsp;&nbsp;1 scoop proteína whey isolate (sin lactosa)<br>
+<br>
+<strong>🍽 Almuerzo (13:30) — 580 kcal</strong><br>
+&nbsp;&nbsp;180g pechuga de pollo a la plancha<br>
+&nbsp;&nbsp;150g arroz integral cocido<br>
+&nbsp;&nbsp;100g espinaca salteada (hierro+)<br>
+&nbsp;&nbsp;Ensalada
+            </div>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
+              <button class="btn btn-secondary btn-sm" onclick="ialStep(1)">↩ Volver al prompt</button>
+              <button class="btn btn-secondary btn-sm">⏸ Pausar</button>
+              <button class="btn btn-outline btn-sm">🔄 Regenerar solo el almuerzo</button>
+              <button class="btn btn-primary btn-sm">✓ Aceptar y editar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR ANALYSIS -->
+    <aside class="sidebar">
+      <div class="sb-section">
+        <div class="sb-eyebrow">
+          <span>Análisis del día</span>
+          <div class="toggle-group">
+            <button class="active">por día</button>
+            <button>por comida</button>
+          </div>
+        </div>
+        <table class="sb-table">
+          <thead>
+            <tr><th>Macro</th><th>Actual</th><th>Target</th><th>Resto</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Calorías</td><td>1462</td><td>1856</td><td class="restante positive">394</td></tr>
+            <tr><td>Proteína</td><td>125</td><td>189</td><td class="restante positive">64</td></tr>
+            <tr><td>Carbo</td><td>129</td><td>146</td><td class="restante positive">17</td></tr>
+            <tr><td>Grasa</td><td>43</td><td>91</td><td class="restante positive">48</td></tr>
+            <tr><td>Fibra</td><td>22 g</td><td>25–35 g</td><td class="restante positive">✓</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:10px;">
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--ink-muted); margin-bottom:3px;">
+            <span>Avance del día</span><span style="font-family:'Geist Mono',monospace;">79%</span>
+          </div>
+          <div class="sb-mini-bar"><div class="fill" style="width:79%"></div></div>
+        </div>
+      </div>
+
+      <!-- VALIDADOR CLÍNICO (diferenciador) -->
+      <div class="sb-section">
+        <div class="sb-eyebrow">
+          <span>🩺 Validador clínico</span>
+          <span style="font-family:'Geist Mono',monospace; font-size:9px; color:var(--accent);">9 reglas</span>
+        </div>
+        <div class="validator-list">
+          <div class="validator-item ok">
+            <span class="ico ok">✓</span>
+            <span><strong>Hierro:</strong> 22mg/día — cubre déficit anémico del paciente</span>
+          </div>
+          <div class="validator-item ok">
+            <span class="ico ok">✓</span>
+            <span><strong>Proteína por kg:</strong> 2.2 g/kg adecuada para crossfit 5x/sem</span>
+          </div>
+          <div class="validator-item warn">
+            <span class="ico warn">!</span>
+            <span><strong>Sodio:</strong> 2400mg/día — alto considerando historia de hipertensión familiar</span>
+          </div>
+          <div class="validator-item warn">
+            <span class="ico warn">!</span>
+            <span><strong>Lácteos detectados:</strong> el paciente reporta intolerancia · 1 alimento conflictivo</span>
+          </div>
+          <div class="validator-item ok">
+            <span class="ico ok">✓</span>
+            <span><strong>Ultraprocesados:</strong> 8% del total · dentro de rango</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LISTA DE COMPRAS PE (diferenciador) -->
+      <div class="sb-section">
+        <div class="sb-eyebrow">
+          <span>🛒 Lista de compras · precios PE</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; font-size:12px;">
+          <div style="display:flex; justify-content:space-between;">
+            <span>Plaza Vea</span>
+            <span style="font-family:'Geist Mono',monospace; font-weight:600; color:var(--accent);">S/ 142.50</span>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span>Wong</span>
+            <span style="font-family:'Geist Mono',monospace; font-weight:600;">S/ 158.20</span>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span>Metro</span>
+            <span style="font-family:'Geist Mono',monospace; font-weight:600;">S/ 139.80</span>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span>Tottus</span>
+            <span style="font-family:'Geist Mono',monospace; font-weight:600;">S/ 145.30</span>
+          </div>
+          <button class="btn btn-outline btn-sm" style="margin-top:4px;">Ver detalle por ítem →</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- DIETA ESPECIAL — 1 click -->
+  <div class="panel" style="margin-top:18px;">
+    <div class="sb-eyebrow">⚡ Aplicar dieta especial · filtra catálogo + aplica reglas con 1 click</div>
+    <div class="diet-special-grid" style="margin-top:10px;">
+      <div class="diet-special-card">
+        <div class="ico">🌾</div>
+        <div class="name">Sin gluten</div>
+        <div class="sub">Excluye trigo, cebada, centeno</div>
+      </div>
+      <div class="diet-special-card">
+        <div class="ico">🌱</div>
+        <div class="name">Vegetariano</div>
+        <div class="sub">Sin carnes ni pescados</div>
+      </div>
+      <div class="diet-special-card">
+        <div class="ico">🥬</div>
+        <div class="name">Vegano</div>
+        <div class="sub">Sin productos animales</div>
+      </div>
+      <div class="diet-special-card">
+        <div class="ico">🥑</div>
+        <div class="name">Cetogénica</div>
+        <div class="sub">CHO &lt; 50g · grasas alto</div>
+      </div>
+      <div class="diet-special-card">
+        <div class="ico">🍶</div>
+        <div class="name">Sin lactosa</div>
+        <div class="sub">Excluye lácteos con lactosa</div>
+      </div>
+      <div class="diet-special-card">
+        <div class="ico">🩺</div>
+        <div class="name">Hipertensión</div>
+        <div class="sub">Bajo sodio · alto K, Ca, Mg</div>
+      </div>
+      <div class="diet-special-card">
+        <div class="ico">💉</div>
+        <div class="name">Diabetes</div>
+        <div class="sub">CHO control · IG bajo</div>
+      </div>
+      <div class="diet-special-card">
+        <div class="ico">🌶</div>
+        <div class="name">Low FODMAP</div>
+        <div class="sub">SII · 4 fases</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MULTI-SEMANA — diferenciador -->
+  <div class="panel">
+    <div class="panel-header" style="margin:0; margin-bottom:8px;">
+      <div>
+        <div class="eyebrow">⏱ Plan multi-semana con progresión automática</div>
+        <span style="font-size:13px; color:var(--ink-muted);">Armás semana 1, configurás progresión, el sistema proyecta las semanas siguientes.</span>
+      </div>
+      <button class="btn btn-outline btn-sm">Activar progresión →</button>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(8,1fr); gap:8px; margin-top:14px;">
+      <div style="background:var(--accent); color:white; padding:10px; border-radius:8px; text-align:center;">
+        <div style="font-family:'Geist Mono',monospace; font-size:9px;">SEM 1</div>
+        <div style="font-family:'Inter Tight',sans-serif; font-weight:700; font-size:14px;">1856</div>
+        <div style="font-size:9px; opacity:0.8;">kcal</div>
+      </div>
+      <div style="background:var(--cream-soft); padding:10px; border-radius:8px; text-align:center;">
+        <div style="font-family:'Geist Mono',monospace; font-size:9px; color:var(--ink-faint);">SEM 2</div>
+        <div style="font-family:'Inter Tight',sans-serif; font-weight:700; font-size:14px;">1806</div>
+        <div style="font-size:9px; color:var(--ink-faint);">-50 kcal</div>
+      </div>
+      <div style="background:var(--cream-soft); padding:10px; border-radius:8px; text-align:center;">
+        <div style="font-family:'Geist Mono',monospace; font-size:9px; color:var(--ink-faint);">SEM 3</div>
+        <div style="font-family:'Inter Tight',sans-serif; font-weight:700; font-size:14px;">1756</div>
+        <div style="font-size:9px; color:var(--ink-faint);">-50</div>
+      </div>
+      <div style="background:var(--cream-soft); padding:10px; border-radius:8px; text-align:center;">
+        <div style="font-family:'Geist Mono',monospace; font-size:9px; color:var(--ink-faint);">SEM 4</div>
+        <div style="font-family:'Inter Tight',sans-serif; font-weight:700; font-size:14px;">1706</div>
+        <div style="font-size:9px; color:var(--ink-faint);">-50</div>
+      </div>
+      <div style="background:var(--cream-soft); padding:10px; border-radius:8px; text-align:center;">
+        <div style="font-family:'Geist Mono',monospace; font-size:9px; color:var(--ink-faint);">SEM 5</div>
+        <div style="font-family:'Inter Tight',sans-serif; font-weight:700; font-size:14px;">1856</div>
+        <div style="font-size:9px; color:var(--ink-faint);">refeed</div>
+      </div>
+      <div style="background:var(--cream-soft); padding:10px; border-radius:8px; text-align:center;">
+        <div style="font-family:'Geist Mono',monospace; font-size:9px; color:var(--ink-faint);">SEM 6</div>
+        <div style="font-family:'Inter Tight',sans-serif; font-weight:700; font-size:14px;">1656</div>
+        <div style="font-size:9px; color:var(--ink-faint);">-200</div>
+      </div>
+      <div style="background:var(--cream-soft); padding:10px; border-radius:8px; text-align:center;">
+        <div style="font-family:'Geist Mono',monospace; font-size:9px; color:var(--ink-faint);">SEM 7</div>
+        <div style="font-family:'Inter Tight',sans-serif; font-weight:700; font-size:14px;">1606</div>
+        <div style="font-size:9px; color:var(--ink-faint);">-50</div>
+      </div>
+      <div style="background:var(--cream-soft); padding:10px; border-radius:8px; text-align:center;">
+        <div style="font-family:'Geist Mono',monospace; font-size:9px; color:var(--ink-faint);">SEM 8</div>
+        <div style="font-family:'Inter Tight',sans-serif; font-weight:700; font-size:14px;">1556</div>
+        <div style="font-size:9px; color:var(--ink-faint);">-50</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ STEP 4: RESUMEN (placeholder - igual al v1) ============ -->
+<div class="step-panel" data-panel="4">
+  <div class="panel-header">
+    <div>
+      <div class="eyebrow">Paso 4 · Resumen</div>
+      <h2 class="h-section">Revisar y entregar — incluye lista de compras, indicaciones, vista paciente</h2>
+    </div>
+    <button class="btn btn-primary">✓ Terminar y entregar</button>
+  </div>
+  <div class="panel">
+    <p style="color:var(--ink-muted);">Step 4 funciona igual que en el v1 — banner "Vista paciente en vivo" + validaciones + indicaciones con plantillas + entrega (PDF / WhatsApp / Lista compras / Rutina) + opciones App vs PDF. Mismo flujo.</p>
+  </div>
+</div>
+
+<!-- Foot note -->
+<div class="foot-note">
+  Mockup interactivo · <span class="accent">KCAELUM Plan Builder v2</span> · 5 builders + 5 diferenciales sin IA · cambiá entre builders en el selector del Step 3
+</div>
+
+</div>
+
+<!-- MODAL group (intercambios) -->
+<div class="modal-backdrop" id="group-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">🍎 Frutas — Desayuno</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('group-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px; color:var(--ink-muted);">Modal idéntico al v1: catálogo de alimentos del grupo + checkboxes + buscador + slider de proporción + tabs "Mis equivalencias / Catálogo INTA / Recetas comunidad / Favoritos" + "Aplicar también en…"</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Step navigation
+const steps = document.querySelectorAll('.step');
+const panels = document.querySelectorAll('.step-panel');
+let currentStep = 3;
+
+function showStep(n) {
+  steps.forEach(s => {
+    const sn = parseInt(s.dataset.step);
+    s.classList.remove('active', 'done');
+    s.querySelector('.step-num').textContent = sn;
+    if (sn < n) { s.classList.add('done'); s.querySelector('.step-num').textContent = '✓'; }
+    if (sn === n) s.classList.add('active');
+  });
+  panels.forEach(p => {
+    p.classList.toggle('active', parseInt(p.dataset.panel) === n);
+  });
+  currentStep = n;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+steps.forEach(s => s.addEventListener('click', () => showStep(parseInt(s.dataset.step))));
+document.getElementById('btn-next').addEventListener('click', () => { if (currentStep < 4) showStep(currentStep + 1); });
+
+// Format selection
+let selectedFormat = 'intercambios';
+document.querySelectorAll('.format-card').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.format-card').forEach(x => x.classList.remove('selected'));
+    c.classList.add('selected');
+    selectedFormat = c.dataset.format;
+    // Toggle dias-modelo si formato es estricto
+    document.getElementById('estricto-notice').classList.toggle('hidden', selectedFormat !== 'estricto');
+    document.getElementById('dias-modelo-panel').classList.toggle('hidden', selectedFormat === 'estricto');
+  });
+});
+
+// Builder mode switching (en step 3)
+document.querySelectorAll('.builder-mode-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.builder-mode-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const mode = b.dataset.builder;
+    document.querySelectorAll('.builder-variant').forEach(v => {
+      v.classList.toggle('active', v.dataset.builderVariant === mode);
+    });
+    const titles = {
+      intercambios: { title: 'Plan por intercambios — Sling Julio', badge: 'INTA' },
+      flexible: { title: 'Plan flexible — Sling Julio', badge: 'EQUIVALENCIAS' },
+      estricto: { title: 'Plan estricto — Sling Julio', badge: 'LUN–DOM' },
+      texto: { title: 'Plan texto libre — Sling Julio', badge: 'PROSA' },
+      ia: { title: 'Plan IA — Sling Julio', badge: 'BETA' },
+    };
+    if (titles[mode]) {
+      document.getElementById('plan-title').textContent = titles[mode].title;
+      document.getElementById('plan-badge').textContent = titles[mode].badge;
+    }
+  });
+});
+
+// Day tab switch
+document.querySelectorAll('.day-tab:not(.add)').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.day-tab:not(.add)').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+  });
+});
+
+// Stepper
+document.querySelectorAll('.stepper').forEach(step => {
+  const input = step.querySelector('input');
+  const buttons = step.querySelectorAll('button');
+  function refresh() {
+    const v = parseFloat(input.value) || 0;
+    step.classList.toggle('has-value', v > 0);
+    let dot = step.querySelector('.dot-active');
+    if (v > 0 && !dot) {
+      const d = document.createElement('span'); d.className = 'dot-active'; step.appendChild(d);
+    } else if (v === 0 && dot) {
+      dot.remove();
+    }
+  }
+  buttons[0].addEventListener('click', () => {
+    let v = parseFloat(input.value) || 0;
+    if (v > 0) v = Math.max(0, v - 0.5);
+    input.value = v; refresh();
+  });
+  buttons[1].addEventListener('click', () => {
+    let v = parseFloat(input.value) || 0;
+    v = v + 0.5; input.value = v; refresh();
+  });
+});
+
+// Macro mode selectors
+document.querySelectorAll('.macro-mode-selector').forEach(sel => {
+  sel.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sel.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const row = sel.closest('.macro-row');
+      const unitSpan = row.querySelector('.macro-value-input .unit');
+      if (unitSpan) unitSpan.textContent = btn.textContent;
+    });
+  });
+});
+
+// Row checks
+document.querySelectorAll('.row-check').forEach(check => {
+  check.addEventListener('click', e => {
+    e.stopPropagation();
+    check.classList.toggle('checked');
+    const row = check.closest('tr');
+    if (row) row.classList.toggle('selected', check.classList.contains('checked'));
+  });
+});
+
+// Toggle groups
+document.querySelectorAll('.toggle-group').forEach(group => {
+  group.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      group.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+});
+
+// IA chips
+document.querySelectorAll('.ia-chip').forEach(c => {
+  c.addEventListener('click', () => c.classList.toggle('active'));
+});
+
+// IA steps
+function ialStep(n) {
+  document.querySelectorAll('.ia-step').forEach(s => {
+    s.classList.toggle('active', parseInt(s.dataset.iastep) === n);
+  });
+}
+
+// Modal
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-backdrop').forEach(b => {
+  b.addEventListener('click', e => { if (e.target === b) closeModal(b.id); });
+});
+
+// Texto section collapse
+document.querySelectorAll('.texto-section-header').forEach(h => {
+  h.addEventListener('click', () => {
+    const body = h.parentElement.querySelector('.texto-section-body');
+    if (body) {
+      const isHidden = body.style.display === 'none';
+      body.style.display = isHidden ? '' : 'none';
+      const toggle = h.querySelector('.texto-section-toggle');
+      if (toggle) toggle.textContent = isHidden ? '▼' : '▶';
+    }
+  });
+});
+</script>
+
+</body>
+</html>

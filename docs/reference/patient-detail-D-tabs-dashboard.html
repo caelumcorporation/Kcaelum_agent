@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ficha paciente — Opción D · Tabs + Dashboard (A+B)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5EFE4;
+  --bg-elevated: #FFFFFF;
+  --bg-soft: #FBF7EC;
+  --fg: #1A1714;
+  --fg-muted: #5C503F;
+  --fg-faint: #9A8F76;
+  --border: #E5DECE;
+  --border-strong: #D8CFB8;
+  --accent: #1F4E3D;
+  --accent-bright: #2A6B53;
+  --accent-glow: rgba(31, 78, 61, 0.10);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter Tight', sans-serif;
+  background: var(--bg); color: var(--fg);
+  padding: 32px 56px 80px; min-height: 100vh;
+}
+.display, h1, h2 { font-family: 'Big Shoulders Display', sans-serif; letter-spacing: -0.02em; line-height: 1; font-weight: 800; }
+button { font-family: 'Geist', sans-serif; }
+
+.breadcrumb {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg-faint); margin-bottom: 24px;
+}
+
+/* Header */
+.header { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: end; }
+.name { font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 64px; line-height: 0.92; letter-spacing: -0.025em; }
+.tags { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; align-items: center; }
+.tag {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  background: var(--bg-elevated); border: 1px solid var(--border-strong);
+  padding: 5px 10px; border-radius: 6px; color: var(--fg-muted);
+}
+.tag-accent { background: var(--accent-glow); border-color: var(--accent); color: var(--accent); font-weight: 500; }
+.contact { font-family: 'Geist Mono', monospace; font-size: 12px; color: var(--fg-muted); margin-top: 10px; }
+
+.actions { display: flex; gap: 8px; align-items: center; position: relative; }
+.btn { font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 500; padding: 11px 16px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn-primary { background: var(--accent); color: white; border-color: var(--accent); padding: 11px 20px; font-weight: 600; }
+.btn-icon { padding: 11px 13px; }
+
+/* Dropdown plan menu (shown open) */
+.dropdown {
+  position: absolute; right: 0; top: calc(100% + 8px);
+  background: var(--bg-elevated); border: 1px solid var(--border-strong);
+  border-radius: 12px; padding: 6px; min-width: 280px;
+  box-shadow: 0 12px 32px rgba(26, 23, 20, 0.12);
+  z-index: 20;
+}
+.drop-item {
+  display: grid; grid-template-columns: 1fr auto; gap: 12px;
+  padding: 10px 14px; border-radius: 8px; cursor: pointer;
+  font-family: 'Geist', sans-serif; font-size: 13px;
+  align-items: center;
+}
+.drop-item:hover { background: var(--bg-soft); }
+.drop-item.ai { color: var(--accent); font-weight: 600; }
+.drop-item.ai:hover { background: var(--accent-glow); }
+.drop-meta { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--fg-faint); }
+.drop-divider { height: 1px; background: var(--border); margin: 4px 8px; }
+.drop-header {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg-faint); padding: 8px 14px 6px;
+}
+
+/* Tabs */
+.tabs { display: flex; gap: 4px; margin-top: 40px; border-bottom: 1px solid var(--border-strong); }
+.tab { font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 500; padding: 14px 20px; color: var(--fg-muted); border-bottom: 2px solid transparent; cursor: pointer; margin-bottom: -1px; }
+.tab.active { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
+.tab-count { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--fg-faint); margin-left: 6px; padding: 2px 6px; background: var(--bg-soft); border-radius: 4px; }
+
+/* Content: DASHBOARD ESTILO B EN EL TAB RESUMEN */
+.content { padding: 40px 0 0; }
+
+/* Quick view 3 cards */
+.quickview { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; }
+.qv-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+.qv-card.featured { background: var(--accent); color: white; border-color: var(--accent); }
+.qv-eyebrow { font-family: 'Geist Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--fg-faint); margin-bottom: 14px; }
+.qv-card.featured .qv-eyebrow { color: rgba(255,255,255,0.65); }
+.qv-title { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: -0.02em; }
+.qv-card.featured .qv-title { font-size: 36px; }
+.qv-sub { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--fg-faint); margin-top: 10px; }
+.qv-card.featured .qv-sub { color: rgba(255,255,255,0.7); }
+
+.macros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
+.macro { background: rgba(255,255,255,0.08); padding: 10px 12px; border-radius: 8px; }
+.macro-label { font-family: 'Geist Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.7; }
+.macro-value { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 22px; margin-top: 3px; }
+.macro-unit { font-family: 'Geist Mono', monospace; font-size: 10px; opacity: 0.7; }
+
+.sparkline-row { display: flex; align-items: end; gap: 4px; height: 60px; margin: 20px 0 8px; }
+.spark { flex: 1; background: var(--border-strong); border-radius: 2px; }
+.spark.empty { background: var(--border); height: 8px !important; }
+.metric-big { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 52px; line-height: 0.95; letter-spacing: -0.02em; margin-top: 8px; }
+.metric-big .pct { font-family: 'Geist Mono', monospace; font-size: 16px; color: var(--fg-muted); margin-left: 4px; font-weight: 400; }
+
+.delta { font-family: 'Geist Mono', monospace; font-size: 12px; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 8px; }
+.delta-neutral { background: var(--bg-soft); color: var(--fg-muted); }
+
+/* Secondary row */
+.secondary-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin-top: 16px; }
+.card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; }
+.card-label { font-family: 'Geist Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--fg-faint); margin-bottom: 14px; }
+.card-value { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 28px; line-height: 1; letter-spacing: -0.02em; }
+.card-unit { font-family: 'Geist Mono', monospace; font-size: 12px; color: var(--fg-muted); margin-left: 4px; font-weight: 400; }
+.card-meta { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--fg-faint); margin-top: 10px; }
+
+.row-meta { display: flex; gap: 32px; align-items: baseline; flex-wrap: wrap; }
+.row-meta .card-value { font-size: 24px; }
+
+.annotation {
+  position: fixed; right: 24px; bottom: 24px;
+  background: var(--fg); color: var(--bg);
+  padding: 18px 20px; border-radius: 10px;
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  max-width: 290px; line-height: 1.55; z-index: 10;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.annotation strong { font-family: 'Geist', sans-serif; font-size: 12px; display: block; margin-bottom: 8px; color: #7BC4A6; letter-spacing: 0.05em; text-transform: uppercase; }
+.annotation .pros { color: #B7E7CE; margin-top: 8px; display: block; }
+</style>
+</head>
+<body>
+  <div class="annotation">
+    <strong>Opción D · Tabs (A) + Dashboard (B)</strong>
+    Tu mezcla: header limpio con tabs arriba, el tab "Resumen" muestra el dashboard de B (3 quick cards + secundarias). Botón "Armar plan" con dropdown de 5 modalidades.
+    <span class="pros">+ Lo mejor de los 2 mundos: navegación clara + dashboard rico en Resumen.</span>
+  </div>
+
+  <div class="breadcrumb">← Pacientes / Bruno Chavez</div>
+
+  <header class="header">
+    <div>
+      <h1 class="name">Bruno Chavez</h1>
+      <div class="tags">
+        <span class="tag tag-accent">Bajar de peso</span>
+        <span class="tag">F · 28a</span>
+        <span class="tag">Activo 40d</span>
+        <span class="tag">Plan vigente</span>
+      </div>
+      <div class="contact">+51 954 092 424 · bruno.chavez.nut@gmail.com</div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-icon" title="Editar">✏</button>
+      <button class="btn">Enviar mensaje</button>
+      <button class="btn">⋯</button>
+      <button class="btn btn-primary">+ Armar plan ▾</button>
+
+      <!-- Dropdown abierto para mostrar opciones -->
+      <div class="dropdown">
+        <div class="drop-header">Modalidades de plan</div>
+        <div class="drop-item">
+          <div>
+            <div>Por intercambios</div>
+            <div class="drop-meta">grupos por porciones · estilo INTA</div>
+          </div>
+          <span class="drop-meta">→</span>
+        </div>
+        <div class="drop-item">
+          <div>
+            <div>Por equivalencias</div>
+            <div class="drop-meta">cambia un alimento por otro de su grupo</div>
+          </div>
+          <span class="drop-meta">→</span>
+        </div>
+        <div class="drop-item">
+          <div>
+            <div>Estricto</div>
+            <div class="drop-meta">gramaje exacto · sin sustituciones</div>
+          </div>
+          <span class="drop-meta">→</span>
+        </div>
+        <div class="drop-item">
+          <div>
+            <div>Menú semanal</div>
+            <div class="drop-meta">7 días definidos · sin opciones</div>
+          </div>
+          <span class="drop-meta">→</span>
+        </div>
+        <div class="drop-divider"></div>
+        <div class="drop-item ai">
+          <div>
+            <div>✦ Generar con IA</div>
+            <div class="drop-meta" style="color: var(--accent-bright);">desde la ficha del paciente</div>
+          </div>
+          <span class="drop-meta" style="color: var(--accent-bright);">→</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <div class="tab active">Resumen</div>
+    <div class="tab">Ficha clínica</div>
+    <div class="tab">Planes <span class="tab-count">1</span></div>
+    <div class="tab">Mediciones <span class="tab-count">1</span></div>
+    <div class="tab">Adherencia</div>
+    <div class="tab">Indicaciones</div>
+    <div class="tab">Notas</div>
+  </nav>
+
+  <main class="content">
+    <!-- DASHBOARD ESTILO B EN EL TAB RESUMEN -->
+    <section class="quickview">
+      <div class="qv-card featured">
+        <div class="qv-eyebrow">Plan vigente</div>
+        <div class="qv-title">Bajada controlada</div>
+        <div class="qv-sub">1850 kcal · 5 comidas · 38 días activo</div>
+        <div class="macros">
+          <div class="macro">
+            <div class="macro-label">Carbos</div>
+            <div class="macro-value">185<span class="macro-unit">g</span></div>
+          </div>
+          <div class="macro">
+            <div class="macro-label">Proteína</div>
+            <div class="macro-value">130<span class="macro-unit">g</span></div>
+          </div>
+          <div class="macro">
+            <div class="macro-label">Grasa</div>
+            <div class="macro-value">68<span class="macro-unit">g</span></div>
+          </div>
+          <div class="macro">
+            <div class="macro-label">Fibra</div>
+            <div class="macro-value">28<span class="macro-unit">g</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qv-card">
+        <div class="qv-eyebrow">Adherencia · 14 días</div>
+        <div class="metric-big">72<span class="pct">%</span></div>
+        <div class="sparkline-row">
+          <div class="spark" style="height: 60%; background: var(--accent);"></div>
+          <div class="spark" style="height: 80%; background: var(--accent);"></div>
+          <div class="spark" style="height: 45%; background: var(--accent-bright);"></div>
+          <div class="spark" style="height: 70%; background: var(--accent);"></div>
+          <div class="spark empty"></div>
+          <div class="spark" style="height: 85%; background: var(--accent);"></div>
+          <div class="spark" style="height: 90%; background: var(--accent);"></div>
+          <div class="spark" style="height: 55%; background: var(--accent-bright);"></div>
+          <div class="spark" style="height: 75%; background: var(--accent);"></div>
+          <div class="spark empty"></div>
+          <div class="spark empty"></div>
+          <div class="spark" style="height: 65%; background: var(--accent);"></div>
+          <div class="spark" style="height: 80%; background: var(--accent);"></div>
+          <div class="spark" style="height: 70%; background: var(--accent);"></div>
+        </div>
+        <div class="qv-sub">racha actual: 3 días · 11 de 14 registrados</div>
+      </div>
+
+      <div class="qv-card">
+        <div class="qv-eyebrow">Antropometría · 25 may</div>
+        <div class="metric-big">72.5<span class="pct">kg</span></div>
+        <span class="delta delta-neutral">Δ sin medición nueva</span>
+        <div class="qv-sub" style="margin-top: 16px;">cintura 88cm · IMC 23.9 · 174cm altura</div>
+      </div>
+    </section>
+
+    <div class="secondary-row">
+      <div class="card">
+        <div class="card-label">Última medición · 25 may. 2026</div>
+        <div class="row-meta" style="margin-top: 4px;">
+          <div><div class="card-value">88<span class="card-unit">cm cintura</span></div></div>
+          <div><div class="card-value" style="color: var(--fg-faint);">—<span class="card-unit">% grasa</span></div></div>
+          <div><div class="card-value" style="color: var(--fg-faint);">—<span class="card-unit">Σ6 pliegues</span></div></div>
+        </div>
+        <div class="card-meta">pendiente bioimpedancia · agendar antropometría completa</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Próxima cita</div>
+        <div class="card-value">Vie 27 jun · 10:00</div>
+        <div class="card-meta">control mensual · presencial · faltan 6 días</div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

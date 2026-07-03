@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JC Nutrición — Herramienta Clínica</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e14;
+  --surface: #111621;
+  --surface2: #171e2c;
+  --border: #1e2a3a;
+  --border2: #243040;
+  --text: #e8edf5;
+  --text2: #8a96a8;
+  --text3: #4a5568;
+  --accent: #3b82f6;
+  --accent2: #1d4ed8;
+  --green: #10b981;
+  --yellow: #f59e0b;
+  --red: #ef4444;
+  --purple: #8b5cf6;
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ─── LAYOUT ─────────────────────────────── */
+.shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.logo {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.logo-name { font-size: 15px; font-weight: 600; color: var(--text); letter-spacing: -0.02em; }
+.logo-sub { font-size: 11px; color: var(--text3); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  font-size: 13px;
+  color: var(--text2);
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+}
+.nav-item:hover { color: var(--text); background: var(--surface2); }
+.nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(59,130,246,0.06); font-weight: 500; }
+.nav-icon { font-size: 15px; width: 18px; text-align: center; flex-shrink: 0; }
+
+.main { margin-left: 200px; padding: 28px 32px; max-width: 1100px; }
+
+/* ─── SECTION ─────────────────────────────── */
+.sec { display: none; }
+.sec.active { display: block; }
+
+.sec-header { margin-bottom: 24px; }
+.sec-title { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.sec-sub { font-size: 13px; color: var(--text2); margin-top: 4px; }
+
+/* ─── CARD ─────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.card-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 14px;
+}
+.divider {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 10px 0 8px;
+  border-bottom: 1px solid var(--border);
+  margin: 14px 0 12px;
+}
+
+/* ─── GRIDS ─────────────────────────────── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.g4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; }
+
+/* ─── FIELDS ─────────────────────────────── */
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 11px; color: var(--text2); font-weight: 500; }
+.field input, .field select, .field textarea {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 8px 10px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  width: 100%;
+  transition: border-color 0.15s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.field textarea { resize: vertical; min-height: 64px; }
+
+/* ─── METRICS ─────────────────────────────── */
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.metric {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.metric-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px; }
+.metric-val { font-size: 22px; font-weight: 600; color: var(--text); font-family: 'DM Mono', monospace; line-height: 1; }
+.metric-unit { font-size: 11px; color: var(--text2); margin-top: 3px; }
+
+/* ─── BUTTONS ─────────────────────────────── */
+.btn {
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border2);
+  background: var(--surface2);
+  color: var(--text2);
+  transition: all 0.15s;
+}
+.btn:hover { border-color: var(--accent); color: var(--text); }
+.btn.active { background: rgba(59,130,246,0.15); color: var(--accent); border-color: var(--accent); }
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.btn-primary:hover { background: var(--accent2); border-color: var(--accent2); }
+.btn-sm { padding: 5px 12px; font-size: 12px; }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--text2); padding: 4px 8px; }
+.btn-ghost:hover { background: var(--surface2); color: var(--text); border-color: transparent; }
+.btn-danger { background: transparent; border-color: transparent; color: var(--red); font-size: 16px; padding: 2px 6px; }
+
+.tab-row { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+
+/* ─── BADGES ─────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge-ok { background: rgba(16,185,129,0.15); color: var(--green); }
+.badge-warn { background: rgba(245,158,11,0.15); color: var(--yellow); }
+.badge-danger { background: rgba(239,68,68,0.15); color: var(--red); }
+.badge-info { background: rgba(59,130,246,0.15); color: var(--accent); }
+
+/* ─── PROGRESS BAR ─────────────────────────────── */
+.pbar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.pbar-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+
+/* ─── MACRO ROW ─────────────────────────────── */
+.macro-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.macro-label { font-size: 12px; font-weight: 500; width: 100px; flex-shrink: 0; }
+.macro-val { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--text2); width: 110px; text-align: right; flex-shrink: 0; }
+.macro-badge { width: 70px; text-align: center; flex-shrink: 0; }
+
+/* ─── TOGGLE ─────────────────────────────── */
+.toggle { width: 32px; height: 18px; border-radius: 9px; background: var(--border2); position: relative; cursor: pointer; flex-shrink: 0; transition: background 0.2s; }
+.toggle.on { background: var(--green); }
+.toggle::after { content: ''; width: 14px; height: 14px; border-radius: 50%; background: white; position: absolute; top: 2px; left: 2px; transition: left 0.2s; }
+.toggle.on::after { left: 16px; }
+.toggle-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text2); padding: 6px 0; cursor: pointer; }
+
+/* ─── ISAK ─────────────────────────────── */
+.isak-section { margin-bottom: 16px; }
+.isak-section-title { font-size: 11px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.isak-section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* ─── FOOD GROUPS ─────────────────────────────── */
+.comida-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.comida-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  user-select: none;
+  background: var(--surface2);
+}
+.comida-name { font-size: 14px; font-weight: 500; flex: 1; }
+.comida-kcal { font-size: 12px; font-weight: 600; color: var(--accent); background: rgba(59,130,246,0.1); padding: 2px 10px; border-radius: 20px; }
+.comida-pct { font-size: 11px; color: var(--text3); }
+.comida-body { display: none; }
+.comida-body.open { display: block; }
+
+.food-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.food-row:last-child { border-bottom: none; }
+.food-icon { font-size: 16px; flex-shrink: 0; }
+.food-name { font-size: 13px; flex: 1; }
+.food-macro { font-size: 11px; color: var(--text3); width: 180px; text-align: right; flex-shrink: 0; font-family: 'DM Mono', monospace; }
+.food-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.ctrl-btn { width: 26px; height: 26px; border: 1px solid var(--border2); border-radius: 6px; background: transparent; color: var(--text); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+.ctrl-val { font-size: 14px; font-weight: 600; min-width: 22px; text-align: center; font-family: 'DM Mono', monospace; }
+
+/* ─── FOOD PICKER ─────────────────────────────── */
+.food-picker {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 6px 14px 8px;
+  flex-wrap: wrap;
+}
+.food-picker select {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  flex: 1;
+  min-width: 160px;
+}
+
+/* ─── PLAN CANVAS ─────────────────────────────── */
+.plan-canvas {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+}
+.pc-header {
+  padding: 28px 32px 20px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.pc-logo-name { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.pc-logo-sub { font-size: 11px; color: var(--text2); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 3px; }
+.pc-pac-name { font-size: 17px; font-weight: 600; margin-top: 14px; letter-spacing: 0.04em; }
+.pc-pac-date { font-size: 11px; color: var(--text2); margin-top: 4px; }
+
+.pc-section { padding: 20px 28px; border-bottom: 1px solid var(--border); }
+.pc-section:last-child { border-bottom: none; }
+.pc-section-title { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; margin-bottom: 14px; }
+
+.pc-datos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border-radius: 8px; overflow: hidden; }
+.pc-dato { padding: 10px 14px; background: var(--surface2); display: flex; gap: 12px; }
+.pc-dato-k { font-size: 12px; font-weight: 700; width: 90px; flex-shrink: 0; }
+.pc-dato-v { font-size: 12px; color: var(--text2); }
+
+.pc-meal { display: flex; margin-bottom: 3px; border-radius: 8px; overflow: hidden; }
+.pc-meal-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  flex-shrink: 0;
+}
+.pc-meal-body { display: flex; flex: 1; gap: 2px; }
+.pc-meal-group { flex: 1; padding: 10px 12px; font-size: 11px; line-height: 1.7; }
+.pc-meal-group-title { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+.pc-meal-group ul { padding-left: 14px; margin: 0; }
+
+.pc-recs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pc-rec { border-radius: 8px; padding: 12px; text-align: center; font-size: 11px; line-height: 1.5; }
+.pc-rec-num { font-size: 22px; font-weight: 700; margin-bottom: 5px; }
+
+.pc-footer { padding: 14px 28px; display: flex; justify-content: flex-end; border-top: 1px solid var(--border); }
+.pc-footer-text { font-size: 10px; color: var(--text3); letter-spacing: 0.08em; }
+
+/* ─── COLOR PALETTES ─────────────────────────────── */
+.palette-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.palette-card {
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.palette-card:hover { border-color: var(--accent); }
+.palette-card.selected { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.2); }
+.palette-preview { height: 52px; display: flex; }
+.palette-swatch { flex: 1; }
+.palette-name { font-size: 11px; font-weight: 500; padding: 6px 10px; color: var(--text2); text-align: center; }
+
+/* ─── SHOPPING LIST ─────────────────────────────── */
+.shop-cat { margin-bottom: 18px; }
+.shop-cat-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.shop-cat-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.shop-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.shop-item:last-child { border-bottom: none; }
+.shop-qty { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 600; color: var(--accent); min-width: 60px; }
+.shop-note { font-size: 11px; color: var(--text3); margin-left: auto; }
+
+/* ─── TOTAL BAR ─────────────────────────────── */
+.total-bar {
+  position: sticky;
+  bottom: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 10px 20px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  z-index: 10;
+  margin: 0 -32px;
+}
+.total-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.total-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; }
+.total-val { font-size: 16px; font-weight: 700; font-family: 'DM Mono', monospace; }
+.total-sep { width: 1px; height: 32px; background: var(--border); }
+.total-bar .pbar { flex: 1; }
+
+/* ─── ITINERARY LIST ─────────────────────────────── */
+.it-row { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+.it-row input { font-family: 'DM Sans', sans-serif; font-size: 13px; flex: 1; padding: 5px 8px; border: 1px solid var(--border2); border-radius: 6px; background: var(--bg); color: var(--text); }
+.it-del { background: transparent; border: none; color: var(--text3); cursor: pointer; font-size: 16px; padding: 2px 5px; }
+.it-del:hover { color: var(--red); }
+.it-add { font-size: 12px; color: var(--text2); background: transparent; border: none; cursor: pointer; padding: 3px 0; }
+.it-add:hover { color: var(--text); }
+
+/* ─── EDITOR PANEL ─────────────────────────────── */
+.editor-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.editor-panel-header {
+  padding: 8px 12px;
+  background: var(--surface2);
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.editor-panel-body { padding: 10px 12px; }
+
+/* ─── SEARCH ─────────────────────────────── */
+.search-box { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+.search-box input {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 7px 10px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  flex: 1;
+}
+.search-box input:focus { outline: none; border-color: var(--accent); }
+
+/* ─── SIGMA BOX ─────────────────────────────── */
+.sigma-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-top: 14px;
+}
+.sigma-val { font-size: 28px; font-weight: 700; font-family: 'DM Mono', monospace; }
+.pct-marks { display: flex; justify-content: space-between; font-size: 10px; color: var(--text3); margin-top: 3px; }
+
+/* ─── INDICES ─────────────────────────────── */
+.indices-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-name" id="sbNutName">JC Nutrición</div>
+    <div class="logo-sub">Clínica deportiva</div>
+  </div>
+  <div class="nav-item active" onclick="goSec('general',this)"><span class="nav-icon">👤</span> Datos generales</div>
+  <div class="nav-item" onclick="goSec('antrop',this)"><span class="nav-icon">📏</span> Antropometría</div>
+  <div class="nav-item" onclick="goSec('deporte',this)"><span class="nav-icon">🏃</span> Perfil deportivo</div>
+  <div class="nav-item" onclick="goSec('habitos',this)"><span class="nav-icon">🍽️</span> Hábitos</div>
+  <div class="nav-item" onclick="goSec('plan',this)"><span class="nav-icon">⚡</span> Plan nutricional</div>
+  <div class="nav-item" onclick="goSec('output',this)"><span class="nav-icon">🎨</span> Generar plan</div>
+  <div class="nav-item" onclick="goSec('compras',this)"><span class="nav-icon">🛒</span> Lista de compras</div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ═══════════════ GENERAL ═══════════════ -->
+<div id="s-general" class="sec active">
+  <div class="sec-header">
+    <div class="sec-title">Datos generales</div>
+    <div class="sec-sub">Información de identificación y contacto del paciente</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Identificación</div>
+    <div class="g2" style="margin-bottom:12px">
+      <div class="field"><label>Nombre completo</label><input type="text" id="pacNombre" placeholder="Apellidos, Nombre" oninput="syncAll()"></div>
+      <div class="field"><label>Fecha de evaluación</label><input type="date" id="pacFecha" oninput="syncAll()"></div>
+      <div class="field"><label>Fecha de nacimiento</label><input type="date" id="fNac" oninput="calcEdad()"></div>
+      <div class="field"><label>Edad (años)</label><input type="number" id="edadOut" placeholder="25" oninput="calcVCT()"></div>
+      <div class="field"><label>Sexo</label><select id="sexo" onchange="calcVCT()"><option value="">Seleccionar</option><option value="M">Masculino</option><option value="F">Femenino</option></select></div>
+      <div class="field"><label>Ocupación</label><input type="text" placeholder="Profesión / actividad"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Contacto y clínica</div>
+    <div class="g2">
+      <div class="field"><label>Teléfono</label><input type="text" placeholder="+51 999 000 000"></div>
+      <div class="field"><label>Correo</label><input type="email" placeholder="correo@email.com"></div>
+      <div class="field" style="grid-column:span 2"><label>Motivo de consulta / objetivo</label><textarea id="pacObjetivo" placeholder="Describir el objetivo principal del paciente..."></textarea></div>
+      <div class="field" style="grid-column:span 2"><label>Antecedentes patológicos / alergias</label><textarea placeholder="Alergias, enfermedades crónicas, medicación..."></textarea></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ANTROPOMETRÍA ═══════════════ -->
+<div id="s-antrop" class="sec">
+  <div class="sec-header">
+    <div class="sec-title">Antropometría</div>
+    <div class="sec-sub">Medidas básicas, pliegues cutáneos, perímetros y diámetros óseos</div>
+  </div>
+
+  <div class="metrics" id="antropMetrics">
+    <div class="metric"><div class="metric-label">Peso</div><div class="metric-val" id="aPeso">--</div><div class="metric-unit">kg</div></div>
+    <div class="metric"><div class="metric-label">Talla</div><div class="metric-val" id="aTalla">--</div><div class="metric-unit">cm</div></div>
+    <div class="metric"><div class="metric-label">IMC</div><div class="metric-val" id="aIMC">--</div><div class="metric-unit" id="aIMCdx"></div></div>
+    <div class="metric"><div class="metric-label">% Grasa imp.</div><div class="metric-val" id="aGrasa">--</div><div class="metric-unit">%</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Medidas básicas</div>
+    <div class="g3">
+      <div class="field"><label>Peso (kg)</label><input type="number" id="peso" step="0.1" placeholder="77.0" oninput="calcAntrop()"></div>
+      <div class="field"><label>Talla (cm)</label><input type="number" id="talla" step="0.1" placeholder="175.0" oninput="calcAntrop()"></div>
+      <div class="field"><label>% Grasa impedancia</label><input type="number" id="grasaImp" step="0.1" placeholder="18.5" oninput="calcAntrop()"></div>
+      <div class="field"><label>Masa muscular (kg)</label><input type="number" id="masaMuscular" step="0.1" placeholder="60.0"></div>
+      <div class="field"><label>Masa ósea (kg)</label><input type="number" id="masaOsea" step="0.1" placeholder="3.2"></div>
+      <div class="field"><label>Masa visceral (nivel)</label><input type="number" id="masaVisceral" placeholder="8"></div>
+    </div>
+  </div>
+
+  <!-- PLIEGUES -->
+  <div class="card">
+    <div class="card-title">Pliegues cutáneos</div>
+    <div class="tab-row">
+      <button class="btn btn-sm active" id="isakBtn1" onclick="setIsak(1,this)">ISAK 1 (8 pliegues)</button>
+      <button class="btn btn-sm" id="isakBtn2" onclick="setIsak(2,this)">ISAK 2 (8 pliegues)</button>
+      <button class="btn btn-sm" id="isakBtn3" onclick="setIsak(3,this)">ISAK 3 (11 pliegues)</button>
+    </div>
+    <div id="plieguesGrid" class="g3"></div>
+    <div id="sigmaBox" class="sigma-box" style="display:none">
+      <div class="divider" style="margin-top:0">Σ6 Pliegues — Holway / ARGOREF 2010</div>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px">
+        <span class="sigma-val" id="sigma6Val">--</span>
+        <span style="color:var(--text2);font-size:13px">mm</span>
+        <span id="pctBadge" class="badge"></span>
+      </div>
+      <div class="pbar" style="height:8px;margin-bottom:4px"><div id="pctFill" class="pbar-fill" style="background:var(--green);width:0%"></div></div>
+      <div class="pct-marks"><span>P5</span><span>P15</span><span>P25</span><span>P50</span><span>P75</span><span>P85</span><span>P95</span></div>
+    </div>
+  </div>
+
+  <!-- PERÍMETROS -->
+  <div class="card">
+    <div class="card-title">Perímetros (cm)</div>
+    <div class="isak-section">
+      <div class="isak-section-title">Miembro superior</div>
+      <div class="g4">
+        <div class="field"><label>Brazo relajado</label><input type="number" step="0.1" placeholder="32.0"></div>
+        <div class="field"><label>Brazo contraído</label><input type="number" step="0.1" placeholder="35.0"></div>
+        <div class="field"><label>Antebrazo</label><input type="number" step="0.1" placeholder="27.0"></div>
+        <div class="field"><label>Muñeca</label><input type="number" step="0.1" placeholder="17.0"></div>
+      </div>
+    </div>
+    <div class="isak-section">
+      <div class="isak-section-title">Tronco</div>
+      <div class="g4">
+        <div class="field"><label>Cuello</label><input type="number" step="0.1" placeholder="36.0"></div>
+        <div class="field"><label>Tórax (inspiración)</label><input type="number" step="0.1" placeholder="98.0"></div>
+        <div class="field"><label>Tórax (espiración)</label><input type="number" step="0.1" placeholder="93.0"></div>
+        <div class="field"><label>Cintura mínima</label><input type="number" id="cintura" step="0.1" placeholder="80.0" oninput="calcIndices()"></div>
+        <div class="field"><label>Abdomen (ombligo)</label><input type="number" step="0.1" placeholder="86.0"></div>
+        <div class="field"><label>Cadera máxima</label><input type="number" id="cadera" step="0.1" placeholder="96.0" oninput="calcIndices()"></div>
+      </div>
+    </div>
+    <div class="isak-section">
+      <div class="isak-section-title">Miembro inferior</div>
+      <div class="g4">
+        <div class="field"><label>Glúteo</label><input type="number" step="0.1" placeholder="98.0"></div>
+        <div class="field"><label>Muslo proximal</label><input type="number" step="0.1" placeholder="58.0"></div>
+        <div class="field"><label>Muslo medio</label><input type="number" step="0.1" placeholder="54.0"></div>
+        <div class="field"><label>Pantorrilla máx.</label><input type="number" step="0.1" placeholder="37.0"></div>
+        <div class="field"><label>Tobillo mínimo</label><input type="number" step="0.1" placeholder="22.0"></div>
+      </div>
+    </div>
+    <div class="indices-row" id="indices"></div>
+  </div>
+
+  <!-- DIÁMETROS ÓSEOS -->
+  <div class="card">
+    <div class="card-title">Diámetros óseos (cm)</div>
+    <div class="isak-section">
+      <div class="isak-section-title">Miembro superior</div>
+      <div class="g4">
+        <div class="field"><label>Biepicondíleo húmero</label><input type="number" step="0.01" placeholder="6.80"></div>
+        <div class="field"><label>Biestiloideo radio-cúbito</label><input type="number" step="0.01" placeholder="5.50"></div>
+        <div class="field"><label>Metacarpal II–V</label><input type="number" step="0.01" placeholder="7.30"></div>
+      </div>
+    </div>
+    <div class="isak-section">
+      <div class="isak-section-title">Tronco</div>
+      <div class="g4">
+        <div class="field"><label>Biacromial</label><input type="number" step="0.01" placeholder="40.0"></div>
+        <div class="field"><label>Biiliocristal</label><input type="number" step="0.01" placeholder="29.0"></div>
+        <div class="field"><label>Antero-posterior tórax</label><input type="number" step="0.01" placeholder="19.0"></div>
+        <div class="field"><label>Transverso tórax</label><input type="number" step="0.01" placeholder="28.0"></div>
+      </div>
+    </div>
+    <div class="isak-section">
+      <div class="isak-section-title">Miembro inferior</div>
+      <div class="g4">
+        <div class="field"><label>Bicondíleo fémur</label><input type="number" step="0.01" placeholder="9.60"></div>
+        <div class="field"><label>Bimaleolar tobillo</label><input type="number" step="0.01" placeholder="7.10"></div>
+        <div class="field"><label>Bimaleoar pie</label><input type="number" step="0.01" placeholder="8.50"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ DEPORTE ═══════════════ -->
+<div id="s-deporte" class="sec">
+  <div class="sec-header">
+    <div class="sec-title">Perfil deportivo</div>
+    <div class="sec-sub">Actividad física, objetivos y competencia</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Estado deportivo</div>
+    <div class="tab-row">
+      <button class="btn active" id="btnEnt" onclick="setEntrena(true)">Entrena</button>
+      <button class="btn" id="btnNoEnt" onclick="setEntrena(false)">No entrena</button>
+    </div>
+    <div id="deporteFields">
+      <div class="g2" style="margin-bottom:12px">
+        <div class="field"><label>Deporte / actividad</label><input type="text" placeholder="Fútbol, CrossFit, natación..."></div>
+        <div class="field"><label>Disciplina / posición</label><input type="text" placeholder="Delantero, powerlifter..."></div>
+        <div class="field"><label>Frecuencia semanal</label>
+          <select id="fa" onchange="calcVCT()">
+            <option value="1.2">Sedentario (0 días)</option>
+            <option value="1.375">Ligero (1–2 días)</option>
+            <option value="1.55" selected>Moderado (3–4 días)</option>
+            <option value="1.725">Activo (5–6 días)</option>
+            <option value="1.9">Muy activo (2× al día)</option>
+          </select>
+        </div>
+        <div class="field"><label>Duración por sesión</label>
+          <select>
+            <option>Menos de 45 min</option>
+            <option selected>45–60 min</option>
+            <option>60–90 min</option>
+            <option>Más de 90 min</option>
+          </select>
+        </div>
+        <div class="field"><label>Intensidad</label>
+          <select>
+            <option>Baja</option>
+            <option selected>Moderada</option>
+            <option>Alta</option>
+            <option>Mixta</option>
+          </select>
+        </div>
+        <div class="field"><label>Objetivo</label>
+          <select id="objetivo" onchange="calcVCT()">
+            <option value="deficit">Reducción de grasa</option>
+            <option value="mant" selected>Mantenimiento</option>
+            <option value="volumen">Aumento masa muscular</option>
+            <option value="rend">Rendimiento deportivo</option>
+          </select>
+        </div>
+      </div>
+      <div class="divider">Competencia</div>
+      <div class="g2" style="margin-top:10px">
+        <div class="field"><label>¿Compite?</label>
+          <select id="compite" onchange="document.getElementById('tempField').style.display=this.value==='si'?'flex':'none'">
+            <option value="no">No compite</option>
+            <option value="si">Sí compite</option>
+          </select>
+        </div>
+        <div class="field" id="tempField" style="display:none"><label>Temporada</label>
+          <select><option>Pretemporada</option><option>Temporada competitiva</option><option>Transición</option></select>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ HÁBITOS ═══════════════ -->
+<div id="s-habitos" class="sec">
+  <div class="sec-header">
+    <div class="sec-title">Hábitos alimentarios</div>
+    <div class="sec-sub">Patrones de consumo, recordatorio 24 horas y suplementación</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Patrones alimentarios</div>
+    <div class="g2">
+      <div class="field"><label>Comidas al día</label><select><option>2</option><option>3</option><option selected>4–5</option><option>6+</option></select></div>
+      <div class="field"><label>Agua (litros/día)</label><input type="number" step="0.5" placeholder="2.5"></div>
+      <div class="field" style="grid-column:span 2"><label>Alergias / intolerancias</label><input type="text" placeholder="Lactosa, gluten, mariscos..."></div>
+      <div class="field" style="grid-column:span 2"><label>Exclusiones / preferencias</label><input type="text" placeholder="Vegetariano, no cerdo, sin mariscos..."></div>
+      <div class="field" style="grid-column:span 2"><label>Recordatorio 24 horas</label><textarea style="min-height:100px" placeholder="Desayuno: huevos, pan...&#10;Media mañana: fruta...&#10;Almuerzo: arroz, pollo, ensalada...&#10;Cena: ..."></textarea></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Suplementación actual</div>
+    <div class="g2">
+      <div class="field"><label>Suplementos</label><textarea placeholder="Proteína whey, creatina, cafeína..."></textarea></div>
+      <div class="field"><label>Observaciones / dosis</label><textarea placeholder="Dosis, marca, momento de toma..."></textarea></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PLAN ═══════════════ -->
+<div id="s-plan" class="sec">
+  <div class="sec-header">
+    <div class="sec-title">Plan nutricional</div>
+    <div class="sec-sub">Distribución calórica, macros e intercambios por comida en tiempo real</div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">VCT objetivo</div><div class="metric-val" id="pVCT">--</div><div class="metric-unit">kcal</div></div>
+    <div class="metric"><div class="metric-label">VCT actual</div><div class="metric-val" id="pVCTact" style="color:var(--accent)">0</div><div class="metric-unit">kcal</div></div>
+    <div class="metric"><div class="metric-label">Diferencia</div><div class="metric-val" id="pDiff">—</div><div class="metric-unit" id="pDiffSub"></div></div>
+    <div class="metric"><div class="metric-label">Completado</div><div class="metric-val" id="pPctVal">0</div><div class="metric-unit">%</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Objetivo calórico y macros</div>
+    <div class="g3" style="margin-bottom:14px">
+      <div class="field"><label>VCT (kcal)</label><input type="number" id="vctInput" value="2000" step="50" oninput="recalcM()"></div>
+      <div class="field"><label>Peso (kg)</label><input type="number" id="pesoInput" value="77" step="0.5" oninput="recalcM()"></div>
+      <div class="field"><label>Modo macros</label><select id="modoM" onchange="toggleModo()"><option value="pct">Porcentaje (%)</option><option value="gkg">g/kg peso</option></select></div>
+    </div>
+    <div id="panelPct">
+      <div class="macro-row"><span class="macro-label" style="color:var(--green)">Proteínas</span><input type="number" id="pPct" value="30" min="5" max="60" step="1" oninput="recalcM()" style="width:55px;font-size:13px;padding:4px 8px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);color:var(--text);text-align:center"><span style="font-size:12px;color:var(--text2)">%</span><span style="font-size:11px;color:var(--text3);flex:1;margin-left:8px" id="pPctI"></span></div>
+      <div class="macro-row"><span class="macro-label" style="color:#60a5fa">Carbohidratos</span><input type="number" id="cPct" value="45" min="5" max="70" step="1" oninput="recalcM()" style="width:55px;font-size:13px;padding:4px 8px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);color:var(--text);text-align:center"><span style="font-size:12px;color:var(--text2)">%</span><span style="font-size:11px;color:var(--text3);flex:1;margin-left:8px" id="cPctI"></span></div>
+      <div class="macro-row"><span class="macro-label" style="color:var(--yellow)">Grasas</span><input type="number" id="gPct" value="25" min="5" max="50" step="1" oninput="recalcM()" style="width:55px;font-size:13px;padding:4px 8px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);color:var(--text);text-align:center"><span style="font-size:12px;color:var(--text2)">%</span><span style="font-size:11px;color:var(--text3);flex:1;margin-left:8px" id="gPctI"></span></div>
+      <div style="font-size:12px;margin-top:6px" id="pctTot"></div>
+    </div>
+    <div id="panelGkg" style="display:none">
+      <div class="macro-row"><span class="macro-label" style="color:var(--green)">Proteínas</span><input type="number" id="pGkg" value="2.0" min="0.5" max="4" step="0.1" oninput="recalcM()" style="width:55px;font-size:13px;padding:4px 8px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);color:var(--text);text-align:center"><span style="font-size:12px;color:var(--text2)">g/kg</span><span style="font-size:11px;color:var(--text3);flex:1;margin-left:8px" id="pGkgI"></span></div>
+      <div class="macro-row"><span class="macro-label" style="color:#60a5fa">Carbohidratos</span><input type="number" id="cGkg" value="4.0" min="0.5" max="10" step="0.1" oninput="recalcM()" style="width:55px;font-size:13px;padding:4px 8px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);color:var(--text);text-align:center"><span style="font-size:12px;color:var(--text2)">g/kg</span><span style="font-size:11px;color:var(--text3);flex:1;margin-left:8px" id="cGkgI"></span></div>
+      <div class="macro-row"><span class="macro-label" style="color:var(--yellow)">Grasas</span><input type="number" id="gGkg" value="1.0" min="0.3" max="3" step="0.1" oninput="recalcM()" style="width:55px;font-size:13px;padding:4px 8px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);color:var(--text);text-align:center"><span style="font-size:12px;color:var(--text2)">g/kg</span><span style="font-size:11px;color:var(--text3);flex:1;margin-left:8px" id="gGkgI"></span></div>
+    </div>
+    <div class="divider">Progreso total</div>
+    <div id="macroBars"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Distribución de comidas</div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+      <input type="text" id="nuevaCom" placeholder="Nombre de comida..." style="font-family:'DM Sans',sans-serif;font-size:13px;padding:7px 10px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);flex:1;min-width:150px">
+      <button class="btn btn-sm btn-primary" onclick="agregarCom()">+ Agregar</button>
+      <select id="plantSel" onchange="cargarPlant()" style="font-family:'DM Sans',sans-serif;font-size:12px;padding:7px 10px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text)">
+        <option value="">Plantilla rápida...</option>
+        <option value="3">3 comidas</option>
+        <option value="5">5 comidas deportivo</option>
+        <option value="6">6 comidas alto rendimiento</option>
+      </select>
+    </div>
+    <div id="comidasCont"></div>
+    <div style="display:flex;border-top:1px solid var(--border);margin-top:8px">
+      <div style="flex:1;text-align:center;padding:10px 4px;border-right:1px solid var(--border)"><div style="font-size:10px;color:var(--text3)">PROTEÍNAS</div><div style="font-size:15px;font-weight:700;font-family:'DM Mono',monospace" id="tProt">0g</div></div>
+      <div style="flex:1;text-align:center;padding:10px 4px;border-right:1px solid var(--border)"><div style="font-size:10px;color:var(--text3)">CARBOHIDRATOS</div><div style="font-size:15px;font-weight:700;font-family:'DM Mono',monospace" id="tCHO">0g</div></div>
+      <div style="flex:1;text-align:center;padding:10px 4px;border-right:1px solid var(--border)"><div style="font-size:10px;color:var(--text3)">GRASAS</div><div style="font-size:15px;font-weight:700;font-family:'DM Mono',monospace" id="tGrasa">0g</div></div>
+      <div style="flex:1;text-align:center;padding:10px 4px"><div style="font-size:10px;color:var(--text3)">TOTAL KCAL</div><div style="font-size:15px;font-weight:700;font-family:'DM Mono',monospace;color:var(--accent)" id="tKcal">0</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Grupos opcionales</div>
+    <div id="optsPanel"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ OUTPUT ═══════════════ -->
+<div id="s-output" class="sec">
+  <div class="sec-header">
+    <div class="sec-title">Generar plan</div>
+    <div class="sec-sub">Personaliza la identidad visual y edita los alimentos del plan del paciente</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Identidad de marca</div>
+    <div class="g2" style="margin-bottom:14px">
+      <div class="field"><label>Nombre nutricionista</label><input type="text" id="nutNombre" value="Joaquín Camborda" oninput="buildDoc()"></div>
+      <div class="field"><label>Subtítulo</label><input type="text" id="nutSub" value="NUTRICIÓN DEPORTIVA" oninput="buildDoc()"></div>
+    </div>
+    <div class="divider" style="margin-top:0">Paletas predefinidas</div>
+    <div class="palette-grid" id="paletteGrid"></div>
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:10px">
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><input type="color" id="cFondo" value="#0d1117" oninput="deselectPalette();buildDoc()" style="width:36px;height:36px;border:1px solid var(--border2);border-radius:6px;cursor:pointer;padding:2px"><span>Fondo</span></div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><input type="color" id="cBloque" value="#1e2a3a" oninput="deselectPalette();buildDoc()" style="width:36px;height:36px;border:1px solid var(--border2);border-radius:6px;cursor:pointer;padding:2px"><span>Bloques</span></div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><input type="color" id="cAcento" value="#6b7fd4" oninput="deselectPalette();buildDoc()" style="width:36px;height:36px;border:1px solid var(--border2);border-radius:6px;cursor:pointer;padding:2px"><span>Acento</span></div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><input type="color" id="cTexto" value="#ffffff" oninput="deselectPalette();buildDoc()" style="width:36px;height:36px;border:1px solid var(--border2);border-radius:6px;cursor:pointer;padding:2px"><span>Texto</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Alimentos por comida — editar para el paciente</div>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:12px">Los intercambios del plan se trasladan aquí con alimentos sugeridos. Edita o reemplaza con los específicos del paciente.</p>
+    <div id="outputComidasEditor"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Recomendaciones personalizadas</div>
+    <div id="recsEditor"></div>
+    <button class="btn btn-sm" style="margin-top:8px" onclick="addRec()">+ Agregar recomendación</button>
+  </div>
+
+  <button onclick="buildDoc()" class="btn btn-primary" style="margin-bottom:20px">↻ Actualizar vista previa</button>
+
+  <div class="plan-canvas" id="planDoc"></div>
+</div>
+
+<!-- ═══════════════ COMPRAS ═══════════════ -->
+<div id="s-compras" class="sec">
+  <div class="sec-header">
+    <div class="sec-title">Lista de compras semanal</div>
+    <div class="sec-sub">Generada automáticamente según el plan, con rotación inteligente de proteínas</div>
+  </div>
+  <div style="display:flex;gap:10px;margin-bottom:16px;align-items:center;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="generarCompras()">↻ Generar lista</button>
+    <select id="semanas" style="font-family:'DM Sans',sans-serif;font-size:13px;padding:7px 10px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text)">
+      <option value="1">1 semana</option>
+      <option value="2">2 semanas</option>
+      <option value="4">1 mes</option>
+    </select>
+    <span style="font-size:12px;color:var(--text3)">Rotación proteína: pollo → carne → pescado → huevo → menestras</span>
+  </div>
+  <div id="shopList"></div>
+</div>
+
+</main>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+
+const PLIEGUES = {
+  1: ['Tríceps','Subescapular','Supraespinal','Abdominal','Muslo frontal','Pantorrilla medial','Bíceps','Cresta ilíaca'],
+  2: ['Tríceps','Subescapular','Supraespinal','Abdominal','Muslo frontal','Pantorrilla medial','Bíceps','Cresta ilíaca'],
+  3: ['Tríceps','Subescapular','Supraespinal','Abdominal','Muslo frontal','Pantorrilla medial','Bíceps','Cresta ilíaca','Axilar medial','Muslo medial','Tórax']
+};
+const S6 = ['Tríceps','Subescapular','Supraespinal','Abdominal','Muslo frontal','Pantorrilla medial'];
+const HOLWAY = {M:[33.6,47.1,52.6,65.6,84.2,94.3,115.9], F:[61.9,69.5,76.4,91.5,112.4,121.6,145.2]};
+const PCTS = [5,15,25,50,75,85,95];
+
+// Grupos de intercambio con macros por porción estándar
+const GRUPOS = [
+  {id:'almidon',  nombre:'Almidones',           cho:15, prot:2,  grasa:0,  kcal:70,  icon:'🌾', compra:'almidones'},
+  {id:'protmagra',nombre:'Proteína magra',       cho:0,  prot:7,  grasa:3,  kcal:55,  icon:'🥩', compra:'proteinas'},
+  {id:'huevo',    nombre:'Huevo entero',         cho:0,  prot:7,  grasa:5,  kcal:75,  icon:'🥚', compra:'proteinas'},
+  {id:'aceite',   nombre:'Grasas — aceites',     cho:0,  prot:0,  grasa:5,  kcal:45,  icon:'🫒', compra:'grasas'},
+  {id:'palta',    nombre:'Grasas — palta',       cho:2,  prot:0,  grasa:5,  kcal:55,  icon:'🥑', compra:'grasas'},
+  {id:'frutossecos',nombre:'Frutos secos',       cho:2,  prot:2,  grasa:5,  kcal:55,  icon:'🥜', compra:'grasas'},
+  {id:'semillas', nombre:'Semillas',             cho:2,  prot:2,  grasa:5,  kcal:55,  icon:'🌱', compra:'grasas'},
+  {id:'frutas',   nombre:'Frutas',               cho:15, prot:0,  grasa:0,  kcal:60,  icon:'🍎', compra:'frutas'},
+  {id:'verduras', nombre:'Verduras',             cho:5,  prot:1,  grasa:0,  kcal:25,  icon:'🥦', compra:'verduras'},
+];
+const OPCIONALES = [
+  {id:'menestras',nombre:'Menestras / legumbres', cho:15, prot:7,  grasa:1,  kcal:80,  icon:'🫘', compra:'proteinas'},
+  {id:'lacteos',  nombre:'Lácteos descremados',   cho:12, prot:8,  grasa:3,  kcal:90,  icon:'🥛', compra:'lacteos'},
+];
+const PLANTS = {
+  '3':['Desayuno','Almuerzo','Cena'],
+  '5':['Desayuno','Snack AM','Almuerzo','Snack PM','Cena'],
+  '6':['Desayuno','Snack AM','Almuerzo / Post entreno','Snack PM','Pre cena','Cena']
+};
+
+// Base de datos de alimentos por grupo con peso de porción
+const FOOD_DB = {
+  almidon: [
+    {name:'Arroz blanco cocido',       unit:'taza (1/2 taza)',   g:90,  note:'1 taza cocida = 2 porciones'},
+    {name:'Arroz integral cocido',     unit:'1/2 taza cocida',   g:90,  note:''},
+    {name:'Papa cocida',               unit:'1 unidad med.',     g:100, note:'~tamaño puño'},
+    {name:'Camote cocido',             unit:'1/2 taza en cubos', g:100, note:''},
+    {name:'Avena cruda',               unit:'1/4 taza',          g:30,  note:''},
+    {name:'Pan integral',              unit:'1 rebanada',        g:30,  note:''},
+    {name:'Pan blanco',                unit:'1 rebanada',        g:25,  note:''},
+    {name:'Quinua cocida',             unit:'1/3 taza',          g:60,  note:''},
+    {name:'Fideos cocidos',            unit:'1/2 taza',          g:70,  note:''},
+    {name:'Yuca cocida',               unit:'1/2 taza',          g:80,  note:''},
+    {name:'Plátano (verde, sancochado)',unit:'1/2 unidad',       g:60,  note:''},
+    {name:'Choclo desgranado',         unit:'1/2 mazorca',       g:80,  note:''},
+    {name:'Galletas integrales',       unit:'4–5 unidades',      g:30,  note:''},
+    {name:'Maíz cancha/mote',          unit:'2 cucharadas',      g:25,  note:''},
+  ],
+  protmagra: [
+    {name:'Pechuga de pollo cocida',   unit:'90 g cocido',  g:90,  note:'Rotación principal'},
+    {name:'Muslo de pollo s/piel',     unit:'90 g cocido',  g:90,  note:''},
+    {name:'Lomo de res (desgrasado)',  unit:'90 g cocido',  g:90,  note:'Rotación secundaria'},
+    {name:'Carne molida magra (90%)',  unit:'90 g cocido',  g:90,  note:''},
+    {name:'Atún en agua (escurrido)',  unit:'90 g / 1 lata',g:90,  note:'3× semana máx.'},
+    {name:'Filete de pescado blanco',  unit:'120 g crudo',  g:90,  note:'Merluza, jurel, tilapia'},
+    {name:'Salmón',                    unit:'90 g cocido',  g:90,  note:'Rica en omega-3'},
+    {name:'Claras de huevo',           unit:'3 claras',     g:90,  note:''},
+    {name:'Pavo (pechuga)',            unit:'90 g cocido',  g:90,  note:''},
+    {name:'Tofu firme',                unit:'100 g',        g:100, note:'Opción vegetal'},
+    {name:'Surimi / palitos de cangrejo',unit:'90 g',       g:90,  note:''},
+  ],
+  huevo: [
+    {name:'Huevo entero',              unit:'1 unidad grande',  g:55,  note:''},
+    {name:'Huevo a la plancha',        unit:'1 unidad',         g:55,  note:''},
+    {name:'Huevo duro',                unit:'1 unidad',         g:55,  note:''},
+    {name:'Tortilla de 1 huevo',       unit:'1 unidad',         g:55,  note:'Con 1 cdita aceite extra'},
+  ],
+  aceite: [
+    {name:'Aceite de oliva extra virgen',unit:'1 cdita (5 ml)', g:5,   note:''},
+    {name:'Aceite de coco',            unit:'1 cdita (5 ml)',   g:5,   note:''},
+    {name:'Aceite de canola',          unit:'1 cdita (5 ml)',   g:5,   note:''},
+    {name:'Mantequilla',               unit:'1 cdita',          g:5,   note:'Usar con moderación'},
+    {name:'Ghee',                      unit:'1 cdita',          g:5,   note:''},
+  ],
+  palta: [
+    {name:'Palta (aguacate)',          unit:'1/8 mediana (~30g)',g:30,  note:''},
+    {name:'Guacamole casero',          unit:'2 cdas',           g:30,  note:'Sin agregados'},
+  ],
+  frutossecos: [
+    {name:'Almendras',                 unit:'7 unidades',       g:14,  note:''},
+    {name:'Nueces',                    unit:'4 mitades',        g:14,  note:''},
+    {name:'Maní tostado s/sal',        unit:'1 cucharada',      g:14,  note:''},
+    {name:'Mantequilla de maní nat.',  unit:'1/2 cdita',        g:8,   note:''},
+    {name:'Castañas de cajú',          unit:'6 unidades',       g:14,  note:''},
+    {name:'Pecanas',                   unit:'4 mitades',        g:14,  note:''},
+    {name:'Pistachos s/cáscara',       unit:'10 unidades',      g:14,  note:''},
+  ],
+  semillas: [
+    {name:'Semillas de chía',          unit:'1 cucharada',      g:10,  note:'Hidratar antes'},
+    {name:'Semillas de linaza molida', unit:'1 cucharada',      g:10,  note:''},
+    {name:'Semillas de girasol',       unit:'1 cucharada',      g:10,  note:''},
+    {name:'Semillas de sésamo/ajonjolí',unit:'1 cucharada',    g:10,  note:''},
+    {name:'Semillas de calabaza',      unit:'1 cucharada',      g:10,  note:''},
+  ],
+  frutas: [
+    {name:'Manzana',                   unit:'1 mediana (180g)', g:180, note:''},
+    {name:'Plátano de isla (maduro)',  unit:'1/2 unidad',       g:60,  note:''},
+    {name:'Naranja',                   unit:'1 mediana',        g:180, note:''},
+    {name:'Pera',                      unit:'1 mediana',        g:180, note:''},
+    {name:'Durazno',                   unit:'1 grande',         g:150, note:''},
+    {name:'Mandarina',                 unit:'2 medianas',       g:140, note:''},
+    {name:'Papaya',                    unit:'1 taza en cubos',  g:140, note:''},
+    {name:'Sandía',                    unit:'1.5 tazas',        g:240, note:''},
+    {name:'Uvas',                      unit:'17 unidades',      g:85,  note:''},
+    {name:'Fresas / frutillas',        unit:'1.25 tazas',       g:170, note:''},
+    {name:'Kiwi',                      unit:'1.5 unidades',     g:150, note:''},
+    {name:'Piña',                      unit:'3/4 taza',         g:120, note:''},
+    {name:'Mango',                     unit:'1/2 taza en cubos',g:82,  note:''},
+    {name:'Maracuyá (pulpa)',          unit:'1/3 taza',         g:70,  note:''},
+    {name:'Lúcuma',                    unit:'1/2 unidad med.',  g:80,  note:''},
+  ],
+  verduras: [
+    {name:'Brócoli cocido',            unit:'1 taza',           g:150, note:''},
+    {name:'Espinaca cocida',           unit:'1/2 taza',         g:90,  note:''},
+    {name:'Lechuga / mix ensalada',    unit:'2 tazas crudas',   g:100, note:''},
+    {name:'Tomate',                    unit:'1 mediano',        g:120, note:''},
+    {name:'Pepino',                    unit:'1/2 unidad',       g:100, note:''},
+    {name:'Zanahoria cocida',          unit:'1/2 taza',         g:80,  note:''},
+    {name:'Vainita cocida',            unit:'1/2 taza',         g:80,  note:''},
+    {name:'Coliflor cocida',           unit:'1 taza',           g:100, note:''},
+    {name:'Pimiento',                  unit:'1/2 unidad',       g:75,  note:''},
+    {name:'Cebolla cruda',             unit:'1/2 taza',         g:80,  note:''},
+    {name:'Apio',                      unit:'1 tallo grande',   g:80,  note:''},
+    {name:'Zapallo cocido',            unit:'1/2 taza',         g:100, note:''},
+    {name:'Berenjena cocida',          unit:'1/2 taza',         g:100, note:''},
+  ],
+  menestras: [
+    {name:'Lentejas cocidas',          unit:'1/2 taza',         g:100, note:''},
+    {name:'Frijoles negros cocidos',   unit:'1/2 taza',         g:90,  note:''},
+    {name:'Frijoles rojos / pallares', unit:'1/2 taza',         g:90,  note:''},
+    {name:'Garbanzos cocidos',         unit:'1/2 taza',         g:90,  note:''},
+    {name:'Habas cocidas',             unit:'1/2 taza',         g:80,  note:''},
+    {name:'Arvejas cocidas',           unit:'1/2 taza',         g:80,  note:''},
+    {name:'Soya cocida',               unit:'1/2 taza',         g:90,  note:''},
+  ],
+  lacteos: [
+    {name:'Leche descremada',          unit:'1 taza (240 ml)',  g:240, note:''},
+    {name:'Leche semidesnatada',       unit:'1 taza (240 ml)',  g:240, note:''},
+    {name:'Yogur griego nat. (0% gr.)',unit:'3/4 taza',         g:170, note:''},
+    {name:'Yogur natural bajo en grasa',unit:'3/4 taza',        g:175, note:''},
+    {name:'Queso fresco (ricotta)',    unit:'1/4 taza',         g:60,  note:''},
+    {name:'Queso cottage bajo gr.',    unit:'1/4 taza',         g:60,  note:''},
+  ]
+};
+
+// Paletas predefinidas
+const PALETTES = [
+  {name:'Noche profunda',  fondo:'#0d1117', bloque:'#1e2a3a', acento:'#6b7fd4', texto:'#ffffff'},
+  {name:'Verde clínico',   fondo:'#0a1a0f', bloque:'#112214', acento:'#22c55e', texto:'#f0fdf4'},
+  {name:'Carbón y oro',    fondo:'#1a1209', bloque:'#2a1f0f', acento:'#f59e0b', texto:'#fef3c7'},
+  {name:'Agua profunda',   fondo:'#051520', bloque:'#0a2030', acento:'#06b6d4', texto:'#e0f7ff'},
+  {name:'Rosa mineral',    fondo:'#1a0f14', bloque:'#2a1520', acento:'#ec4899', texto:'#fdf2f8'},
+  {name:'Blanco clínico',  fondo:'#ffffff', bloque:'#f1f5f9', acento:'#3b82f6', texto:'#0f172a'},
+];
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let comidas = [], porciones = {}, opActivos = {}, entrena = true, currentIsak = 1;
+let target = {prot:150, cho:225, grasa:56, kcal:2000};
+let outputComidas = [];
+let recs = [
+  'Seguir el plan de lunes a domingo sin saltarse comidas',
+  'Medir porciones con balanza o tazas medidoras',
+  'Llegar a 8,000–10,000 pasos diarios',
+  'Hidratación: 2.5L base + 0.5–1L extra en entrenamiento',
+  'Dormir 7–9 horas para optimizar la recuperación',
+  'No saltarse el post entreno: consume proteína + carbohidrato',
+  'Consultar al nutricionista ante cualquier duda o malestar',
+];
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function goSec(id, el) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  el.classList.add('active');
+  if (id === 'output') { syncOutput(); buildDoc(); }
+  if (id === 'compras') generarCompras();
+}
+
+// ═══════════════════════════════════════════
+// GENERAL / SYNC
+// ═══════════════════════════════════════════
+function syncAll() {
+  const n = document.getElementById('nutNombre')?.value || 'JC Nutrición';
+  document.querySelector('.logo-name').textContent = n;
+}
+
+function calcEdad() {
+  const f = document.getElementById('fNac').value;
+  if (!f) return;
+  const h = new Date(), n = new Date(f);
+  let e = h.getFullYear() - n.getFullYear();
+  if (h.getMonth() - n.getMonth() < 0 || (h.getMonth() - n.getMonth() === 0 && h.getDate() < n.getDate())) e--;
+  document.getElementById('edadOut').value = e;
+  calcVCT();
+}
+
+// ═══════════════════════════════════════════
+// ANTROPOMETRÍA
+// ═══════════════════════════════════════════
+function calcAntrop() {
+  const peso = parseFloat(document.getElementById('peso').value) || 0;
+  const talla = parseFloat(document.getElementById('talla').value) || 0;
+  const grasa = parseFloat(document.getElementById('grasaImp').value) || 0;
+  let imc = 0, dx = '';
+  if (peso && talla) imc = peso / (talla / 100) ** 2;
+  if (imc > 0) {
+    if (imc < 18.5) dx = 'Bajo peso';
+    else if (imc < 25) dx = 'Normal';
+    else if (imc < 30) dx = 'Sobrepeso';
+    else dx = 'Obesidad';
+  }
+  document.getElementById('aPeso').textContent = peso || '--';
+  document.getElementById('aTalla').textContent = talla || '--';
+  document.getElementById('aIMC').textContent = imc ? imc.toFixed(1) : '--';
+  document.getElementById('aIMCdx').textContent = dx;
+  document.getElementById('aGrasa').textContent = grasa || '--';
+  if (peso) document.getElementById('pesoInput').value = peso;
+  calcIndices(); calcSigma(); calcVCT();
+}
+
+function calcIndices() {
+  const c = parseFloat(document.getElementById('cintura').value) || 0;
+  const ca = parseFloat(document.getElementById('cadera').value) || 0;
+  const t = parseFloat(document.getElementById('talla').value) || 0;
+  const el = document.getElementById('indices');
+  const parts = [];
+  if (c && ca) {
+    const icc = (c / ca).toFixed(2);
+    let riskIcc = '';
+    const sexo = document.getElementById('sexo').value;
+    if (sexo === 'M') riskIcc = icc < 0.9 ? 'badge-ok' : icc < 1.0 ? 'badge-warn' : 'badge-danger';
+    else riskIcc = icc < 0.8 ? 'badge-ok' : icc < 0.85 ? 'badge-warn' : 'badge-danger';
+    parts.push(`<span class="badge ${riskIcc}">ICC: ${icc}</span>`);
+  }
+  if (c && t) parts.push(`<span class="badge badge-info" style="margin-left:6px">ICT: ${(c/t).toFixed(2)}</span>`);
+  el.innerHTML = parts.join('');
+}
+
+function setIsak(n, btn) {
+  currentIsak = n;
+  document.querySelectorAll('#s-antrop .btn-sm').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPliegues();
+}
+
+function renderPliegues() {
+  document.getElementById('plieguesGrid').innerHTML = PLIEGUES[currentIsak].map(p => `
+    <div class="field">
+      <label>${p}</label>
+      <input type="number" step="0.1" placeholder="mm" data-p="${p}" oninput="calcSigma()">
+    </div>`).join('');
+}
+
+function calcSigma() {
+  const sexo = document.getElementById('sexo').value;
+  let s6 = 0, ok = true;
+  S6.forEach(p => {
+    const el = document.querySelector(`[data-p="${p}"]`);
+    if (el && el.value) s6 += parseFloat(el.value);
+    else ok = false;
+  });
+  const box = document.getElementById('sigmaBox');
+  if (!ok || s6 === 0) { box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  document.getElementById('sigma6Val').textContent = s6.toFixed(1);
+  if (!sexo) return;
+  const refs = HOLWAY[sexo];
+  let pct = PCTS[PCTS.length - 1];
+  for (let i = 0; i < refs.length; i++) { if (s6 <= refs[i]) { pct = PCTS[i]; break; } }
+  const pp = Math.min(((s6 - refs[0]) / (refs[refs.length - 1] - refs[0])) * 100, 100);
+  document.getElementById('pctFill').style.width = Math.max(2, pp) + '%';
+  const b = document.getElementById('pctBadge');
+  let cls = 'badge-ok', txt = 'Óptimo';
+  if (pct <= 25) { cls = 'badge-info'; txt = 'Bajo P25'; }
+  else if (pct >= 85) { cls = 'badge-danger'; txt = 'P85+'; }
+  else if (pct >= 75) { cls = 'badge-warn'; txt = 'P75+'; }
+  b.className = 'badge ' + cls;
+  b.textContent = 'P' + pct + ' aprox.';
+}
+
+// ═══════════════════════════════════════════
+// DEPORTE / VCT
+// ═══════════════════════════════════════════
+function setEntrena(v) {
+  entrena = v;
+  document.getElementById('deporteFields').style.opacity = v ? '1' : '0.4';
+  document.getElementById('deporteFields').style.pointerEvents = v ? 'auto' : 'none';
+  document.getElementById('btnEnt').className = 'btn' + (v ? ' active' : '');
+  document.getElementById('btnNoEnt').className = 'btn' + (!v ? ' active' : '');
+  calcVCT();
+}
+
+function calcVCT() {
+  const peso = parseFloat(document.getElementById('peso').value) || 0;
+  const talla = parseFloat(document.getElementById('talla').value) || 0;
+  const sexo = document.getElementById('sexo').value;
+  const edad = parseFloat(document.getElementById('edadOut').value) || 25;
+  const fa = parseFloat(document.getElementById('fa').value) || 1.55;
+  const obj = document.getElementById('objetivo').value || 'mant';
+  if (!peso || !talla || !sexo) return;
+  let tmb = sexo === 'M' ? 10*peso + 6.25*talla - 5*edad + 5 : 10*peso + 6.25*talla - 5*edad - 161;
+  let vct = Math.round(tmb * (entrena ? fa : 1.2));
+  vct += {deficit: -300, mant: 0, volumen: 300, rend: 200}[obj] || 0;
+  document.getElementById('vctInput').value = vct;
+  document.getElementById('pesoInput').value = peso;
+  recalcM();
+}
+
+// ═══════════════════════════════════════════
+// MACROS
+// ═══════════════════════════════════════════
+function toggleModo() {
+  const m = document.getElementById('modoM').value;
+  document.getElementById('panelPct').style.display = m === 'pct' ? 'block' : 'none';
+  document.getElementById('panelGkg').style.display = m === 'gkg' ? 'block' : 'none';
+  recalcM();
+}
+
+function recalcM() {
+  const vct = parseFloat(document.getElementById('vctInput').value) || 2000;
+  const peso = parseFloat(document.getElementById('pesoInput').value) || 70;
+  const modo = document.getElementById('modoM').value;
+  let prot, cho, grasa;
+  if (modo === 'pct') {
+    const pp = parseFloat(document.getElementById('pPct').value) || 30;
+    const cp = parseFloat(document.getElementById('cPct').value) || 45;
+    const gp = parseFloat(document.getElementById('gPct').value) || 25;
+    const tot = pp + cp + gp;
+    const col = tot === 100 ? 'var(--green)' : Math.abs(tot-100) <= 2 ? 'var(--yellow)' : 'var(--red)';
+    document.getElementById('pctTot').innerHTML = `<span style="color:${col};font-size:12px">Total ${tot}% ${tot===100?'✓':tot>100?'(+'+(tot-100)+'%)':'('+(tot-100)+'%)'}</span>`;
+    prot = Math.round(vct*pp/100/4);
+    cho = Math.round(vct*cp/100/4);
+    grasa = Math.round(vct*gp/100/9);
+    document.getElementById('pPctI').textContent = prot + 'g · ' + (prot/peso).toFixed(1) + 'g/kg';
+    document.getElementById('cPctI').textContent = cho + 'g · ' + (cho/peso).toFixed(1) + 'g/kg';
+    document.getElementById('gPctI').textContent = grasa + 'g · ' + (grasa/peso).toFixed(1) + 'g/kg';
+  } else {
+    const pg = parseFloat(document.getElementById('pGkg').value) || 2;
+    const cg = parseFloat(document.getElementById('cGkg').value) || 4;
+    const gg = parseFloat(document.getElementById('gGkg').value) || 1;
+    prot = Math.round(pg*peso); cho = Math.round(cg*peso); grasa = Math.round(gg*peso);
+    document.getElementById('pGkgI').textContent = prot + 'g · ' + (prot*4/vct*100).toFixed(0) + '%';
+    document.getElementById('cGkgI').textContent = cho + 'g · ' + (cho*4/vct*100).toFixed(0) + '%';
+    document.getElementById('gGkgI').textContent = grasa + 'g · ' + (grasa*9/vct*100).toFixed(0) + '%';
+  }
+  target = {prot, cho, grasa, kcal: vct};
+  document.getElementById('pVCT').textContent = vct;
+  updatePlan();
+}
+
+// ═══════════════════════════════════════════
+// PLAN — COMIDAS E INTERCAMBIOS
+// ═══════════════════════════════════════════
+function allG() { return [...GRUPOS, ...OPCIONALES.filter(o => opActivos[o.id])]; }
+
+function calcCom(cid) {
+  let cho=0, prot=0, grasa=0, kcal=0;
+  allG().forEach(g => {
+    const n = (porciones[cid] || {})[g.id] || 0;
+    cho += g.cho*n; prot += g.prot*n; grasa += g.grasa*n; kcal += g.kcal*n;
+  });
+  return {cho, prot, grasa, kcal};
+}
+
+function calcTot() {
+  let cho=0, prot=0, grasa=0, kcal=0;
+  comidas.forEach(c => { const m = calcCom(c.id); cho+=m.cho; prot+=m.prot; grasa+=m.grasa; kcal+=m.kcal; });
+  return {cho, prot, grasa, kcal};
+}
+
+function updatePlan() {
+  const tot = calcTot();
+  const vct = target.kcal;
+  const diff = Math.round(tot.kcal - vct);
+  const pct = Math.round(tot.kcal / vct * 100);
+  document.getElementById('pVCTact').textContent = Math.round(tot.kcal);
+  document.getElementById('pDiff').textContent = (diff >= 0 ? '+' : '') + diff;
+  document.getElementById('pPctVal').textContent = pct;
+  const sub = document.getElementById('pDiffSub');
+  sub.innerHTML = Math.abs(diff) <= 50
+    ? '<span class="badge badge-ok">En objetivo</span>'
+    : diff > 50 ? '<span class="badge badge-danger">Excedido</span>'
+    : '<span class="badge badge-warn">Déficit</span>';
+
+  const items = [
+    {label:'Proteínas',    target:target.prot,  actual:tot.prot,  unit:'g',    color:'var(--green)'},
+    {label:'Carbohidratos',target:target.cho,   actual:tot.cho,   unit:'g',    color:'#60a5fa'},
+    {label:'Grasas',       target:target.grasa, actual:tot.grasa, unit:'g',    color:'var(--yellow)'},
+    {label:'Energía',      target:target.kcal,  actual:tot.kcal,  unit:'kcal', color:'var(--red)'},
+  ];
+  document.getElementById('macroBars').innerHTML = items.map(i => {
+    const p = i.target > 0 ? Math.min(Math.round(i.actual/i.target*100), 120) : 0;
+    const bc = p > 110 ? 'var(--red)' : p >= 90 ? 'var(--green)' : p >= 60 ? 'var(--yellow)' : '#3b5a8a';
+    const bk = p > 110 ? 'badge-danger' : p >= 90 ? 'badge-ok' : 'badge-warn';
+    const bl = p > 110 ? 'Excedido' : p >= 90 ? 'Listo' : p + '%';
+    return `<div class="macro-row">
+      <span class="macro-label" style="color:${i.color}">${i.label}</span>
+      <div class="pbar" style="flex:1"><div class="pbar-fill" style="width:${p}%;background:${bc}"></div></div>
+      <span class="macro-val">${Math.round(i.actual)} / ${i.target} ${i.unit}</span>
+      <span class="badge ${bk} macro-badge">${bl}</span>
+    </div>`;
+  }).join('');
+
+  document.getElementById('tProt').textContent = Math.round(tot.prot) + 'g';
+  document.getElementById('tCHO').textContent = Math.round(tot.cho) + 'g';
+  document.getElementById('tGrasa').textContent = Math.round(tot.grasa) + 'g';
+  document.getElementById('tKcal').textContent = Math.round(tot.kcal);
+  updateCards();
+}
+
+function updateCards() {
+  comidas.forEach(c => {
+    const m = calcCom(c.id);
+    const el = document.getElementById('ctp-' + c.id);
+    if (!el) return;
+    const pp = target.prot > 0 ? Math.min(m.prot/target.prot*100, 100) : 0;
+    const cp = target.cho > 0 ? Math.min(m.cho/target.cho*100, 100) : 0;
+    const gp = target.grasa > 0 ? Math.min(m.grasa/target.grasa*100, 100) : 0;
+    const fc = v => v >= 60 ? 'var(--green)' : v >= 30 ? 'var(--yellow)' : '#3b5a8a';
+    el.innerHTML = `
+      <div class="comida-name">${c.nombre}</div>
+      <span class="comida-kcal">${Math.round(m.kcal)} kcal</span>
+      <span class="comida-pct">${Math.round(m.kcal / target.kcal * 100)}%</span>
+      <button class="btn btn-ghost" style="color:var(--red);font-size:16px;padding:2px 6px" onclick="event.stopPropagation();delCom('${c.id}')">×</button>`;
+    const miniEl = document.getElementById('mini-' + c.id);
+    if (miniEl) miniEl.innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px 14px;background:var(--bg)">
+        ${[{l:'Prot',v:m.prot,p:pp,c:'var(--green)'},
+           {l:'CHO', v:m.cho, p:cp,c:'#60a5fa'},
+           {l:'Grasa',v:m.grasa,p:gp,c:'var(--yellow)'}].map(x => `
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px">
+              <span style="color:var(--text3)">${x.l}</span>
+              <span style="font-weight:600">${Math.round(x.v)}g</span>
+            </div>
+            <div class="pbar"><div class="pbar-fill" style="width:${x.p.toFixed(0)}%;background:${x.c}"></div></div>
+          </div>`).join('')}
+      </div>`;
+  });
+}
+
+function renderComidas() {
+  const cont = document.getElementById('comidasCont');
+  if (comidas.length === 0) {
+    cont.innerHTML = '<p style="font-size:13px;color:var(--text3);padding:0.5rem 0 1rem">Agrega comidas o elige una plantilla.</p>';
+    updatePlan(); return;
+  }
+  cont.innerHTML = comidas.map(c => {
+    const rows = allG().map(g => {
+      const n = (porciones[c.id] || {})[g.id] || 0;
+      const mm = n > 0 ? `P${g.prot*n}g·C${g.cho*n}g·G${g.grasa*n}g·${g.kcal*n}k` : '';
+      // Food picker options for this group
+      const opts = (FOOD_DB[g.id] || []).map((f,i) => `<option value="${i}">${f.name} (${f.unit})</option>`).join('');
+      return `<div class="food-row">
+        <span class="food-icon">${g.icon}</span>
+        <div style="flex:1">
+          <div class="food-name">${g.nombre}</div>
+          ${n > 0 && FOOD_DB[g.id] ? `<select onchange="setFoodChoice('${c.id}','${g.id}',this.value)" style="font-size:11px;padding:2px 6px;border:1px solid var(--border2);border-radius:4px;background:var(--surface2);color:var(--text2);margin-top:3px;max-width:220px" data-fc="${c.id}-${g.id}">
+            <option value="">— elige alimento —</option>${opts}
+          </select>` : ''}
+        </div>
+        <span class="food-macro" id="gm-${c.id}-${g.id}">${mm}</span>
+        <div class="food-ctrl">
+          <button class="ctrl-btn" onclick="chgP('${c.id}','${g.id}',-1)">−</button>
+          <span class="ctrl-val" id="cnt-${c.id}-${g.id}">${n}</span>
+          <button class="ctrl-btn" onclick="chgP('${c.id}','${g.id}',1)">+</button>
+        </div>
+      </div>`;
+    }).join('');
+    return `<div class="comida-card">
+      <div class="comida-header" id="ctp-${c.id}" onclick="togCom('${c.id}')"></div>
+      <div id="mini-${c.id}"></div>
+      <div class="comida-body" id="bdy-${c.id}">${rows}</div>
+    </div>`;
+  }).join('');
+  updatePlan();
+}
+
+// Alimento elegido por comida/grupo → se guarda para el output
+let foodChoices = {}; // {cid-gid: foodIndex}
+function setFoodChoice(cid, gid, idx) {
+  foodChoices[cid + '-' + gid] = idx !== '' ? parseInt(idx) : null;
+}
+
+function chgP(cid, gid, d) {
+  if (!porciones[cid]) porciones[cid] = {};
+  porciones[cid][gid] = Math.max(0, (porciones[cid][gid] || 0) + d);
+  const n = porciones[cid][gid];
+  const ctEl = document.getElementById('cnt-' + cid + '-' + gid);
+  if (ctEl) ctEl.textContent = n;
+  const g = allG().find(x => x.id === gid);
+  const mm = document.getElementById('gm-' + cid + '-' + gid);
+  if (mm && g) mm.textContent = n > 0 ? `P${g.prot*n}g·C${g.cho*n}g·G${g.grasa*n}g·${g.kcal*n}k` : '';
+  // Show/hide food picker
+  const rowEl = mm?.closest('.food-row');
+  if (rowEl) {
+    const sel = rowEl.querySelector('select');
+    if (n > 0 && !sel && FOOD_DB[gid]) {
+      const opts = (FOOD_DB[gid] || []).map((f,i) => `<option value="${i}">${f.name} (${f.unit})</option>`).join('');
+      const nameEl = rowEl.querySelector('.food-name');
+      const pickEl = document.createElement('select');
+      pickEl.style.cssText = 'font-size:11px;padding:2px 6px;border:1px solid var(--border2);border-radius:4px;background:var(--surface2);color:var(--text2);margin-top:3px;max-width:220px';
+      pickEl.innerHTML = '<option value="">— elige alimento —</option>' + opts;
+      pickEl.onchange = () => setFoodChoice(cid, gid, pickEl.value);
+      nameEl.insertAdjacentElement('afterend', pickEl);
+    } else if (n === 0 && sel) {
+      sel.remove();
+    }
+  }
+  updatePlan();
+}
+
+function togCom(id) {
+  document.getElementById('bdy-' + id).classList.toggle('open');
+}
+function delCom(id) {
+  comidas = comidas.filter(c => c.id !== id);
+  delete porciones[id];
+  renderComidas();
+}
+
+function agregarCom() {
+  const inp = document.getElementById('nuevaCom');
+  const n = inp.value.trim();
+  if (!n) return;
+  const id = 'c' + Date.now();
+  comidas.push({id, nombre: n});
+  porciones[id] = {};
+  inp.value = '';
+  renderComidas();
+}
+
+function cargarPlant() {
+  const v = document.getElementById('plantSel').value;
+  if (!v) return;
+  comidas = PLANTS[v].map((n, i) => ({id: 'p' + i + '_' + Date.now(), nombre: n}));
+  comidas.forEach(c => { porciones[c.id] = {}; });
+  document.getElementById('plantSel').value = '';
+  renderComidas();
+}
+
+function renderOpts() {
+  document.getElementById('optsPanel').innerHTML = OPCIONALES.map(o => `
+    <div class="toggle-row" onclick="togOpt('${o.id}')">
+      <div class="toggle${opActivos[o.id] ? ' on' : ''}" id="tog-${o.id}"></div>
+      <span>${o.icon} ${o.nombre} — CHO ${o.cho}g · P ${o.prot}g · G ${o.grasa}g · ${o.kcal} kcal/porción</span>
+    </div>`).join('');
+}
+
+function togOpt(id) {
+  opActivos[id] = !opActivos[id];
+  if (!opActivos[id]) comidas.forEach(c => { if (porciones[c.id]) porciones[c.id][id] = 0; });
+  renderOpts(); renderComidas();
+}
+
+// ═══════════════════════════════════════════
+// PALETAS
+// ═══════════════════════════════════════════
+function renderPalettes() {
+  document.getElementById('paletteGrid').innerHTML = PALETTES.map((p, i) => `
+    <div class="palette-card" id="pal-${i}" onclick="applyPalette(${i})">
+      <div class="palette-preview">
+        <div class="palette-swatch" style="background:${p.fondo}"></div>
+        <div class="palette-swatch" style="background:${p.bloque}"></div>
+        <div class="palette-swatch" style="background:${p.acento}"></div>
+        <div class="palette-swatch" style="background:${p.texto};border-left:2px solid ${p.bloque}"></div>
+      </div>
+      <div class="palette-name">${p.name}</div>
+    </div>`).join('');
+}
+
+function applyPalette(i) {
+  const p = PALETTES[i];
+  document.getElementById('cFondo').value = p.fondo;
+  document.getElementById('cBloque').value = p.bloque;
+  document.getElementById('cAcento').value = p.acento;
+  document.getElementById('cTexto').value = p.texto;
+  document.querySelectorAll('.palette-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('pal-' + i).classList.add('selected');
+  buildDoc();
+}
+
+function deselectPalette() {
+  document.querySelectorAll('.palette-card').forEach(c => c.classList.remove('selected'));
+}
+
+// ═══════════════════════════════════════════
+// OUTPUT / PLAN CANVAS
+// ═══════════════════════════════════════════
+function syncOutput() {
+  outputComidas = comidas.map(c => {
+    const m = calcCom(c.id);
+    const grupos = allG().filter(g => (porciones[c.id] || {})[g.id] > 0).map(g => {
+      const n = porciones[c.id][g.id];
+      const fKey = c.id + '-' + g.id;
+      const fIdx = foodChoices[fKey];
+      const db = FOOD_DB[g.id] || [];
+      let items = [];
+      if (fIdx != null && db[fIdx]) {
+        const f = db[fIdx];
+        items = Array.from({length: n}, (_, k) => k === 0
+          ? `${n > 1 ? n + ' × ' : ''}${f.name} (${f.unit}${f.note ? ' · ' + f.note : ''})`
+          : null).filter(Boolean).slice(0,1);
+      } else {
+        // Suggest foods from DB
+        const suggested = db.slice(0, Math.min(n, 3));
+        items = suggested.length > 0
+          ? suggested.map((f,i) => `${f.name} (${f.unit})`)
+          : [`${n} porción${n > 1 ? 'es' : ''} de ${g.nombre.toLowerCase()}`];
+      }
+      return {label: g.nombre, items, editable: true};
+    });
+    if (grupos.length === 0) grupos.push({label: 'Alimentos', items: [''], editable: true});
+    return {id: c.id, nombre: c.nombre, kcal: Math.round(m.kcal), grupos};
+  });
+  renderOutputEditor();
+  renderRecs();
+}
+
+function renderOutputEditor() {
+  document.getElementById('outputComidasEditor').innerHTML = outputComidas.map((c, ci) => `
+    <div class="editor-panel">
+      <div class="editor-panel-header">
+        <span>${c.nombre}</span>
+        <span style="font-size:11px;color:var(--text2)">${c.kcal} kcal</span>
+      </div>
+      <div class="editor-panel-body">
+        ${c.grupos.map((g, gi) => `
+          <div style="margin-bottom:10px">
+            <div style="margin-bottom:5px">
+              <input type="text" value="${g.label}" oninput="outputComidas[${ci}].grupos[${gi}].label=this.value;buildDoc()"
+                style="font-size:10px;color:var(--text3);border:none;background:transparent;width:150px;padding:0;text-transform:uppercase;letter-spacing:0.06em;font-family:'DM Sans',sans-serif">
+            </div>
+            <div id="oit-${ci}-${gi}">
+              ${g.items.map((it, ii) => `
+                <div class="it-row">
+                  <input type="text" value="${it}" placeholder="ej: 180g de pechuga de pollo" oninput="outputComidas[${ci}].grupos[${gi}].items[${ii}]=this.value;buildDoc()">
+                  <button class="it-del" onclick="outputComidas[${ci}].grupos[${gi}].items.splice(${ii},1);renderOutputEditor();buildDoc()">×</button>
+                </div>`).join('')}
+            </div>
+            <button class="it-add" onclick="outputComidas[${ci}].grupos[${gi}].items.push('');renderOutputEditor()">+ opción</button>
+          </div>`).join('')}
+        <button class="it-add" style="font-weight:600;margin-top:4px" onclick="const n=prompt('Nombre del grupo:');if(n){outputComidas[${ci}].grupos.push({label:n,items:['']});renderOutputEditor();}">+ grupo</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderRecs() {
+  document.getElementById('recsEditor').innerHTML = recs.map((r, i) => `
+    <div class="it-row" style="margin-bottom:5px">
+      <input type="text" value="${r}" oninput="recs[${i}]=this.value;buildDoc()">
+      <button class="it-del" onclick="recs.splice(${i},1);renderRecs();buildDoc()">×</button>
+    </div>`).join('');
+}
+function addRec() { recs.push(''); renderRecs(); }
+
+// ═══════════════════════════════════════════
+// BUILD DOCUMENT (plan canvas)
+// ═══════════════════════════════════════════
+function hex2rgb(h) {
+  const r = parseInt(h.slice(1,3),16), g = parseInt(h.slice(3,5),16), b = parseInt(h.slice(5,7),16);
+  return `${r},${g},${b}`;
+}
+function rgba(h, a) { return `rgba(${hex2rgb(h)},${a})`; }
+
+function buildDoc() {
+  const fondo  = document.getElementById('cFondo').value;
+  const bloque = document.getElementById('cBloque').value;
+  const acento = document.getElementById('cAcento').value;
+  const texto  = document.getElementById('cTexto').value;
+  const nutN   = document.getElementById('nutNombre').value || 'Nutricionista';
+  const nutS   = document.getElementById('nutSub').value || 'NUTRICIÓN';
+  const pacN   = document.getElementById('pacNombre').value || 'Paciente';
+  const pacF   = document.getElementById('pacFecha').value;
+  const pacObj = document.getElementById('pacObjetivo').value || '';
+  const pacPeso= document.getElementById('peso').value;
+  const pacTalla=document.getElementById('talla').value;
+  const pacIMC = document.getElementById('aIMC').textContent;
+  const pacGrasa=document.getElementById('grasaImp').value;
+  const pacVCT = document.getElementById('vctInput').value;
+  const fmtF   = pacF ? new Date(pacF+'T12:00:00').toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit',year:'numeric'}) : '';
+
+  const rows = [
+    pacN   && ['Nombre', pacN],
+    fmtF   && ['Fecha', fmtF],
+    pacObj && ['Objetivo', pacObj],
+    pacPeso && ['Peso', pacPeso + ' kg'],
+    pacTalla && ['Talla', pacTalla + ' cm'],
+    pacIMC && pacIMC !== '--' && ['IMC', pacIMC],
+    pacGrasa && ['% Grasa', pacGrasa + '%'],
+    pacVCT && ['VCT', pacVCT + ' kcal'],
+  ].filter(Boolean);
+
+  const datosHTML = rows.map((row, i) => `
+    <div style="display:flex;padding:9px 14px;${i % 2 === 0 ? 'background:' + rgba(bloque, 0.6) + ';' : ''}border-bottom:1px solid ${rgba(texto,0.06)}">
+      <span style="font-size:12px;font-weight:700;letter-spacing:0.04em;width:140px;color:${texto}">${row[0]}</span>
+      <span style="font-size:12px;color:${texto};opacity:0.8">${row[1]}</span>
+    </div>`).join('');
+
+  const planHTML = outputComidas.map(c => {
+    const cols = c.grupos.filter(g => g.items.some(i => i.trim())).map(g => {
+      const items = g.items.filter(i => i.trim());
+      return `<div style="flex:1;padding:10px 12px;background:${rgba(bloque, 0.7)};font-size:11px;line-height:1.65;color:${texto}">
+        <div style="font-size:9px;font-weight:700;letter-spacing:0.1em;color:${acento};margin-bottom:5px;text-transform:uppercase">${g.label}</div>
+        <ul style="padding-left:13px;margin:0">${items.map(it => `<li style="margin-bottom:2px">${it}</li>`).join('')}</ul>
+      </div>`;
+    });
+    const withPlus = cols.reduce((acc, col, i) => {
+      if (i > 0) acc.push(`<div style="display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;padding:0 3px;color:${acento};flex-shrink:0;background:${rgba(bloque,0.3)}">+</div>`);
+      acc.push(col); return acc;
+    }, []);
+    const etiq = c.nombre.toUpperCase().split('').join(' ');
+    return `<div style="display:flex;margin-bottom:2px;border-radius:7px;overflow:hidden">
+      <div style="writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);font-size:9px;font-weight:700;letter-spacing:0.12em;padding:10px 7px;display:flex;align-items:center;justify-content:center;min-width:26px;background:${rgba(acento,0.18)};color:${acento};text-transform:uppercase;flex-shrink:0">${etiq}</div>
+      <div style="display:flex;flex:1;gap:1px;align-items:stretch">${withPlus.join('')}</div>
+    </div>`;
+  }).join('');
+
+  const recsHTML = recs.filter(r => r.trim()).map((r, i) => `
+    <div style="background:${rgba(bloque,0.8)};border-radius:8px;padding:12px;text-align:center;font-size:11px;line-height:1.5;color:${texto}">
+      <div style="font-size:22px;font-weight:700;color:${acento};margin-bottom:5px">${i+1}</div>${r}
+    </div>`).join('');
+
+  document.getElementById('planDoc').innerHTML = `
+  <div style="background:${fondo};color:${texto};font-family:'Arial',sans-serif;border-radius:12px;overflow:hidden">
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem 2rem 1.5rem;text-align:center;background:${fondo}">
+      <svg width="60" height="60" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:0.75rem">
+        <path d="M72 20 C72 20 80 20 80 32 L80 72 C80 88 68 96 56 96 C44 96 32 88 32 72" stroke="${acento}" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <path d="M48 96 C48 96 40 96 40 84 L40 44 C40 28 52 20 64 20 C76 20 88 28 88 44" stroke="${texto}" stroke-width="8" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div style="font-size:24px;font-weight:700;letter-spacing:0.06em;color:${texto}">${nutN.toUpperCase()}</div>
+      <div style="font-size:11px;letter-spacing:0.15em;opacity:0.5;color:${texto};margin-top:2px">${nutS.toUpperCase()}</div>
+      <div style="margin-top:1.2rem;font-size:18px;font-weight:700;letter-spacing:0.05em;color:${acento}">${pacN.toUpperCase()}</div>
+      ${fmtF ? `<div style="font-size:11px;opacity:0.45;margin-top:3px;color:${texto}">${fmtF}${pacObj ? ' · ' + pacObj : ''}</div>` : ''}
+    </div>
+    ${datosHTML ? `<div style="padding:1.25rem 1.75rem;background:${fondo};border-top:1px solid ${rgba(texto,0.07)}">
+      <div style="font-size:13px;font-weight:700;letter-spacing:0.1em;text-align:center;margin-bottom:10px;text-transform:uppercase;color:${texto};opacity:0.6">Datos generales</div>
+      <div style="border-radius:8px;overflow:hidden">${datosHTML}</div>
+    </div>` : ''}
+    ${planHTML ? `<div style="padding:1.25rem 1.75rem;background:${fondo};border-top:1px solid ${rgba(texto,0.07)}">
+      <div style="font-size:13px;font-weight:700;letter-spacing:0.1em;text-align:center;margin-bottom:10px;text-transform:uppercase;color:${texto};opacity:0.6">Plan de alimentación</div>
+      ${planHTML}
+    </div>` : ''}
+    ${recsHTML ? `<div style="padding:1.25rem 1.75rem;background:${fondo};border-top:1px solid ${rgba(texto,0.07)}">
+      <div style="font-size:13px;font-weight:700;letter-spacing:0.1em;text-align:center;margin-bottom:10px;text-transform:uppercase;color:${texto};opacity:0.6">Recomendaciones</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${recsHTML}</div>
+    </div>` : ''}
+    <div style="display:flex;align-items:center;justify-content:flex-end;padding:10px 1.75rem;border-top:1px solid ${rgba(texto,0.07)};background:${fondo}">
+      <div style="font-size:10px;opacity:0.35;letter-spacing:0.08em;color:${texto}">${nutN.toUpperCase()} · ${nutS.toUpperCase()}</div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════
+// LISTA DE COMPRAS
+// ═══════════════════════════════════════════
+// Rotación proteína: 3 días pollo, 2 días carne, 1.5 días pescado, resto huevo/menestras
+const PROT_ROTATION = [
+  {foods:['Pechuga de pollo cocida','Muslo de pollo s/piel'], label:'Pollo', days:3, icon:'🐔'},
+  {foods:['Lomo de res (desgrasado)','Carne molida magra (90%)'], label:'Carne roja', days:2, icon:'🥩'},
+  {foods:['Filete de pescado blanco','Atún en agua (escurrido)','Salmón'], label:'Pescado / mariscos', days:1.5, icon:'🐟'},
+  {foods:['Claras de huevo','Huevo entero'], label:'Huevo', days:1, icon:'🥚'},
+  {foods:['Lentejas cocidas','Frijoles negros cocidos','Garbanzos cocidos'], label:'Menestras', days:0.5, icon:'🫘'},
+];
+
+function generarCompras() {
+  const semanas = parseInt(document.getElementById('semanas').value) || 1;
+  const dias = semanas * 7;
+
+  // Cuenta total de porciones por grupo en el plan semanal
+  const totPorciones = {};
+  allG().forEach(g => { totPorciones[g.id] = 0; });
+  comidas.forEach(c => {
+    allG().forEach(g => {
+      totPorciones[g.id] += (porciones[c.id]?.[g.id] || 0);
+    });
+  });
+
+  // Construir lista por categoría
+  const shop = {
+    proteinas: [],
+    almidones: [],
+    frutas: [],
+    verduras: [],
+    grasas: [],
+    lacteos: [],
+    otros: [],
+  };
+
+  // Proteínas con rotación inteligente
+  const protPorcSem = (totPorciones['protmagra'] || 0) * 7;
+  const huevoPorcSem = (totPorciones['huevo'] || 0) * 7;
+  const menesTrasSem = (totPorciones['menestras'] || 0) * 7;
+
+  if (protPorcSem > 0) {
+    PROT_ROTATION.slice(0, 3).forEach(r => {
+      const porcsDias = Math.round(protPorcSem * r.days / 7.5 * semanas);
+      if (porcsDias > 0) {
+        // 1 porción prot magra ≈ 90g cocido ≈ 120g crudo
+        const gramos = porcsDias * 120;
+        shop.proteinas.push({
+          icon: r.icon,
+          name: r.label,
+          qty: gramos >= 1000 ? (gramos/1000).toFixed(1) + ' kg' : gramos + ' g',
+          note: `${porcsDias} porc. · ${r.days} días/sem.`
+        });
+      }
+    });
+  }
+  if (huevoPorcSem > 0) {
+    const unidades = Math.round(huevoPorcSem * semanas);
+    shop.proteinas.push({icon:'🥚', name:'Huevos', qty: unidades + ' unidades', note: `${huevoPorcSem} por semana`});
+  }
+
+  // Almidones — 1 porción ≈ varía según el alimento, estimamos por porción
+  const almPorSem = (totPorciones['almidon'] || 0) * 7 * semanas;
+  if (almPorSem > 0) {
+    const arrozG = Math.round(almPorSem * 0.4 * 45);  // 45g arroz crudo por porción
+    const papasG = Math.round(almPorSem * 0.3 * 100);
+    const avenaG = Math.round(almPorSem * 0.2 * 30);
+    const panU   = Math.round(almPorSem * 0.1);
+    if (arrozG > 0) shop.almidones.push({icon:'🍚', name:'Arroz (blanco/integral)', qty: arrozG + ' g', note: '45g crudo/porción'});
+    if (papasG > 0) shop.almidones.push({icon:'🥔', name:'Papa / camote', qty: papasG + ' g', note: '100g/porción'});
+    if (avenaG > 0) shop.almidones.push({icon:'🌾', name:'Avena en hojuelas', qty: avenaG + ' g', note: '30g/porción'});
+    if (panU > 0)   shop.almidones.push({icon:'🍞', name:'Pan integral', qty: panU + ' rebanadas', note: ''});
+  }
+
+  // Frutas — 1 porción ≈ 180g
+  const frutasPorSem = (totPorciones['frutas'] || 0) * 7 * semanas;
+  if (frutasPorSem > 0) {
+    const kg = (frutasPorSem * 180 / 1000).toFixed(1);
+    shop.frutas.push({icon:'🍎', name:'Frutas variadas (manzana, naranja, plátano)', qty: kg + ' kg', note: 'Rotar variedad cada semana'});
+  }
+
+  // Verduras — 1 porción ≈ 100g
+  const verdPorSem = (totPorciones['verduras'] || 0) * 7 * semanas;
+  if (verdPorSem > 0) {
+    const kg = (verdPorSem * 100 / 1000).toFixed(1);
+    shop.verduras.push({icon:'🥦', name:'Verduras mixtas (brócoli, espinaca, tomate)', qty: kg + ' kg', note: 'Preferir de temporada'});
+    shop.verduras.push({icon:'🥗', name:'Lechuga / mix ensalada', qty: Math.round(verdPorSem * 0.3) + ' bolsas', note: '1 bolsa ≈ 150g'});
+  }
+
+  // Grasas
+  const aceitePorSem = (totPorciones['aceite'] || 0) * 7 * semanas;
+  const paltaPorSem  = (totPorciones['palta'] || 0) * 7 * semanas;
+  const frutosPorSem = (totPorciones['frutossecos'] || 0) * 7 * semanas;
+  const semillasPorSem = (totPorciones['semillas'] || 0) * 7 * semanas;
+  if (aceitePorSem > 0) shop.grasas.push({icon:'🫒', name:'Aceite de oliva extra virgen', qty: Math.round(aceitePorSem * 5) + ' ml', note: '5ml/porción'});
+  if (paltaPorSem > 0)  shop.grasas.push({icon:'🥑', name:'Palta / aguacate', qty: Math.round(paltaPorSem * 0.125) + ' unidades', note: '1 palta = ~8 porciones'});
+  if (frutosPorSem > 0) shop.grasas.push({icon:'🥜', name:'Frutos secos (almendras, nueces)', qty: Math.round(frutosPorSem * 14) + ' g', note: '14g/porción'});
+  if (semillasPorSem > 0) shop.grasas.push({icon:'🌱', name:'Semillas (chía, linaza, girasol)', qty: Math.round(semillasPorSem * 10) + ' g', note: '10g/porción'});
+
+  // Lácteos
+  const lacteosPorSem = (totPorciones['lacteos'] || 0) * 7 * semanas;
+  if (lacteosPorSem > 0) {
+    shop.lacteos.push({icon:'🥛', name:'Leche descremada / yogur griego', qty: Math.round(lacteosPorSem * 175 / 1000 * 10)/10 + ' L / kg', note: '175g/porción'});
+  }
+
+  // Menestras
+  if (menesTrasSem > 0) {
+    const g = Math.round(menesTrasSem * semanas * 45);
+    shop.otros.push({icon:'🫘', name:'Menestras (lentejas, frijoles, garbanzos)', qty: g + ' g', note: 'Rotar tipo cada semana'});
+  }
+
+  // Render
+  if (Object.values(shop).every(arr => arr.length === 0)) {
+    document.getElementById('shopList').innerHTML = `<p style="color:var(--text3);font-size:13px">Primero crea y completa el plan nutricional.</p>`;
+    return;
+  }
+
+  const CATS = [
+    {key:'proteinas', label:'🥩 Proteínas', note:'Rotación recomendada: pollo → carne → pescado → huevo → menestras'},
+    {key:'almidones', label:'🌾 Almidones / carbohidratos', note:''},
+    {key:'frutas',    label:'🍎 Frutas', note:'Rotar variedades para mayor diversidad nutricional'},
+    {key:'verduras',  label:'🥦 Verduras', note:''},
+    {key:'grasas',    label:'🫒 Grasas saludables', note:''},
+    {key:'lacteos',   label:'🥛 Lácteos', note:''},
+    {key:'otros',     label:'🫘 Otros', note:''},
+  ];
+
+  document.getElementById('shopList').innerHTML = `
+    <div style="margin-bottom:16px;padding:12px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);font-size:13px">
+      <strong>Lista para ${semanas} semana${semanas>1?'s':''}</strong> · ${dias} días · basada en plan actual
+    </div>
+    ` + CATS.filter(cat => shop[cat.key]?.length > 0).map(cat => `
+    <div class="shop-cat">
+      <div class="shop-cat-title">${cat.label}</div>
+      ${cat.note ? `<div style="font-size:11px;color:var(--text3);margin-bottom:8px;font-style:italic">${cat.note}</div>` : ''}
+      ${shop[cat.key].map(item => `
+        <div class="shop-item">
+          <span style="font-size:16px">${item.icon}</span>
+          <span style="flex:1">${item.name}</span>
+          <span class="shop-qty">${item.qty}</span>
+          ${item.note ? `<span class="shop-note">${item.note}</span>` : ''}
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+renderPliegues();
+renderOpts();
+recalcM();
+renderPalettes();
+applyPalette(0);
+</script>
+</body>
+</html>

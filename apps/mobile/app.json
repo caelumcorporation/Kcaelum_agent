@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Plataforma Nutri",
+    "slug": "plataforma-nutri",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "plataformanutri",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#10b981"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "pe.plataformanutri.app"
+    },
+    "android": {
+      "package": "pe.plataformanutri.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#10b981"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
