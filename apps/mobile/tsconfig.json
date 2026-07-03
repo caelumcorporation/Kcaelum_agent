@@ -1,0 +1,15 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "paths": {
+      "@/*": ["./*"],
+      "@plataforma-nutri/types": ["../../packages/types/src"],
+      "@plataforma-nutri/agents": ["../../packages/agents/src"],
+      "@plataforma-nutri/integrations-daily-coach": ["../../packages/integrations/daily-coach/src"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
+}

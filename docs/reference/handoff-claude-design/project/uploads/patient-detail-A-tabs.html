@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ficha paciente — Opción A · Tabs horizontales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5EFE4;
+  --bg-elevated: #FFFFFF;
+  --bg-soft: #FBF7EC;
+  --fg: #1A1714;
+  --fg-muted: #5C503F;
+  --fg-faint: #9A8F76;
+  --border: #E5DECE;
+  --border-strong: #D8CFB8;
+  --accent: #1F4E3D;
+  --accent-bright: #2A6B53;
+  --accent-glow: rgba(31, 78, 61, 0.10);
+  --radius: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter Tight', sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 32px 56px 64px;
+  min-height: 100vh;
+}
+.display, h1, h2 { font-family: 'Big Shoulders Display', sans-serif; letter-spacing: -0.02em; line-height: 1; font-weight: 800; }
+.mono { font-family: 'Geist Mono', monospace; }
+.ui, button { font-family: 'Geist', sans-serif; }
+
+/* Header */
+.breadcrumb {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg-faint); margin-bottom: 24px;
+}
+.header { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: end; }
+.name { font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 64px; line-height: 0.92; letter-spacing: -0.025em; }
+.contact { font-family: 'Geist Mono', monospace; font-size: 12px; color: var(--fg-muted); margin-top: 10px; letter-spacing: 0.02em; }
+.actions { display: flex; gap: 8px; align-items: center; }
+.btn { font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 500; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; }
+.btn:hover { background: var(--bg-soft); }
+.btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
+.btn-primary:hover { background: var(--accent-bright); }
+.btn-icon { padding: 10px 12px; }
+
+/* Tabs */
+.tabs { display: flex; gap: 4px; margin-top: 40px; border-bottom: 1px solid var(--border-strong); }
+.tab { font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 500; padding: 14px 20px; color: var(--fg-muted); border-bottom: 2px solid transparent; cursor: pointer; margin-bottom: -1px; }
+.tab:hover { color: var(--fg); }
+.tab.active { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
+.tab-count { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--fg-faint); margin-left: 6px; padding: 2px 6px; background: var(--bg-soft); border-radius: 4px; }
+
+/* Content */
+.content { padding: 40px 0 0; }
+
+.grid { display: grid; gap: 16px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: 1.6fr 1fr; }
+
+.card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; }
+.card-label { font-family: 'Geist Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--fg-faint); margin-bottom: 14px; }
+.card-value { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 36px; line-height: 1; letter-spacing: -0.02em; }
+.card-unit { font-family: 'Geist Mono', monospace; font-size: 13px; color: var(--fg-muted); margin-left: 6px; font-weight: 400; letter-spacing: 0; }
+.card-meta { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--fg-faint); margin-top: 10px; letter-spacing: 0.02em; }
+
+.callout { background: var(--accent); color: white; padding: 32px 40px; border-radius: 14px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; margin: 24px 0; }
+.callout-eyebrow { font-family: 'Geist Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; opacity: 0.65; margin-bottom: 12px; }
+.callout-title { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.02em; }
+.callout-meta { font-family: 'Geist Mono', monospace; font-size: 12px; opacity: 0.75; margin-top: 12px; letter-spacing: 0.02em; }
+.callout-btn { background: var(--bg); color: var(--accent); padding: 14px 22px; font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 600; border: none; border-radius: 8px; cursor: pointer; }
+
+.row-meta { display: flex; gap: 32px; align-items: baseline; flex-wrap: wrap; }
+.row-meta .card-value { font-size: 28px; }
+
+.empty-state { font-family: 'Geist', sans-serif; font-size: 13px; color: var(--fg-faint); }
+
+.annotation {
+  position: fixed; right: 24px; bottom: 24px;
+  background: var(--fg); color: var(--bg);
+  padding: 18px 20px; border-radius: 10px;
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  max-width: 280px; line-height: 1.55; z-index: 10;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.annotation strong { font-family: 'Geist', sans-serif; font-size: 12px; display: block; margin-bottom: 8px; color: #7BC4A6; letter-spacing: 0.05em; text-transform: uppercase; }
+.annotation .pros { color: #B7E7CE; margin-top: 8px; display: block; }
+.annotation .cons { color: #F0BFA8; margin-top: 4px; display: block; }
+</style>
+</head>
+<body>
+  <div class="annotation">
+    <strong>Opción A · Tabs</strong>
+    7 tabs horizontales, contenido del tab activo abajo. Solo una sección visible a la vez.
+    <span class="pros">+ Limpio, escalable, navegación clara</span>
+    <span class="cons">− Más clicks para ver "todo" el paciente</span>
+  </div>
+
+  <div class="breadcrumb">← Pacientes / Bruno Chavez</div>
+
+  <div class="header">
+    <div>
+      <h1 class="name">Bruno Chavez</h1>
+      <div class="contact">+51 954 092 424 · bruno.chavez.nut@gmail.com</div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-icon" title="Editar">✏</button>
+      <button class="btn">Enviar mensaje</button>
+      <button class="btn">⋯</button>
+      <button class="btn btn-primary">✦ Generar plan con IA</button>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <div class="tab active">Resumen</div>
+    <div class="tab">Ficha clínica</div>
+    <div class="tab">Planes <span class="tab-count">1</span></div>
+    <div class="tab">Mediciones <span class="tab-count">1</span></div>
+    <div class="tab">Adherencia</div>
+    <div class="tab">Indicaciones</div>
+    <div class="tab">Notas</div>
+  </nav>
+
+  <main class="content">
+    <div class="grid grid-3" style="margin-bottom: 16px;">
+      <div class="card">
+        <div class="card-label">Objetivo</div>
+        <div class="card-value" style="font-size: 26px;">Bajar de peso</div>
+        <div class="card-meta">desde el 12 may. 2026</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Peso · estado</div>
+        <div class="card-value">72.5<span class="card-unit">kg</span></div>
+        <div class="card-meta">peso inicial · sin medición nueva</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Altura · IMC</div>
+        <div class="card-value">174<span class="card-unit">cm · 23.9</span></div>
+        <div class="card-meta">normopeso</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div>
+        <div class="callout-eyebrow">Plan vigente</div>
+        <div class="callout-title">Bajada controlada · 1850 kcal</div>
+        <div class="callout-meta">desde 14 may. 2026 · 38 días activo · 5 comidas</div>
+      </div>
+      <button class="callout-btn">Ver plan →</button>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-label">Última medición · 25 may. 2026</div>
+        <div class="row-meta" style="margin-top: 4px;">
+          <div><div class="card-value">88<span class="card-unit">cm cintura</span></div></div>
+          <div><div class="card-value" style="color: var(--fg-faint);">—<span class="card-unit">% grasa</span></div></div>
+          <div><div class="card-value" style="color: var(--fg-faint);">—<span class="card-unit">kg</span></div></div>
+        </div>
+        <div class="card-meta">solo cintura registrada · pendiente bioimpedancia</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Próxima cita</div>
+        <div class="card-value" style="font-size: 24px;">Vie 27 jun · 10:00</div>
+        <div class="card-meta">control mensual · presencial</div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

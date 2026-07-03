@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter+Tight:wght@300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+</helmet>
+<div style="width:max-content;min-width:100%;min-height:100vh;box-sizing:border-box;padding:48px 56px 80px;background:#C7BCA1;font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+    <a href="00-indice.dc.html" style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5C503F;text-decoration:none;">← Índice</a>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5C503F;">Sistema v8 · locked</span>
+  </div>
+  <div style="display:flex;align-items:flex-end;gap:18px;margin-bottom:48px;">
+    <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:72px;line-height:.8;color:#1F4E3D;">G</span>
+    <div style="padding-bottom:6px;">
+      <div style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:34px;line-height:.9;text-transform:uppercase;color:#1A1714;letter-spacing:-.02em;">Plan builder ampliado</div>
+      <div style="font-family:'Geist Mono',monospace;font-size:12px;color:#5C503F;margin-top:6px;">Plantillas · usar template · versionado · lista de compras · validación clínica</div>
+    </div>
+  </div>
+
+  <!-- ░░░ 27 · Lista de plantillas ░░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1A1714;font-weight:500;">27 · Lista de plantillas de plan</span>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;color:#9A8F76;">/dashboard/templates</span>
+    <span style="height:1px;flex:1;background:#A89E84;"></span>
+  </div>
+  <div style="display:flex;gap:40px;align-items:flex-start;margin-bottom:72px;">
+
+    <!-- 27 con data -->
+    <div style="flex:none;width:1080px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">27 · Plantillas · <span style="color:#1F4E3D;">grid con data</span></div>
+      <div style="background:#F5EFE4;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;border:1px solid #B8AE93;padding:30px 34px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;"><div style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:44px;line-height:.9;letter-spacing:-.025em;text-transform:uppercase;">Plantillas</div><button style="background:#1F4E3D;color:#fff;border:none;border-radius:8px;padding:11px 18px;font-family:'Geist';font-size:13px;font-weight:600;cursor:pointer;">+ Nueva plantilla</button></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+          <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:22px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;"><span style="font-family:'Geist Mono';font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;background:#FBF7EC;border:1px solid #E5DECE;color:#5C503F;padding:3px 8px;border-radius:5px;">Intercambios</span><span style="font-family:'Geist Mono';font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#1F4E3D;background:rgba(31,78,61,.1);padding:3px 8px;border-radius:100px;">Público</span></div>
+            <div style="font-family:'Inter Tight';font-weight:600;font-size:18px;letter-spacing:-.01em;margin-bottom:6px;">Bajada controlada</div>
+            <div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;margin-bottom:16px;">1850 kcal · 5 comidas</div>
+            <div style="display:flex;gap:6px;"><span style="flex:1;background:#FBF7EC;border-radius:6px;padding:7px;text-align:center;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:15px;">185</span><span style="font-family:'Geist Mono';font-size:8px;display:block;text-transform:uppercase;color:#9A8F76;">Carbo</span></span><span style="flex:1;background:#FBF7EC;border-radius:6px;padding:7px;text-align:center;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:15px;">130</span><span style="font-family:'Geist Mono';font-size:8px;display:block;text-transform:uppercase;color:#9A8F76;">Prot</span></span><span style="flex:1;background:#FBF7EC;border-radius:6px;padding:7px;text-align:center;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:15px;">68</span><span style="font-family:'Geist Mono';font-size:8px;display:block;text-transform:uppercase;color:#9A8F76;">Grasa</span></span></div>
+          </div>
+          <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:22px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;"><span style="font-family:'Geist Mono';font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;background:#FBF7EC;border:1px solid #E5DECE;color:#5C503F;padding:3px 8px;border-radius:5px;">Carb cycling</span><span style="font-family:'Geist Mono';font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#9A8F76;background:#FBF7EC;border:1px solid #E5DECE;padding:3px 8px;border-radius:100px;">Privado</span></div>
+            <div style="font-family:'Inter Tight';font-weight:600;font-size:18px;letter-spacing:-.01em;margin-bottom:6px;">Recomp deportista</div>
+            <div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;margin-bottom:16px;">2700 kcal · 6 comidas</div>
+            <div style="display:flex;gap:6px;"><span style="flex:1;background:#FBF7EC;border-radius:6px;padding:7px;text-align:center;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:15px;">270</span><span style="font-family:'Geist Mono';font-size:8px;display:block;text-transform:uppercase;color:#9A8F76;">Carbo</span></span><span style="flex:1;background:#FBF7EC;border-radius:6px;padding:7px;text-align:center;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:15px;">155</span><span style="font-family:'Geist Mono';font-size:8px;display:block;text-transform:uppercase;color:#9A8F76;">Prot</span></span><span style="flex:1;background:#FBF7EC;border-radius:6px;padding:7px;text-align:center;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:15px;">75</span><span style="font-family:'Geist Mono';font-size:8px;display:block;text-transform:uppercase;color:#9A8F76;">Grasa</span></span></div>
+          </div>
+          <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:22px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;"><span style="font-family:'Geist Mono';font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;background:#FBF7EC;border:1px solid #E5DECE;color:#5C503F;padding:3px 8px;border-radius:5px;">Menú semanal</span><span style="font-family:'Geist Mono';font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#1F4E3D;background:rgba(31,78,61,.1);padding:3px 8px;border-radius:100px;">Público</span></div>
+            <div style="font-family:'Inter Tight';font-weight:600;font-size:18px;letter-spacing:-.01em;margin-bottom:6px;">Vegetariano base</div>
+            <div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;margin-bottom:16px;">1650 kcal · 4 comidas</div>
+            <div style="display:flex;gap:6px;"><span style="flex:1;background:#FBF7EC;border-radius:6px;padding:7px;text-align:center;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:15px;">200</span><span style="font-family:'Geist Mono';font-size:8px;display:block;text-transform:uppercase;color:#9A8F76;">Carbo</span></span><span style="flex:1;background:#FBF7EC;border-radius:6px;padding:7px;text-align:center;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:15px;">95</span><span style="font-family:'Geist Mono';font-size:8px;display:block;text-transform:uppercase;color:#9A8F76;">Prot</span></span><span style="flex:1;background:#FBF7EC;border-radius:6px;padding:7px;text-align:center;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:15px;">55</span><span style="font-family:'Geist Mono';font-size:8px;display:block;text-transform:uppercase;color:#9A8F76;">Grasa</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 27 vacío -->
+    <div style="flex:none;width:540px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">27 · Plantillas · <span style="color:#9A8F76;">vacío</span></div>
+      <div style="background:#F5EFE4;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;border:1px solid #B8AE93;padding:30px 34px;height:412px;box-sizing:border-box;">
+        <div style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:.9;letter-spacing:-.025em;text-transform:uppercase;margin-bottom:22px;">Plantillas</div>
+        <div style="background:#fff;border:1px solid #E5DECE;border-radius:12px;padding:48px 24px;text-align:center;">
+          <div style="width:50px;height:50px;border-radius:50%;background:rgba(31,78,61,.1);display:grid;place-items:center;margin:0 auto 16px;font-size:20px;color:#1F4E3D;">▤</div>
+          <div style="font-family:'Inter Tight';font-weight:600;font-size:18px;color:#1A1714;margin-bottom:8px;">Crea tu primera plantilla</div>
+          <p style="font-family:'Geist';font-size:13.5px;color:#5C503F;line-height:1.5;margin:0 auto 22px;max-width:340px;">Guarda los planes que más usas como plantilla y reutilízalos en segundos con cada nuevo paciente.</p>
+          <button style="background:#1F4E3D;color:#fff;border:none;border-radius:8px;padding:10px 18px;font-family:'Geist';font-size:13px;font-weight:600;cursor:pointer;">+ Nueva plantilla</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░░ 28 · Usar template ░░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1A1714;font-weight:500;">28 · Modal · usar template</span>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;color:#9A8F76;">selector + preview de macros</span>
+    <span style="height:1px;flex:1;background:#A89E84;"></span>
+  </div>
+  <div style="display:flex;gap:40px;align-items:flex-start;margin-bottom:72px;">
+    <div style="flex:none;width:620px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">28 · Usar template · <span style="color:#1F4E3D;">selector</span></div>
+      <div style="height:540px;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;border:1px solid #B8AE93;position:relative;background:#F5EFE4;">
+        <div style="position:absolute;inset:0;background:rgba(26,23,20,.5);"></div>
+        <div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;">
+          <div style="background:#fff;border-radius:16px;width:100%;max-width:540px;box-shadow:0 24px 60px rgba(26,23,20,.3);overflow:hidden;">
+            <div style="padding:22px 28px 14px;border-bottom:1px solid #E5DECE;"><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#1F4E3D;margin-bottom:7px;">Nuevo plan · María Quispe</div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:24px;line-height:1;letter-spacing:-.02em;">Empieza desde una plantilla</div></div>
+            <div style="padding:18px 28px;display:flex;flex-direction:column;gap:10px;">
+              <div style="border:1.5px solid #1F4E3D;background:rgba(31,78,61,.05);border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-family:'Inter Tight';font-weight:600;font-size:15px;">Bajada controlada</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;margin-top:3px;">Intercambios · 1850 kcal · 5 comidas</div></div><div style="display:flex;gap:5px;"><span style="font-family:'Geist Mono';font-size:9px;background:#FBF7EC;border:1px solid #E5DECE;padding:3px 7px;border-radius:5px;color:#5C503F;">C 185</span><span style="font-family:'Geist Mono';font-size:9px;background:#FBF7EC;border:1px solid #E5DECE;padding:3px 7px;border-radius:5px;color:#5C503F;">P 130</span><span style="font-family:'Geist Mono';font-size:9px;background:#FBF7EC;border:1px solid #E5DECE;padding:3px 7px;border-radius:5px;color:#5C503F;">G 68</span></div></div>
+              <div style="border:1px solid #E5DECE;border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-family:'Inter Tight';font-weight:600;font-size:15px;color:#5C503F;">Vegetariano base</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;margin-top:3px;">Menú semanal · 1650 kcal · 4 comidas</div></div><div style="display:flex;gap:5px;"><span style="font-family:'Geist Mono';font-size:9px;background:#FBF7EC;border:1px solid #E5DECE;padding:3px 7px;border-radius:5px;color:#5C503F;">C 200</span><span style="font-family:'Geist Mono';font-size:9px;background:#FBF7EC;border:1px solid #E5DECE;padding:3px 7px;border-radius:5px;color:#5C503F;">P 95</span></div></div>
+              <div style="border:1px dashed #D8CFB8;border-radius:10px;padding:14px 16px;font-family:'Geist';font-size:13.5px;color:#5C503F;text-align:center;">+ Empezar plan en blanco</div>
+            </div>
+            <div style="padding:14px 28px;border-top:1px solid #E5DECE;background:#FBF7EC;display:flex;justify-content:flex-end;gap:10px;"><button style="font-family:'Geist';font-size:13px;font-weight:500;padding:11px 16px;border-radius:8px;border:1px solid #D8CFB8;background:#fff;color:#1A1714;cursor:pointer;">Cancelar</button><button style="font-family:'Geist';font-size:13px;font-weight:600;padding:11px 18px;border-radius:8px;border:1px solid #1F4E3D;background:#1F4E3D;color:#fff;cursor:pointer;">Usar plantilla →</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 31 validación clínica -->
+    <div style="flex:none;width:760px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">31 · Plan builder · <span style="color:#A6772A;">validación clínica suave</span></div>
+      <div style="background:#F5EFE4;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;border:1px solid #B8AE93;padding:28px 32px;">
+        <div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;margin-bottom:14px;">← Planes / Bruno Chávez / Editor</div>
+        <div style="font-family:'Big Shoulders Display';font-weight:800;font-size:28px;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:6px;">Objetivos del plan</div>
+        <p style="font-family:'Inter Tight';font-size:13.5px;color:#5C503F;margin:0 0 20px;">Las alertas no bloquean — solo señalan lo que conviene revisar.</p>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
+          <div style="background:#fff;border:1px solid #E5DECE;border-radius:12px;padding:16px 18px;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;">Calorías</span></div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:30px;margin-top:6px;">1 420 <span style="font-family:'Geist Mono';font-size:12px;color:#9A8F76;font-weight:400;">kcal</span></div><div style="margin-top:10px;background:rgba(212,184,114,.16);border:1px solid #D4B872;border-radius:7px;padding:7px 10px;font-family:'Geist';font-size:11.5px;color:#6B4D0F;display:flex;gap:7px;align-items:flex-start;"><span>⚠</span><span>Revisar: por debajo de su GEB (1 742 kcal). Riesgo de déficit excesivo.</span></div></div>
+          <div style="background:#fff;border:1px solid #E5DECE;border-radius:12px;padding:16px 18px;"><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;">Proteína</div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:30px;margin-top:6px;">95 <span style="font-family:'Geist Mono';font-size:12px;color:#9A8F76;font-weight:400;">g · 1.2 g/kg</span></div><div style="margin-top:10px;background:rgba(31,78,61,.08);border:1px solid rgba(31,78,61,.2);border-radius:7px;padding:7px 10px;font-family:'Geist';font-size:11.5px;color:#1F4E3D;display:flex;gap:7px;align-items:center;"><span>✓</span><span>En rango para su objetivo.</span></div></div>
+          <div style="background:#fff;border:1px solid #E5DECE;border-radius:12px;padding:16px 18px;"><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;">Grasa</div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:30px;margin-top:6px;">38 <span style="font-family:'Geist Mono';font-size:12px;color:#9A8F76;font-weight:400;">g · 24%</span></div><div style="margin-top:10px;background:rgba(212,184,114,.16);border:1px solid #D4B872;border-radius:7px;padding:7px 10px;font-family:'Geist';font-size:11.5px;color:#6B4D0F;display:flex;gap:7px;align-items:flex-start;"><span>⚠</span><span>Revisar: por debajo del 25% mínimo recomendado.</span></div></div>
+          <div style="background:#fff;border:1px solid #E5DECE;border-radius:12px;padding:16px 18px;"><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;">Fibra</div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:30px;margin-top:6px;">28 <span style="font-family:'Geist Mono';font-size:12px;color:#9A8F76;font-weight:400;">g</span></div><div style="margin-top:10px;background:rgba(31,78,61,.08);border:1px solid rgba(31,78,61,.2);border-radius:7px;padding:7px 10px;font-family:'Geist';font-size:11.5px;color:#1F4E3D;display:flex;gap:7px;align-items:center;"><span>✓</span><span>Adecuada.</span></div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;"><span style="font-family:'Geist Mono';font-size:11px;color:#A6772A;">⚠ 2 puntos por revisar · no impiden guardar</span><button style="background:#1F4E3D;color:#fff;border:none;border-radius:8px;padding:11px 18px;font-family:'Geist';font-size:13px;font-weight:600;cursor:pointer;">Guardar plan igual</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░░ 29 · Versionado ░░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1A1714;font-weight:500;">29 · Versionado de planes</span>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;color:#9A8F76;">timeline horizontal · macros comparados</span>
+    <span style="height:1px;flex:1;background:#A89E84;"></span>
+  </div>
+  <div style="display:flex;gap:40px;align-items:flex-start;margin-bottom:72px;">
+    <div style="flex:none;width:1080px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">29 · Versionado · <span style="color:#1F4E3D;">comparación de versiones</span></div>
+      <div style="background:#F5EFE4;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;border:1px solid #B8AE93;padding:30px 34px;">
+        <div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;margin-bottom:10px;">← Planes / Bruno Chávez / Historial</div>
+        <div style="font-family:'Big Shoulders Display';font-weight:900;font-size:40px;text-transform:uppercase;letter-spacing:-.025em;margin-bottom:24px;">Versiones del plan</div>
+        <div style="display:flex;gap:0;align-items:stretch;">
+          <!-- v1 -->
+          <div style="flex:1;position:relative;padding-right:18px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;"><span style="width:12px;height:12px;border-radius:50%;background:#9A8F76;"></span><span style="flex:1;height:2px;background:#D8CFB8;"></span></div>
+            <div style="background:#fff;border:1px solid #E5DECE;border-radius:12px;padding:18px 20px;opacity:.82;"><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;">v1 · 12 abr</div><div style="font-family:'Inter Tight';font-weight:600;font-size:16px;margin:6px 0 12px;">Inicio</div><div style="font-family:'Geist Mono';font-size:12px;line-height:2;color:#5C503F;">2100 kcal<br>C 230 · P 120 · G 70</div></div>
+          </div>
+          <!-- v2 -->
+          <div style="flex:1;position:relative;padding:0 18px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;"><span style="flex:1;height:2px;background:#D8CFB8;"></span><span style="width:12px;height:12px;border-radius:50%;background:#9A8F76;"></span><span style="flex:1;height:2px;background:#D8CFB8;"></span></div>
+            <div style="background:#fff;border:1px solid #E5DECE;border-radius:12px;padding:18px 20px;opacity:.82;"><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;">v2 · 03 may</div><div style="font-family:'Inter Tight';font-weight:600;font-size:16px;margin:6px 0 12px;">Ajuste déficit</div><div style="font-family:'Geist Mono';font-size:12px;line-height:2;color:#5C503F;">1950 kcal <span style="color:#A6772A;">↓150</span><br>C 200 · P 125 · G 68</div></div>
+          </div>
+          <!-- v3 actual -->
+          <div style="flex:1;position:relative;padding-left:18px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;"><span style="flex:1;height:2px;background:#1F4E3D;"></span><span style="width:14px;height:14px;border-radius:50%;background:#1F4E3D;border:3px solid rgba(31,78,61,.2);"></span></div>
+            <div style="background:#fff;border:1.5px solid #1F4E3D;border-radius:12px;padding:18px 20px;"><div style="display:flex;justify-content:space-between;"><span style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#1F4E3D;">v3 · 25 may</span><span style="font-family:'Geist Mono';font-size:9px;text-transform:uppercase;background:rgba(31,78,61,.1);color:#1F4E3D;padding:2px 7px;border-radius:100px;">Vigente</span></div><div style="font-family:'Inter Tight';font-weight:600;font-size:16px;margin:6px 0 12px;">Bajada controlada</div><div style="font-family:'Geist Mono';font-size:12px;line-height:2;color:#5C503F;">1850 kcal <span style="color:#A6772A;">↓100</span><br>C 185 · P 130 <span style="color:#1F4E3D;">↑5</span> · G 68</div></div>
+          </div>
+        </div>
+        <div style="margin-top:20px;display:flex;gap:10px;"><button style="background:#fff;border:1px solid #D8CFB8;border-radius:8px;padding:9px 15px;font-family:'Geist';font-size:12.5px;font-weight:500;color:#1A1714;cursor:pointer;">Comparar v2 ↔ v3</button><button style="background:#fff;border:1px solid #D8CFB8;border-radius:8px;padding:9px 15px;font-family:'Geist';font-size:12.5px;font-weight:500;color:#1A1714;cursor:pointer;">Restaurar v2</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░░ 30 · Lista de compras agregada ░░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1A1714;font-weight:500;">30 · Lista de compras agregada</span>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;color:#9A8F76;">print-friendly · sumada por categoría</span>
+    <span style="height:1px;flex:1;background:#A89E84;"></span>
+  </div>
+  <div style="display:flex;gap:40px;align-items:flex-start;margin-bottom:24px;">
+    <div style="flex:none;width:720px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">30 · Lista de compras · <span style="color:#1F4E3D;">formato imprimible</span></div>
+      <div style="background:#C7BCA1;border-radius:3px;padding:0;">
+        <div style="background:#fff;box-shadow:0 2px 10px rgba(26,23,20,.2);padding:36px 40px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1F4E3D;padding-bottom:14px;margin-bottom:22px;">
+            <div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:26px;text-transform:uppercase;letter-spacing:-.02em;">Lista de compras</div><div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;margin-top:4px;">Bruno Chávez · plan semanal · 25 may – 31 may</div></div>
+            <div style="font-family:'Big Shoulders Display';font-weight:800;font-size:18px;text-transform:uppercase;">Kcaelum</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;">
+            <div>
+              <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#1F4E3D;border-bottom:1px solid #E5DECE;padding-bottom:6px;margin-bottom:10px;">Verduras y frutas</div>
+              <div style="font-family:'Geist';font-size:13px;color:#1A1714;line-height:2.05;"><div style="display:flex;justify-content:space-between;"><span>☐ Palta</span><span style="font-family:'Geist Mono';color:#5C503F;">7 und</span></div><div style="display:flex;justify-content:space-between;"><span>☐ Plátano</span><span style="font-family:'Geist Mono';color:#5C503F;">10 und</span></div><div style="display:flex;justify-content:space-between;"><span>☐ Tomate</span><span style="font-family:'Geist Mono';color:#5C503F;">1.5 kg</span></div><div style="display:flex;justify-content:space-between;"><span>☐ Espinaca</span><span style="font-family:'Geist Mono';color:#5C503F;">2 atados</span></div></div>
+            </div>
+            <div>
+              <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#1F4E3D;border-bottom:1px solid #E5DECE;padding-bottom:6px;margin-bottom:10px;">Proteínas</div>
+              <div style="font-family:'Geist';font-size:13px;color:#1A1714;line-height:2.05;"><div style="display:flex;justify-content:space-between;"><span>☐ Pechuga de pollo</span><span style="font-family:'Geist Mono';color:#5C503F;">1.4 kg</span></div><div style="display:flex;justify-content:space-between;"><span>☐ Huevos</span><span style="font-family:'Geist Mono';color:#5C503F;">24 und</span></div><div style="display:flex;justify-content:space-between;"><span>☐ Lomo de res</span><span style="font-family:'Geist Mono';color:#5C503F;">600 g</span></div></div>
+            </div>
+            <div>
+              <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#1F4E3D;border-bottom:1px solid #E5DECE;padding-bottom:6px;margin-bottom:10px;">Carbohidratos</div>
+              <div style="font-family:'Geist';font-size:13px;color:#1A1714;line-height:2.05;"><div style="display:flex;justify-content:space-between;"><span>☐ Quinua</span><span style="font-family:'Geist Mono';color:#5C503F;">500 g</span></div><div style="display:flex;justify-content:space-between;"><span>☐ Arroz integral</span><span style="font-family:'Geist Mono';color:#5C503F;">1 kg</span></div><div style="display:flex;justify-content:space-between;"><span>☐ Avena</span><span style="font-family:'Geist Mono';color:#5C503F;">400 g</span></div><div style="display:flex;justify-content:space-between;"><span>☐ Camote</span><span style="font-family:'Geist Mono';color:#5C503F;">1.2 kg</span></div></div>
+            </div>
+            <div>
+              <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#1F4E3D;border-bottom:1px solid #E5DECE;padding-bottom:6px;margin-bottom:10px;">Abarrotes</div>
+              <div style="font-family:'Geist';font-size:13px;color:#1A1714;line-height:2.05;"><div style="display:flex;justify-content:space-between;"><span>☐ Aceite de oliva</span><span style="font-family:'Geist Mono';color:#5C503F;">250 ml</span></div><div style="display:flex;justify-content:space-between;"><span>☐ Maní tostado</span><span style="font-family:'Geist Mono';color:#5C503F;">200 g</span></div><div style="display:flex;justify-content:space-between;"><span>☐ Leche evaporada</span><span style="font-family:'Geist Mono';color:#5C503F;">2 tarros</span></div></div>
+            </div>
+          </div>
+          <div style="margin-top:26px;border-top:1px solid #E5DECE;padding-top:12px;font-family:'Geist Mono';font-size:10px;color:#9A8F76;display:flex;justify-content:space-between;"><span>17 ítems · sumados de 5 comidas × 7 días</span><span>kcaelum.com</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

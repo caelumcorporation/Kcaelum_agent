@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Modal · Iniciar consulta v2 (4 tipos)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5EFE4;
+  --bg-elevated: #FFFFFF;
+  --bg-soft: #FBF7EC;
+  --fg: #1A1714;
+  --fg-muted: #5C503F;
+  --fg-faint: #9A8F76;
+  --border: #E5DECE;
+  --border-strong: #D8CFB8;
+  --accent: #1F4E3D;
+  --accent-bright: #2A6B53;
+  --accent-glow: rgba(31, 78, 61, 0.10);
+  --warn: #D4B872;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter Tight', sans-serif;
+  background: var(--bg); color: var(--fg);
+  min-height: 100vh; padding: 0;
+  position: relative; overflow: hidden;
+}
+.display, h1, h2 { font-family: 'Big Shoulders Display', sans-serif; letter-spacing: -0.02em; line-height: 1; font-weight: 800; }
+button { font-family: 'Geist', sans-serif; }
+
+.bg-blur {
+  position: absolute; inset: 0;
+  background: var(--bg); padding: 32px 56px;
+  filter: blur(2px); opacity: 0.5;
+  pointer-events: none;
+}
+.bg-blur .name { font-family: 'Big Shoulders Display'; font-weight: 900; font-size: 64px; line-height: 0.92; }
+
+.overlay {
+  position: absolute; inset: 0;
+  background: rgba(26, 23, 20, 0.45);
+  backdrop-filter: blur(8px);
+  display: grid; place-items: center;
+  padding: 24px; overflow-y: auto;
+}
+
+.modal {
+  background: var(--bg-elevated);
+  border-radius: 16px;
+  width: 100%; max-width: 620px;
+  box-shadow: 0 24px 60px rgba(26, 23, 20, 0.25);
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 28px 32px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-eyebrow {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.16em;
+  color: var(--accent); margin-bottom: 10px;
+}
+.modal-title {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800; font-size: 30px; line-height: 1;
+  letter-spacing: -0.02em;
+}
+.modal-sub {
+  font-family: 'Geist Mono', monospace; font-size: 12px;
+  color: var(--fg-muted); margin-top: 8px;
+}
+
+.modal-body { padding: 28px 32px; }
+
+.field-label {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--fg-faint); margin-bottom: 14px;
+}
+
+/* 4 type cards: 2x2 grid */
+.type-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-bottom: 24px;
+}
+.type-card {
+  background: var(--bg-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 18px;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: grid; grid-template-columns: auto 1fr; gap: 14px;
+  align-items: start;
+}
+.type-card:hover { border-color: var(--border-strong); }
+.type-card.active {
+  background: var(--accent-glow);
+  border-color: var(--accent);
+}
+.type-icon-box {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--bg-elevated); border: 1px solid var(--border-strong);
+  display: grid; place-items: center;
+  font-family: 'Geist Mono', monospace; font-size: 16px;
+  color: var(--fg-muted);
+}
+.type-card.active .type-icon-box {
+  background: var(--accent); color: white; border-color: var(--accent);
+}
+.type-name {
+  font-family: 'Geist', sans-serif; font-size: 14px;
+  font-weight: 600; color: var(--fg); margin-bottom: 4px;
+}
+.type-card.active .type-name { color: var(--accent); }
+.type-meta {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  color: var(--fg-faint); line-height: 1.45;
+}
+
+.type-badge {
+  display: inline-block;
+  font-family: 'Geist Mono', monospace; font-size: 9px;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  background: rgba(212, 184, 114, 0.2); color: #6B4D0F;
+  padding: 2px 6px; border-radius: 3px;
+  margin-top: 6px;
+  border: 1px solid var(--warn);
+}
+
+.context-form {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.input {
+  width: 100%;
+  font-family: 'Geist', sans-serif; font-size: 14px;
+  padding: 11px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  color: var(--fg);
+}
+.input-label {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg-faint); margin-bottom: 8px; display: block;
+}
+.input-help {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  color: var(--fg-muted); margin-top: 10px; line-height: 1.5;
+}
+.input-help.success { color: var(--accent); }
+
+.preset-pills { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.preset-pill {
+  font-family: 'Geist', sans-serif; font-size: 12px;
+  padding: 6px 12px; border-radius: 6px;
+  background: var(--bg-elevated); border: 1px solid var(--border-strong);
+  cursor: pointer; color: var(--fg-muted);
+}
+.preset-pill.on { background: var(--accent); color: white; border-color: var(--accent); font-weight: 500; }
+
+.modal-footer {
+  padding: 20px 32px;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 12px; justify-content: space-between;
+  align-items: center;
+  background: var(--bg-soft);
+}
+.footer-meta {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  color: var(--fg-faint);
+}
+.footer-actions { display: flex; gap: 10px; }
+.btn {
+  font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 500;
+  padding: 11px 18px; border-radius: 8px;
+  border: 1px solid var(--border-strong); background: var(--bg-elevated);
+  color: var(--fg); cursor: pointer;
+}
+.btn-primary {
+  background: var(--accent); color: white; border-color: var(--accent);
+  padding: 12px 22px; font-weight: 600;
+}
+
+.annotation {
+  position: fixed; right: 24px; bottom: 24px;
+  background: var(--fg); color: var(--bg);
+  padding: 18px 20px; border-radius: 10px;
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  max-width: 290px; line-height: 1.55; z-index: 20;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.annotation strong { font-family: 'Geist', sans-serif; font-size: 12px; display: block; margin-bottom: 8px; color: #7BC4A6; letter-spacing: 0.05em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="annotation">
+    <strong>F-v2 · 4 tipos de consulta</strong>
+    Se suma "Por cuestionario" (asincrónica). Aquí está seleccionada para que veas su form contextual.
+  </div>
+
+  <div class="bg-blur">
+    <div class="name">Bruno Chavez</div>
+  </div>
+
+  <div class="overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-eyebrow">Iniciar consulta</div>
+        <div class="modal-title">Consulta con Bruno Chavez</div>
+        <div class="modal-sub">Sin cita agendada · iniciar ad-hoc</div>
+      </div>
+
+      <div class="modal-body">
+        <div class="field-label">Tipo de consulta</div>
+        <div class="type-grid">
+          <div class="type-card">
+            <div class="type-icon-box">⊡</div>
+            <div>
+              <div class="type-name">Virtual</div>
+              <div class="type-meta">videollamada con Meet, Zoom o tu app vinculada</div>
+            </div>
+          </div>
+          <div class="type-card">
+            <div class="type-icon-box">▤</div>
+            <div>
+              <div class="type-name">Presencial</div>
+              <div class="type-meta">en tu sede · escoge cuál si tienes varias</div>
+            </div>
+          </div>
+          <div class="type-card">
+            <div class="type-icon-box">⌂</div>
+            <div>
+              <div class="type-name">A domicilio</div>
+              <div class="type-meta">visita al domicilio del paciente</div>
+            </div>
+          </div>
+          <div class="type-card active">
+            <div class="type-icon-box">✎</div>
+            <div>
+              <div class="type-name">Por cuestionario</div>
+              <div class="type-meta">asincrónica · el paciente llena, tú armas plan después</div>
+              <span class="type-badge">Nuevo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="context-form">
+          <label class="input-label">Plantilla de cuestionario</label>
+          <div class="preset-pills">
+            <span class="preset-pill on">Anamnesis completa</span>
+            <span class="preset-pill">Seguimiento mensual</span>
+            <span class="preset-pill">Control rápido</span>
+            <span class="preset-pill">+ Crear plantilla</span>
+          </div>
+
+          <label class="input-label" style="margin-top: 16px;">Mensaje al paciente</label>
+          <textarea class="input" rows="3">Hola Bruno! Te dejo el link del cuestionario para que lo llenes con calma esta semana. Apenas lo termines me llega y te armo el plan actualizado. Saludos.</textarea>
+
+          <div class="input-help success">
+            ✓ Al confirmar: se genera el link único, se envía por WhatsApp y queda esperando.<br>
+            ✓ Cuando el paciente lo termine, recibirás notificación y pasarás directo al paso "Plan".
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="footer-meta">Estimado: ~12–15 min para el paciente</span>
+        <div class="footer-actions">
+          <button class="btn">Cancelar</button>
+          <button class="btn-primary">Enviar cuestionario →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

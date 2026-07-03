@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>KCAELUM · Antropometría Lote 3 (mockup v1)</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter+Tight:wght@300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F5EFE4;
+    --cream-soft:#FBF7EC;
+    --cream-white:#FFFFFF;
+    --ink:#1A1714;
+    --ink-muted:#5C503F;
+    --ink-faint:#9A8F76;
+    --border:#E5DECE;
+    --accent:#1F4E3D;
+    --accent-bright:#2A6B53;
+    --accent-glow:rgba(31,78,61,.22);
+    --warn:#B45309;
+    --ok:#1F4E3D;
+    --err:#B3261E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Geist',ui-sans-serif,system-ui;background:var(--cream);color:var(--ink);font-size:14px;line-height:1.5}
+  ::selection{background:var(--accent);color:#fff}
+  .mono{font-family:'Geist Mono',monospace}
+  .display{font-family:'Big Shoulders Display',sans-serif;letter-spacing:-0.02em}
+  .display-sans{font-family:'Inter Tight',sans-serif;letter-spacing:-0.02em}
+
+  .eyebrow{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+
+  /* layout */
+  .topbar{background:#fff;border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;justify-content:space-between}
+  .topbar .brand{display:flex;gap:10px;align-items:center}
+  .topbar .brand .logo{font-family:'Big Shoulders Display';font-weight:800;font-size:22px;color:var(--ink);letter-spacing:-.02em}
+  .topbar .brand .sub{font-family:'Geist Mono';font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.14em}
+  .topbar .actions{display:flex;gap:10px;align-items:center}
+  .topbar .actions .role{font-family:'Geist Mono';font-size:11px;color:var(--ink-muted)}
+
+  .layout{display:grid;grid-template-columns:300px 1fr;gap:24px;padding:24px 28px;max-width:1480px;margin:0 auto}
+  @media (max-width:1024px){.layout{grid-template-columns:1fr}}
+
+  /* sidebar paciente */
+  .pat-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px}
+  .pat-card .avatar{width:64px;height:64px;border-radius:18px;background:linear-gradient(150deg,#1F4E3D,#2A6B53);color:#fff;display:grid;place-items:center;font-family:'Big Shoulders Display';font-weight:800;font-size:24px;margin:0 auto;box-shadow:0 8px 20px -6px rgba(31,78,61,.5)}
+  .pat-card h2{font-family:'Inter Tight';font-weight:600;font-size:20px;margin-top:12px;text-align:center;letter-spacing:-.02em}
+  .pat-card .badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+  .pat-card .badge{display:inline-flex;gap:5px;align-items:center;font-family:'Geist Mono';font-size:10px;border:1px solid var(--border);background:var(--cream-soft);padding:3px 8px;border-radius:6px;color:var(--ink-muted)}
+  .pat-card .phone{font-family:'Geist Mono';font-size:11px;color:var(--ink-faint);text-align:center;margin-top:8px}
+
+  /* main */
+  .tabs{display:flex;gap:18px;border-bottom:1px solid var(--border);padding:0 4px;margin-bottom:18px;flex-wrap:wrap}
+  .tabs .tab{padding:10px 4px;font-size:14px;color:var(--ink-muted);cursor:pointer;position:relative}
+  .tabs .tab.active{color:var(--ink);font-weight:500}
+  .tabs .tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);border-radius:1px}
+
+  /* cards generic */
+  .card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:18px}
+  .card h3{font-family:'Inter Tight';font-weight:600;font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
+  .card .sub{font-size:13px;color:var(--ink-muted);margin-bottom:14px}
+
+  /* top KPIs antropo */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  @media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--cream-soft);border:1px solid var(--border);border-radius:12px;padding:14px}
+  .kpi .label{font-family:'Geist Mono';font-size:9.5px;letter-spacing:.14em;color:var(--ink-faint);text-transform:uppercase}
+  .kpi .value{font-family:'Big Shoulders Display';font-weight:800;font-size:28px;margin-top:6px;line-height:1;display:flex;align-items:baseline;gap:4px}
+  .kpi .value .u{font-family:'Geist Mono';font-size:10px;font-weight:500;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.1em}
+
+  /* tooltip helper (info icon) */
+  .info{display:inline-flex;width:14px;height:14px;border-radius:50%;background:var(--cream);border:1px solid var(--border);color:var(--ink-faint);font-size:9px;align-items:center;justify-content:center;cursor:help;margin-left:6px;font-family:'Geist Mono';font-weight:600;position:relative;vertical-align:middle}
+  .info:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .info .tip{
+    display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 10px);
+    width:340px;background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:14px;text-align:left;color:var(--ink);box-shadow:0 18px 48px -12px rgba(26,23,20,.2);
+    z-index:50;font-family:'Geist';font-size:12.5px;line-height:1.5;font-weight:400;letter-spacing:0
+  }
+  .info:hover .tip{display:block}
+  .info .tip h5{font-family:'Inter Tight';font-weight:600;font-size:14px;margin-bottom:6px;color:var(--ink)}
+  .info .tip .formula{font-family:'Geist Mono';font-size:11px;background:var(--cream-soft);border:1px solid var(--border);border-radius:6px;padding:8px;margin:8px 0;color:var(--ink-muted);white-space:nowrap;overflow-x:auto}
+  .info .tip .reqs{font-family:'Geist Mono';font-size:10.5px;color:var(--ink-muted);margin:6px 0}
+  .info .tip .ref{font-family:'Geist Mono';font-size:10px;color:var(--ink-faint);margin-top:8px;text-transform:uppercase;letter-spacing:.08em}
+  .info .tip .ranges{margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:11.5px}
+  .info .tip .ranges .row{display:flex;gap:8px;margin:3px 0}
+  .info .tip .ranges .sx{font-family:'Geist Mono';width:14px;color:var(--accent);font-weight:600}
+
+  /* formulas activas */
+  .formulas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:640px){.formulas{grid-template-columns:1fr}}
+  .formula-card{border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--cream-soft)}
+  .formula-card .eyebrow{margin-bottom:6px}
+  .formula-card h4{font-family:'Inter Tight';font-weight:600;font-size:16px;margin-bottom:4px}
+  .formula-card .desc{font-size:12.5px;color:var(--ink-muted);margin:6px 0 12px}
+  .formula-card .chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+  .formula-card .chip{font-family:'Geist Mono';font-size:9.5px;padding:3px 7px;border-radius:5px;background:#fff;border:1px solid var(--border);color:var(--ink-muted)}
+  .formula-card .change-btn{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--ink);cursor:pointer;transition:.15s}
+  .formula-card .change-btn:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+
+  /* table mediciones */
+  .table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px}
+  .table th{text-align:left;padding:12px 10px;font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;color:var(--ink-faint);text-transform:uppercase;font-weight:500;border-bottom:1px solid var(--border)}
+  .table td{padding:14px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  .table tr.expanded td{background:var(--cream-soft);border-bottom:none}
+  .table tr.expanded + tr.detail td{background:var(--cream-soft);padding:0 10px 18px}
+  .table .toggle{display:inline-flex;width:24px;height:24px;border-radius:6px;background:#fff;border:1px solid var(--border);align-items:center;justify-content:center;cursor:pointer;color:var(--ink-muted);transition:.15s}
+  .table .toggle:hover{border-color:var(--accent);color:var(--accent)}
+  .table tr.expanded .toggle{background:var(--accent);color:#fff;border-color:var(--accent);transform:rotate(180deg)}
+  .table .actions-cell{text-align:right}
+  .table .icon-btn{width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid var(--border);display:inline-grid;place-items:center;cursor:pointer;color:var(--ink-muted)}
+  .table .icon-btn:hover{border-color:var(--err);color:var(--err)}
+
+  /* detalle expandido */
+  .detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+  @media (max-width:1024px){.detail-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.detail-grid{grid-template-columns:1fr}}
+  .section-block{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px}
+  .section-block.derived{background:#FFFBEA;border-color:#F1E5BD}
+  .section-block h5{font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;color:var(--ink-faint);text-transform:uppercase;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+  .section-block.derived h5{color:#A37800}
+  .field{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:12.5px;gap:8px}
+  .field .label{color:var(--ink-muted)}
+  .field .value{font-family:'Geist Mono';font-weight:500;color:var(--ink);cursor:pointer;padding:2px 6px;border-radius:5px;border:1px solid transparent;transition:.12s}
+  .field .value:hover{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accent-glow)}
+  .field .value.readonly{cursor:not-allowed;color:var(--ink-muted)}
+  .field .value.readonly:hover{border-color:transparent;background:transparent;box-shadow:none}
+  .field .empty{color:var(--ink-faint);font-style:normal}
+
+  /* Comparativa */
+  .comparativa{width:100%;border-collapse:collapse;font-size:13.5px}
+  .comparativa th, .comparativa td{padding:11px 8px;border-bottom:1px solid var(--border);text-align:right}
+  .comparativa th:first-child, .comparativa td:first-child{text-align:left}
+  .comparativa th{font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;color:var(--ink-faint);text-transform:uppercase;font-weight:500}
+  .comparativa td .label-with-info{display:inline-flex;align-items:center}
+  .comparativa td.indicator{color:var(--ink-muted)}
+  .arrow-up{color:var(--err);font-weight:600;margin-right:4px}
+  .arrow-down{color:var(--ok);font-weight:600;margin-right:4px}
+
+  /* modal selector */
+  .modal-bg{position:fixed;inset:0;background:rgba(26,23,20,.5);display:none;align-items:flex-start;justify-content:center;z-index:100;padding:48px 24px;overflow-y:auto}
+  .modal-bg.open{display:flex}
+  .modal{background:#fff;border-radius:18px;max-width:920px;width:100%;padding:28px;border:1px solid var(--border)}
+  .modal-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:18px}
+  .modal-head h3{font-family:'Inter Tight';font-weight:600;font-size:22px;letter-spacing:-.02em}
+  .modal-head .x{cursor:pointer;width:32px;height:32px;border-radius:10px;border:1px solid var(--border);display:grid;place-items:center;background:var(--cream-soft);color:var(--ink-muted)}
+  .modal-head .x:hover{background:var(--err);color:#fff;border-color:var(--err)}
+  .formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:640px){.formula-grid{grid-template-columns:1fr}}
+  .fcard{border:1px solid var(--border);border-radius:14px;padding:16px;cursor:pointer;background:var(--cream-soft);position:relative;transition:.15s}
+  .fcard:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+  .fcard.active{background:#fff;border-color:var(--accent);border-width:2px}
+  .fcard.active::before{content:"✓";position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+  .fcard h4{font-family:'Inter Tight';font-weight:600;font-size:15px;margin-bottom:4px}
+  .fcard .author{font-family:'Geist Mono';font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+  .fcard .desc{font-size:12.5px;color:var(--ink-muted);margin:8px 0;line-height:1.55}
+  .fcard .chips{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 10px}
+  .fcard .chip{font-family:'Geist Mono';font-size:9.5px;padding:3px 7px;border-radius:5px;background:#fff;border:1px solid var(--border);color:var(--ink-muted)}
+  .fcard .req-status{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-family:'Geist Mono';font-size:10.5px;display:flex;align-items:center;gap:6px}
+  .fcard .req-status.ok{color:var(--ok)}
+  .fcard .req-status.warn{color:var(--warn)}
+  .fcard .best-for{font-family:'Geist Mono';font-size:10px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase;margin-top:6px}
+
+  /* utility */
+  .row-between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:13px;cursor:pointer;transition:.15s}
+  .btn:hover{background:var(--accent);border-color:var(--accent)}
+  .btn-outline{background:#fff;color:var(--ink);border:1px solid var(--border)}
+  .btn-outline:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);background:#fff;color:var(--accent)}
+
+  .notice{font-size:12.5px;color:var(--ink-faint);font-style:italic;margin-top:14px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div>
+      <div class="logo">KCAELUM <span style="color:var(--accent)">·</span> NUTRITION</div>
+      <div class="sub">PERFIL DEL PACIENTE</div>
+    </div>
+  </div>
+  <div class="actions">
+    <span class="role">PLAN STARTER · TRIAL</span>
+    <span class="role" style="color:var(--accent)">● Bruno Chávez</span>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- sidebar -->
+  <aside class="pat-card">
+    <div class="avatar">CM</div>
+    <h2>Catalina Martínez</h2>
+    <div class="badges">
+      <span class="badge">Bajar peso</span>
+      <span class="badge">F · 42a</span>
+    </div>
+    <div class="phone">+51 940 324 729</div>
+  </aside>
+
+  <!-- main -->
+  <main>
+
+    <div class="tabs">
+      <div class="tab">Resumen</div>
+      <div class="tab">Ficha clínica</div>
+      <div class="tab active">Antropometría <span class="mono" style="opacity:.5">5</span></div>
+      <div class="tab">Reportes</div>
+      <div class="tab">Adherencia</div>
+      <div class="tab">Planes</div>
+      <div class="tab">Chat</div>
+      <div class="tab">Notas</div>
+    </div>
+
+    <!-- HEADER ANTROPOMETRIA -->
+    <section class="card">
+      <div class="row-between">
+        <div>
+          <div class="eyebrow">ANTROPOMETRÍA · 24 jun. 2026</div>
+          <h3 style="margin-top:6px">Última medición: 58.0 kg <span style="font-family:'Geist Mono';font-size:12px;color:var(--ink-faint);font-weight:400">· hace 0 días</span></h3>
+        </div>
+        <button class="btn-outline btn">+ Tomar nueva medición</button>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="label">
+            IMC
+            <span class="info">i
+              <span class="tip">
+                <h5>Índice de Masa Corporal (IMC)</h5>
+                <div class="formula">IMC = peso(kg) / talla(m)²</div>
+                <div class="reqs"><strong>Usa:</strong> peso 58 kg · talla 165 cm</div>
+                <div>Indicador de relación peso-talla. NO diferencia masa grasa de magra, así que en deportistas musculados puede sobrestimar adiposidad. Útil como screening general.</div>
+                <div class="ranges">
+                  <div class="row"><span class="sx">F</span> &lt;18.5 bajo · 18.5–24.9 normal · 25–29.9 sobrepeso · ≥30 obesidad</div>
+                </div>
+                <div class="ref">OMS — clasificación universal</div>
+              </span>
+            </span>
+          </div>
+          <div class="value">21.3 <span class="u">kg/m²</span></div>
+        </div>
+        <div class="kpi">
+          <div class="label">CLASIFICACIÓN</div>
+          <div class="value" style="color:var(--ok);font-size:22px">Normal</div>
+        </div>
+        <div class="kpi">
+          <div class="label">TENDENCIA (30D)</div>
+          <div class="value" style="color:var(--ok);font-size:22px">▼ −1.2 <span class="u">kg</span></div>
+        </div>
+        <div class="kpi">
+          <div class="label">
+            % GRASA
+            <span class="info">i
+              <span class="tip">
+                <h5>% de grasa corporal</h5>
+                <div class="formula">Yuhasz · Σ6 pliegues × 0.1548 + 3.580 (M)</div>
+                <div class="reqs"><strong>Pliegues usados:</strong> tricipital, subescapular, suprailíaco, abdominal, muslo, pantorrilla</div>
+                <div>Estimación de adiposidad relativa a partir de la sumatoria de 6 pliegues. La fórmula activa puede cambiarse en el panel "Fórmulas activas" debajo.</div>
+                <div class="ref">Yuhasz 1974</div>
+              </span>
+            </span>
+          </div>
+          <div class="value">22.4 <span class="u">%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULAS ACTIVAS -->
+    <section class="card">
+      <div class="row-between">
+        <div>
+          <div class="eyebrow">FÓRMULAS ACTIVAS DEL PACIENTE</div>
+          <h3 style="margin-top:6px">Configurar cómo se calculan los derivados</h3>
+          <p class="sub">Estas fórmulas se aplican a TODAS las mediciones del paciente (pasadas y futuras).</p>
+        </div>
+      </div>
+      <div class="formulas">
+        <div class="formula-card">
+          <div class="eyebrow">% DE GRASA</div>
+          <h4>Yuhasz (Σ6 pliegues)</h4>
+          <div class="desc">Estima % grasa a partir de sumatoria de 6 pliegues. Buena precisión en deporte y población general.</div>
+          <div class="chips">
+            <span class="chip">tricipital</span><span class="chip">subescapular</span><span class="chip">suprailíaco</span><span class="chip">abdominal</span><span class="chip">muslo</span><span class="chip">pantorrilla</span>
+          </div>
+          <button class="change-btn" onclick="openModal('body_fat')">⇄ Cambiar fórmula (6 opciones)</button>
+        </div>
+
+        <div class="formula-card">
+          <div class="eyebrow">MASA MAGRA</div>
+          <h4>Boer 1984</h4>
+          <div class="desc">Fórmula clínica clásica para LBM. Solo requiere peso y talla. Útil cuando no hay pliegues.</div>
+          <div class="chips">
+            <span class="chip">peso</span><span class="chip">talla</span><span class="chip">sexo</span>
+          </div>
+          <button class="change-btn" onclick="openModal('lean_mass')">⇄ Cambiar fórmula (7 opciones)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLA MEDICIONES EXPANDIBLE -->
+    <section class="card">
+      <div class="row-between">
+        <div>
+          <div class="eyebrow">MEDICIONES — TODAS LAS TOMAS</div>
+          <h3 style="margin-top:6px">Click en la fila para ver el detalle completo</h3>
+        </div>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th style="width:32px"></th>
+            <th>Fecha</th>
+            <th>Peso</th>
+            <th>% Grasa</th>
+            <th>Cintura</th>
+            <th>Detalles</th>
+            <th>Origen</th>
+            <th style="text-align:right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="expanded" onclick="toggle(this)">
+            <td><span class="toggle">▼</span></td>
+            <td><strong>24 jun. 2026</strong></td>
+            <td>58.0 kg</td>
+            <td>22.4 %</td>
+            <td>73 cm</td>
+            <td>13 medidas</td>
+            <td><span class="mono" style="font-size:11px;color:var(--ink-muted)">Tú</span></td>
+            <td class="actions-cell"><span class="icon-btn" onclick="event.stopPropagation()">🗑</span></td>
+          </tr>
+          <tr class="detail">
+            <td colspan="8">
+              <div class="detail-grid">
+
+                <div class="section-block">
+                  <h5>📏 Antropometría básica</h5>
+                  <div class="field"><span class="label">Peso (kg)</span><span class="value">58.0</span></div>
+                  <div class="field"><span class="label">Talla (cm)</span><span class="value">165.0</span></div>
+                  <div class="field"><span class="label">IMC (calc)</span><span class="value readonly">21.3</span></div>
+                </div>
+
+                <div class="section-block">
+                  <h5>📐 Perímetros (cm)</h5>
+                  <div class="field"><span class="label">Cintura</span><span class="value">73.0</span></div>
+                  <div class="field"><span class="label">Cadera</span><span class="value">103.0</span></div>
+                  <div class="field"><span class="label">Brazo relajado</span><span class="value">26.5</span></div>
+                  <div class="field"><span class="label">Brazo contraído</span><span class="value">28.0</span></div>
+                  <div class="field"><span class="label">Pantorrilla</span><span class="value">33.0</span></div>
+                  <div class="field"><span class="label">Muslo</span><span class="value">52.0</span></div>
+                  <div class="field"><span class="label">Cuello</span><span class="value empty">—</span></div>
+                  <div class="field"><span class="label">Pecho</span><span class="value empty">—</span></div>
+                </div>
+
+                <div class="section-block">
+                  <h5>🤏 Pliegues cutáneos (mm) <span style="color:var(--accent);background:var(--cream);border:1px solid var(--accent);font-size:9px;padding:2px 5px;border-radius:4px;letter-spacing:0">9</span></h5>
+                  <div class="field"><span class="label">Tricipital</span><span class="value">14.0</span></div>
+                  <div class="field"><span class="label">Bicipital</span><span class="value">7.0</span></div>
+                  <div class="field"><span class="label">Subescapular</span><span class="value">11.0</span></div>
+                  <div class="field"><span class="label">Suprailíaco</span><span class="value">14.0</span></div>
+                  <div class="field"><span class="label">Abdominal</span><span class="value">9.0</span></div>
+                  <div class="field"><span class="label">Muslo</span><span class="value">23.0</span></div>
+                  <div class="field"><span class="label">Axilar medial</span><span class="value">8.5</span></div>
+                  <div class="field"><span class="label">Muslo medial</span><span class="value">12.0</span></div>
+                  <div class="field"><span class="label">Tórax</span><span class="value empty">—</span></div>
+                </div>
+
+                <div class="section-block">
+                  <h5>🦴 Diámetros óseos (cm)</h5>
+                  <div class="field"><span class="label">Húmero biep.</span><span class="value">6.0</span></div>
+                  <div class="field"><span class="label">Fémur biep.</span><span class="value">8.5</span></div>
+                  <div class="field"><span class="label">Muñeca</span><span class="value empty">—</span></div>
+                </div>
+
+                <div class="section-block derived" style="grid-column:span 2">
+                  <h5>🧬 Composición corporal · derivada (read-only)</h5>
+                  <div class="field"><span class="label">Masa grasa (kg)</span><span class="value readonly">13.0</span></div>
+                  <div class="field"><span class="label">Masa libre de grasa (kg)</span><span class="value readonly">45.0</span></div>
+                  <div class="field"><span class="label">Masa magra Boer (kg)</span><span class="value readonly">43.7</span></div>
+                  <div class="field"><span class="label">Masa residual ISAK (kg)</span><span class="value readonly">12.1 <span style="font-size:10px;color:var(--ink-faint)">(20.9%)</span></span></div>
+                  <div class="field"><span class="label">Agua corporal Watson (kg)</span><span class="value readonly">29.5 <span style="font-size:10px;color:var(--ink-faint)">(50.8%)</span></span></div>
+                  <div class="field"><span class="label">Peso ideal Lorentz</span><span class="value readonly">58.8 kg</span></div>
+                  <div class="field"><span class="label">Peso corregido Wilkens</span><span class="value readonly" style="opacity:.5">— <span style="font-size:10px">(IMC ≤ 25)</span></span></div>
+                </div>
+
+                <div class="section-block derived" style="grid-column:span 2">
+                  <h5>📊 Índices y somatotipo · derivado (read-only)</h5>
+                  <div class="field"><span class="label">ICA (cintura/talla)</span><span class="value readonly">0.44 <span style="font-size:10px;color:var(--ok)">saludable</span></span></div>
+                  <div class="field"><span class="label">ICC (cintura/cadera)</span><span class="value readonly">0.71 <span style="font-size:10px;color:var(--ok)">normal</span></span></div>
+                  <div class="field"><span class="label">Somatotipo H-C</span><span class="value readonly">3.2 · 4.1 · 2.6 <span style="font-size:10px;color:var(--ink-faint)">(mesomorfo balanceado)</span></span></div>
+                  <div class="field"><span class="label">Σ6 pliegues (mm)</span><span class="value readonly">78.0</span></div>
+                </div>
+
+              </div>
+              <p class="notice">↑ Hover en cualquier indicador derivado de la tabla comparativa de abajo para ver fórmula + medidas usadas + significado clínico.</p>
+            </td>
+          </tr>
+
+          <!-- mediciones previas (sin expand) -->
+          <tr>
+            <td><span class="toggle">▶</span></td>
+            <td><strong>23 jun. 2026</strong></td>
+            <td>59.2 kg</td>
+            <td>23.1 %</td>
+            <td>74 cm</td>
+            <td>11 medidas</td>
+            <td><span class="mono" style="font-size:11px;color:var(--ink-muted)">Tú</span></td>
+            <td class="actions-cell"><span class="icon-btn">🗑</span></td>
+          </tr>
+          <tr>
+            <td><span class="toggle">▶</span></td>
+            <td><strong>15 jun. 2026</strong></td>
+            <td>60.1 kg</td>
+            <td>23.8 %</td>
+            <td>75 cm</td>
+            <td>9 medidas</td>
+            <td><span class="mono" style="font-size:11px;color:var(--ink-muted)">Importado</span></td>
+            <td class="actions-cell"><span class="icon-btn">🗑</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- COMPARATIVA con popups -->
+    <section class="card">
+      <div class="row-between">
+        <div>
+          <div class="eyebrow">COMPARATIVA DE MEDIDAS</div>
+          <h3 style="margin-top:6px">Últimas 3 mediciones · flecha vs. columna anterior</h3>
+        </div>
+      </div>
+
+      <table class="comparativa">
+        <thead>
+          <tr>
+            <th>INDICADOR</th>
+            <th>15 jun.</th>
+            <th>23 jun.</th>
+            <th>24 jun.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="indicator">
+              <span class="label-with-info">
+                Agua corporal total <span class="mono" style="font-size:10px;color:var(--ink-faint)">kg</span>
+                <span class="info">i
+                  <span class="tip">
+                    <h5>Agua corporal total (TBW)</h5>
+                    <div class="formula">Watson · M: −2.097 + 0.1069·talla + 0.2466·peso</div>
+                    <div class="reqs"><strong>Usa:</strong> sexo, edad 42, talla 165cm, peso 58kg</div>
+                    <div>Estimación del volumen de agua corporal total. Útil para evaluar hidratación. Representa ~50% del peso en mujeres adultas.</div>
+                    <div class="ref">Watson PE et al. 1980 · Am J Clin Nutr</div>
+                  </span>
+                </span>
+              </span>
+            </td>
+            <td>30.1</td>
+            <td><span class="arrow-down">▼</span> 29.8</td>
+            <td><span class="arrow-down">▼</span> 29.5</td>
+          </tr>
+          <tr>
+            <td class="indicator">
+              <span class="label-with-info">
+                IMC
+                <span class="info">i
+                  <span class="tip">
+                    <h5>Índice de Masa Corporal</h5>
+                    <div class="formula">IMC = peso(kg) / talla(m)²</div>
+                    <div class="reqs"><strong>Usa:</strong> peso 58, talla 165</div>
+                    <div>Indicador peso-talla, no diferencia masa grasa de magra.</div>
+                    <div class="ranges">
+                      <div class="row"><span class="sx">F</span> &lt;18.5 bajo · 18.5–24.9 normal · 25–29.9 sobrepeso · ≥30 obesidad</div>
+                    </div>
+                    <div class="ref">OMS</div>
+                  </span>
+                </span>
+              </span>
+            </td>
+            <td>22.1</td>
+            <td><span class="arrow-down">▼</span> 21.7</td>
+            <td><span class="arrow-down">▼</span> 21.3</td>
+          </tr>
+          <tr>
+            <td class="indicator">
+              <span class="label-with-info">
+                ICA (cintura/talla)
+                <span class="info">i
+                  <span class="tip">
+                    <h5>Índice cintura-talla (WHtR)</h5>
+                    <div class="formula">ICA = cintura(cm) / talla(cm)</div>
+                    <div class="reqs"><strong>Usa:</strong> cintura 73cm, talla 165cm</div>
+                    <div>Mejor predictor de riesgo cardiometabólico que IMC. Umbral universal saludable: &lt; 0.5. Aplica igual para ambos sexos.</div>
+                    <div class="ref">Ashwell & Hsieh 2005</div>
+                  </span>
+                </span>
+              </span>
+            </td>
+            <td>0.45</td>
+            <td><span class="arrow-down">▼</span> 0.45</td>
+            <td><span class="arrow-down">▼</span> 0.44</td>
+          </tr>
+          <tr>
+            <td class="indicator">
+              <span class="label-with-info">
+                ICC (cintura/cadera)
+                <span class="info">i
+                  <span class="tip">
+                    <h5>Índice cintura-cadera (WHR)</h5>
+                    <div class="formula">ICC = cintura(cm) / cadera(cm)</div>
+                    <div class="reqs"><strong>Usa:</strong> cintura 73cm, cadera 103cm</div>
+                    <div>Distribución de grasa central. Riesgo cardiometabólico aumenta con valores altos.</div>
+                    <div class="ranges">
+                      <div class="row"><span class="sx">M</span> &lt;0.90 normal · 0.90–1.00 vigilancia · &gt;1.00 alto</div>
+                      <div class="row"><span class="sx">F</span> &lt;0.80 normal · 0.80–0.85 vigilancia · &gt;0.85 alto</div>
+                    </div>
+                    <div class="ref">OMS 2008</div>
+                  </span>
+                </span>
+              </span>
+            </td>
+            <td>0.72</td>
+            <td><span class="arrow-down">▼</span> 0.71</td>
+            <td>0.71</td>
+          </tr>
+          <tr>
+            <td class="indicator">
+              <span class="label-with-info">
+                Masa grasa <span class="mono" style="font-size:10px;color:var(--ink-faint)">kg</span>
+                <span class="info">i
+                  <span class="tip">
+                    <h5>Masa grasa (FM)</h5>
+                    <div class="formula">FM = peso × %grasa/100</div>
+                    <div class="reqs"><strong>Usa:</strong> peso 58, %grasa 22.4 (vía Yuhasz)</div>
+                    <div>Cantidad absoluta de tejido adiposo. Útil para tracking con más precisión que el peso solo.</div>
+                    <div class="ref">Derivada de la fórmula de % grasa activa</div>
+                  </span>
+                </span>
+              </span>
+            </td>
+            <td>14.3</td>
+            <td><span class="arrow-down">▼</span> 13.7</td>
+            <td><span class="arrow-down">▼</span> 13.0</td>
+          </tr>
+          <tr>
+            <td class="indicator">
+              <span class="label-with-info">
+                Masa residual <span class="mono" style="font-size:10px;color:var(--ink-faint)">kg</span>
+                <span class="info">i
+                  <span class="tip">
+                    <h5>Masa residual</h5>
+                    <div class="formula">ISAK · F: peso × 0.2090</div>
+                    <div class="reqs"><strong>Usa:</strong> sexo F, peso 58kg</div>
+                    <div>Órganos internos + tejidos no clasificados. Coeficiente fijo poblacional por sexo.</div>
+                    <div class="ref">Würch 1974 · ISAK</div>
+                  </span>
+                </span>
+              </span>
+            </td>
+            <td>12.6</td>
+            <td><span class="arrow-down">▼</span> 12.4</td>
+            <td><span class="arrow-down">▼</span> 12.1</td>
+          </tr>
+          <tr>
+            <td class="indicator">
+              <span class="label-with-info">
+                Masa libre de grasa <span class="mono" style="font-size:10px;color:var(--ink-faint)">kg</span>
+                <span class="info">i
+                  <span class="tip">
+                    <h5>Masa libre de grasa (FFM)</h5>
+                    <div class="formula">FFM = peso − masa_grasa</div>
+                    <div class="reqs"><strong>Usa:</strong> peso 58, masa grasa 13.0</div>
+                    <div>Músculo + hueso + agua + órganos. Indicador clave en pacientes deportistas.</div>
+                    <div class="ref">Derivada</div>
+                  </span>
+                </span>
+              </span>
+            </td>
+            <td>45.8</td>
+            <td><span class="arrow-up">▲</span> 45.5</td>
+            <td><span class="arrow-down">▼</span> 45.0</td>
+          </tr>
+          <tr>
+            <td class="indicator">
+              <span class="label-with-info">
+                Peso ideal <span class="mono" style="font-size:10px;color:var(--ink-faint)">kg</span>
+                <span class="info">i
+                  <span class="tip">
+                    <h5>Peso ideal</h5>
+                    <div class="formula">Lorentz · talla − 100 − (talla − 150)/2 (F)</div>
+                    <div class="reqs"><strong>Usa:</strong> sexo F, talla 165cm</div>
+                    <div>Peso teórico de referencia. Hay otras fórmulas (Hamwi, Broca, Devine). NO es objetivo terapéutico necesariamente.</div>
+                    <div class="ref">Lorentz 1929</div>
+                  </span>
+                </span>
+              </span>
+            </td>
+            <td>58.8</td>
+            <td>58.8</td>
+            <td>58.8</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<!-- MODAL SELECTOR DE FORMULA -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow" id="modal-type">% DE GRASA</div>
+        <h3 style="margin-top:4px">Elige la fórmula activa</h3>
+        <p class="sub" style="margin-top:4px">Al cambiar se recalculan TODAS las mediciones de Catalina (pasadas y futuras).</p>
+      </div>
+      <span class="x" onclick="closeModal()">✕</span>
+    </div>
+
+    <div class="formula-grid" id="formula-options">
+      <!-- inyectado por JS -->
+    </div>
+  </div>
+</div>
+
+<script>
+function toggle(row){
+  const next = row.nextElementSibling;
+  const isExpanded = row.classList.contains('expanded');
+  if (isExpanded){
+    row.classList.remove('expanded');
+    if (next && next.classList.contains('detail')) next.style.display='none';
+  } else {
+    row.classList.add('expanded');
+    if (next && next.classList.contains('detail')) next.style.display='table-row';
+  }
+}
+
+const BODY_FAT = [
+  {key:'yuhasz', label:'Yuhasz (Σ6 pliegues)', author:'Yuhasz 1974',
+    desc:'Estima % grasa a partir de la sumatoria de 6 pliegues. Buena precisión en deporte y población general.',
+    chips:['tricipital','subescapular','suprailíaco','abdominal','muslo','pantorrilla'],
+    bestFor:'Deportistas y población general', reqOk:true, active:true},
+  {key:'durnin_womersley', label:'Durnin & Womersley (Σ4)', author:'Durnin-Womersley 1974',
+    desc:'Clínica clásica europea con 4 pliegues. Validada para adultos sedentarios y geriatría.',
+    chips:['bicipital','tricipital','subescapular','suprailíaco'],
+    bestFor:'Adultos sedentarios, gerontología', reqOk:true},
+  {key:'jp3', label:'Jackson-Pollock 3 pliegues', author:'Jackson-Pollock 1985',
+    desc:'Rápida en campo. Variable por sexo. Útil cuando no se puede tomar el set completo.',
+    chips:['M: pecho, abdominal, muslo','F: tricipital, suprailíaco, muslo'],
+    bestFor:'Evaluación rápida en campo', reqOk:true},
+  {key:'jp7', label:'Jackson-Pollock 7 pliegues', author:'Jackson-Pollock 1985',
+    desc:'La más precisa de Jackson-Pollock. Para evaluación clínica estricta.',
+    chips:['pecho','axilar','tricipital','subescapular','abdominal','suprailíaco','muslo'],
+    bestFor:'Clínica estricta, máxima precisión', reqOk:false, missing:['tórax']},
+  {key:'faulkner', label:'Faulkner (Σ4)', author:'Faulkner 1968',
+    desc:'Clásica latinoamericana. Útil para compatibilidad con BBDD históricas y reportes.',
+    chips:['tricipital','subescapular','suprailíaco','abdominal'],
+    bestFor:'Compatibilidad histórica', reqOk:true},
+  {key:'carter', label:'Heath-Carter (% grasa)', author:'Carter 2002',
+    desc:'Para coherencia con somatotipo Heath-Carter. Usa los mismos 3 pliegues del cálculo de Endomorfia.',
+    chips:['tricipital','subescapular','suprailíaco'],
+    bestFor:'Coherencia con somatotipo', reqOk:true},
+];
+
+const LEAN_MASS = [
+  {key:'boer', label:'Boer 1984', author:'Boer P. Am J Physiol',
+    desc:'Fórmula clínica clásica. Solo peso + talla + sexo. Útil cuando no hay pliegues ni BIA.',
+    chips:['peso','talla','sexo'], bestFor:'Default clínico simple', reqOk:true, active:true},
+  {key:'james', label:'James', author:'James — usada en BIA',
+    desc:'Alternativa a Boer. Misma data base, pequeñas diferencias en constantes.',
+    chips:['peso','talla','sexo'], bestFor:'Compatibilidad con BIA', reqOk:true},
+  {key:'hume', label:'Hume', author:'Hume 1966',
+    desc:'Similar a James, más usada en investigación clínica.',
+    chips:['peso','talla','sexo'], bestFor:'Investigación clínica', reqOk:true},
+  {key:'lee', label:'Lee 2000 (DXA-validated)', author:'Lee et al. 2000',
+    desc:'Validada contra DXA. Considera raza y perímetros corregidos por pliegues.',
+    chips:['perímetros','pliegues','raza'], bestFor:'Máxima precisión vs DXA', reqOk:false, missing:['raza']},
+  {key:'doupe', label:'Doupe 1997', author:'Doupe et al. 1997',
+    desc:'Alternativa a Lee con menos requerimientos.',
+    chips:['perímetros','pliegues'], bestFor:'Alternativa a Lee', reqOk:true},
+  {key:'kim', label:'Kim 2002 (asiáticos)', author:'Kim et al. 2002',
+    desc:'Específica para población asiática. Mejor ajuste antropométrico para ese fenotipo.',
+    chips:['perímetros','sexo','edad'], bestFor:'Población asiática', reqOk:true},
+  {key:'matiegka', label:'Matiegka 1921', author:'Matiegka — clásica antropométrica',
+    desc:'Clásica de la kinantropometría. Basada en perímetros corregidos.',
+    chips:['perímetros','pliegues','talla'], bestFor:'Compatibilidad histórica', reqOk:true},
+];
+
+function openModal(type){
+  const modal = document.getElementById('modal');
+  const eyebrow = document.getElementById('modal-type');
+  const grid = document.getElementById('formula-options');
+  eyebrow.textContent = type === 'body_fat' ? '% DE GRASA' : 'MASA MAGRA';
+  const data = type === 'body_fat' ? BODY_FAT : LEAN_MASS;
+  grid.innerHTML = data.map(f => `
+    <div class="fcard ${f.active?'active':''}" onclick="this.classList.add('active');[...this.parentElement.children].filter(c=>c!==this).forEach(c=>c.classList.remove('active'))">
+      <h4>${f.label}</h4>
+      <div class="author">${f.author}</div>
+      <div class="desc">${f.desc}</div>
+      <div class="chips">${f.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+      <div class="best-for">MEJOR PARA · ${f.bestFor}</div>
+      <div class="req-status ${f.reqOk?'ok':'warn'}">
+        ${f.reqOk
+          ? '● Cumple con los pliegues / datos del paciente'
+          : `⚠ Faltan: ${f.missing.join(', ')}`}
+      </div>
+    </div>
+  `).join('');
+  modal.classList.add('open');
+}
+
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+}
+
+document.getElementById('modal').addEventListener('click', e=>{
+  if (e.target.id === 'modal') closeModal();
+});
+</script>
+</body>
+</html>

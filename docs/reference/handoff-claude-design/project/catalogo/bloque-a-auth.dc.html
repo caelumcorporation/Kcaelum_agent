@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter+Tight:wght@300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  @keyframes kc-pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  @keyframes kc-shimmer { 0%{background-position:-200px 0} 100%{background-position:200px 0} }
+</style>
+</helmet>
+<div style="width:max-content;min-width:100%;min-height:100vh;box-sizing:border-box;padding:48px 56px 80px;background:#C7BCA1;font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased;">
+
+  <!-- block header -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+    <a href="00-indice.dc.html" style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5C503F;text-decoration:none;">← Índice</a>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5C503F;">Sistema v8 · locked</span>
+  </div>
+  <div style="display:flex;align-items:flex-end;gap:18px;margin-bottom:48px;">
+    <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:72px;line-height:.8;color:#1F4E3D;">A</span>
+    <div style="padding-bottom:6px;">
+      <div style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:34px;line-height:.9;text-transform:uppercase;color:#1A1714;letter-spacing:-.02em;">Auth + Datos</div>
+      <div style="font-family:'Geist Mono',monospace;font-size:12px;color:#5C503F;margin-top:6px;">Recuperación de cuenta · confirmación de email · banner de setup</div>
+    </div>
+  </div>
+
+  <!-- ░░░ 01 · Recuperar contraseña ░░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1A1714;font-weight:500;">01 · Recuperar contraseña</span>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;color:#9A8F76;">/forgot-password</span>
+    <span style="height:1px;flex:1;background:#A89E84;"></span>
+  </div>
+  <div style="display:flex;gap:40px;align-items:flex-start;margin-bottom:72px;">
+
+    <!-- A.01 form -->
+    <div style="flex:none;width:560px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">01 · Recuperar · <span style="color:#1F4E3D;">formulario</span></div>
+      <div style="background:#F5EFE4;height:600px;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;display:flex;flex-direction:column;border:1px solid #B8AE93;">
+        <div style="padding:24px 30px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E5DECE;">
+          <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:-.01em;">Kcaelum</span>
+          <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;">Nutrición · Perú</span>
+        </div>
+        <div style="flex:1;display:grid;place-items:center;padding:0 56px;">
+          <div style="width:100%;max-width:400px;">
+            <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1F4E3D;margin-bottom:14px;">Acceso</div>
+            <h2 style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:38px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 12px;">¿Olvidaste tu contraseña?</h2>
+            <p style="font-family:'Inter Tight',sans-serif;font-size:14.5px;color:#5C503F;line-height:1.5;margin:0 0 26px;">Ingresa el correo de tu cuenta y te enviaremos un enlace para crear una nueva.</p>
+            <label style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;display:block;margin-bottom:8px;">Correo electrónico</label>
+            <div style="background:#fff;border:1px solid #D8CFB8;border-radius:8px;padding:12px 14px;font-family:'Geist',sans-serif;font-size:14px;color:#1A1714;">bruno.chavez@gmail.com</div>
+            <button style="margin-top:18px;width:100%;background:#1F4E3D;color:#fff;border:1px solid #1F4E3D;border-radius:8px;padding:13px;font-family:'Geist',sans-serif;font-size:14px;font-weight:600;cursor:pointer;">Enviar enlace de recuperación →</button>
+            <div style="text-align:center;margin-top:20px;font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;">← <a href="#" style="color:#1F4E3D;text-decoration:none;font-weight:500;">Volver a iniciar sesión</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A.01 enviado (anti-enumeración) -->
+    <div style="flex:none;width:560px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">01 · Recuperar · <span style="color:#1F4E3D;">enviado</span></div>
+      <div style="background:#F5EFE4;height:600px;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;display:flex;flex-direction:column;border:1px solid #B8AE93;">
+        <div style="padding:24px 30px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E5DECE;">
+          <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;">Kcaelum</span>
+          <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;">Nutrición · Perú</span>
+        </div>
+        <div style="flex:1;display:grid;place-items:center;padding:0 56px;">
+          <div style="width:100%;max-width:400px;text-align:center;">
+            <div style="width:56px;height:56px;border-radius:50%;background:rgba(31,78,61,.1);display:grid;place-items:center;margin:0 auto 22px;font-size:24px;color:#1F4E3D;">✉</div>
+            <h2 style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:34px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 12px;">Revisa tu correo</h2>
+            <p style="font-family:'Inter Tight',sans-serif;font-size:14.5px;color:#5C503F;line-height:1.55;margin:0 0 20px;">Si existe una cuenta asociada a ese correo, te enviamos un enlace para restablecer la contraseña. Revisa también spam y promociones.</p>
+            <div style="background:#FBF7EC;border:1px solid #E5DECE;border-radius:8px;padding:12px 14px;font-family:'Geist Mono',monospace;font-size:12px;color:#5C503F;">El enlace caduca en 60 minutos.</div>
+            <div style="margin-top:20px;font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;">¿No llegó? <span style="color:#9A8F76;">Reenviar en 0:48</span></div>
+            <div style="margin-top:10px;font-family:'Geist',sans-serif;font-size:13px;">← <a href="#" style="color:#1F4E3D;text-decoration:none;font-weight:500;">Volver a iniciar sesión</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A.01 error -->
+    <div style="flex:none;width:560px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">01 · Recuperar · <span style="color:#B3261E;">error genérico</span></div>
+      <div style="background:#F5EFE4;height:600px;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;display:flex;flex-direction:column;border:1px solid #B8AE93;">
+        <div style="padding:24px 30px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E5DECE;">
+          <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;">Kcaelum</span>
+          <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;">Nutrición · Perú</span>
+        </div>
+        <div style="flex:1;display:grid;place-items:center;padding:0 56px;">
+          <div style="width:100%;max-width:400px;">
+            <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1F4E3D;margin-bottom:14px;">Acceso</div>
+            <h2 style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:38px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 18px;">¿Olvidaste tu contraseña?</h2>
+            <div style="background:rgba(179,38,30,.06);border:1px solid rgba(179,38,30,.32);border-radius:8px;padding:13px 14px;display:flex;gap:10px;margin-bottom:18px;">
+              <span style="color:#B3261E;font-size:15px;line-height:1.2;">⚠</span>
+              <div>
+                <div style="font-family:'Geist',sans-serif;font-weight:600;font-size:13px;color:#B3261E;">No pudimos procesar tu solicitud</div>
+                <div style="font-family:'Geist',sans-serif;font-size:12.5px;color:#5C503F;line-height:1.45;margin-top:3px;">Hubo un problema de nuestro lado. Vuelve a intentarlo en unos minutos.</div>
+              </div>
+            </div>
+            <label style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;display:block;margin-bottom:8px;">Correo electrónico</label>
+            <div style="background:#fff;border:1px solid #D8CFB8;border-radius:8px;padding:12px 14px;font-family:'Geist',sans-serif;font-size:14px;color:#1A1714;">bruno.chavez@gmail.com</div>
+            <button style="margin-top:18px;width:100%;background:#1F4E3D;color:#fff;border:1px solid #1F4E3D;border-radius:8px;padding:13px;font-family:'Geist',sans-serif;font-size:14px;font-weight:600;cursor:pointer;">Reintentar →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░░ 02 · Restablecer contraseña ░░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1A1714;font-weight:500;">02 · Restablecer contraseña</span>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;color:#9A8F76;">/reset-password</span>
+    <span style="height:1px;flex:1;background:#A89E84;"></span>
+  </div>
+  <div style="display:flex;gap:40px;align-items:flex-start;margin-bottom:72px;">
+
+    <!-- A.02 form -->
+    <div style="flex:none;width:520px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">02 · Restablecer · <span style="color:#1F4E3D;">formulario</span></div>
+      <div style="background:#F5EFE4;height:620px;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;display:flex;flex-direction:column;border:1px solid #B8AE93;">
+        <div style="padding:24px 30px;border-bottom:1px solid #E5DECE;"><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;">Kcaelum</span></div>
+        <div style="flex:1;display:grid;place-items:center;padding:0 48px;">
+          <div style="width:100%;max-width:380px;">
+            <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1F4E3D;margin-bottom:12px;">Nueva contraseña</div>
+            <h2 style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:34px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 22px;">Crea tu contraseña</h2>
+            <label style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;display:block;margin-bottom:8px;">Nueva contraseña</label>
+            <div style="background:#fff;border:1px solid #D8CFB8;border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-family:'Geist',sans-serif;font-size:14px;color:#1A1714;">••••••••••<span style="color:#9A8F76;">👁</span></div>
+            <div style="display:flex;gap:4px;margin-top:8px;">
+              <span style="height:4px;flex:1;border-radius:2px;background:#2A6B53;"></span>
+              <span style="height:4px;flex:1;border-radius:2px;background:#2A6B53;"></span>
+              <span style="height:4px;flex:1;border-radius:2px;background:#2A6B53;"></span>
+              <span style="height:4px;flex:1;border-radius:2px;background:#E5DECE;"></span>
+            </div>
+            <div style="font-family:'Geist Mono',monospace;font-size:10px;color:#5C503F;margin-top:6px;">Segura · mínimo 8 caracteres</div>
+            <label style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;display:block;margin:18px 0 8px;">Confirmar contraseña</label>
+            <div style="background:#fff;border:1px solid #D8CFB8;border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-family:'Geist',sans-serif;font-size:14px;color:#1A1714;">••••••••••<span style="color:#9A8F76;">👁</span></div>
+            <button style="margin-top:22px;width:100%;background:#1F4E3D;color:#fff;border:1px solid #1F4E3D;border-radius:8px;padding:13px;font-family:'Geist',sans-serif;font-size:14px;font-weight:600;cursor:pointer;">Guardar contraseña</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A.02 mismatch -->
+    <div style="flex:none;width:520px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">02 · Restablecer · <span style="color:#B3261E;">no coinciden</span></div>
+      <div style="background:#F5EFE4;height:620px;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;display:flex;flex-direction:column;border:1px solid #B8AE93;">
+        <div style="padding:24px 30px;border-bottom:1px solid #E5DECE;"><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;">Kcaelum</span></div>
+        <div style="flex:1;display:grid;place-items:center;padding:0 48px;">
+          <div style="width:100%;max-width:380px;">
+            <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1F4E3D;margin-bottom:12px;">Nueva contraseña</div>
+            <h2 style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:34px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 22px;">Crea tu contraseña</h2>
+            <label style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;display:block;margin-bottom:8px;">Nueva contraseña</label>
+            <div style="background:#fff;border:1px solid #D8CFB8;border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-family:'Geist',sans-serif;font-size:14px;color:#1A1714;">••••••••••<span style="color:#9A8F76;">👁</span></div>
+            <label style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;display:block;margin:18px 0 8px;">Confirmar contraseña</label>
+            <div style="background:#fff;border:1.5px solid #B3261E;border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-family:'Geist',sans-serif;font-size:14px;color:#1A1714;">••••••••<span style="color:#B3261E;">👁</span></div>
+            <div style="font-family:'Geist',sans-serif;font-size:12.5px;color:#B3261E;margin-top:8px;display:flex;gap:6px;align-items:center;">⚠ Las contraseñas no coinciden.</div>
+            <button style="margin-top:22px;width:100%;background:#B8AE93;color:#fff;border:1px solid #B8AE93;border-radius:8px;padding:13px;font-family:'Geist',sans-serif;font-size:14px;font-weight:600;cursor:not-allowed;opacity:.7;">Guardar contraseña</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A.02 sesión expirada -->
+    <div style="flex:none;width:520px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">02 · Restablecer · <span style="color:#B3261E;">enlace expirado</span></div>
+      <div style="background:#F5EFE4;height:620px;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;display:flex;flex-direction:column;border:1px solid #B8AE93;">
+        <div style="padding:24px 30px;border-bottom:1px solid #E5DECE;"><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;">Kcaelum</span></div>
+        <div style="flex:1;display:grid;place-items:center;padding:0 48px;">
+          <div style="width:100%;max-width:380px;text-align:center;">
+            <div style="width:56px;height:56px;border-radius:50%;background:rgba(179,38,30,.08);display:grid;place-items:center;margin:0 auto 22px;font-size:24px;color:#B3261E;">⏳</div>
+            <h2 style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:32px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 12px;">El enlace expiró</h2>
+            <p style="font-family:'Inter Tight',sans-serif;font-size:14.5px;color:#5C503F;line-height:1.55;margin:0 0 22px;">Por seguridad, los enlaces de recuperación caducan a los 60 minutos. Solicita uno nuevo para continuar.</p>
+            <button style="width:100%;background:#1F4E3D;color:#fff;border:1px solid #1F4E3D;border-radius:8px;padding:13px;font-family:'Geist',sans-serif;font-size:14px;font-weight:600;cursor:pointer;">Solicitar enlace nuevo →</button>
+            <div style="margin-top:16px;font-family:'Geist',sans-serif;font-size:13px;">← <a href="#" style="color:#1F4E3D;text-decoration:none;font-weight:500;">Volver a iniciar sesión</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A.02 éxito -->
+    <div style="flex:none;width:520px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">02 · Restablecer · <span style="color:#1F4E3D;">éxito · redirigiendo</span></div>
+      <div style="background:#F5EFE4;height:620px;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;display:flex;flex-direction:column;border:1px solid #B8AE93;">
+        <div style="padding:24px 30px;border-bottom:1px solid #E5DECE;"><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;">Kcaelum</span></div>
+        <div style="flex:1;display:grid;place-items:center;padding:0 48px;">
+          <div style="width:100%;max-width:380px;text-align:center;">
+            <div style="width:56px;height:56px;border-radius:50%;background:#1F4E3D;display:grid;place-items:center;margin:0 auto 22px;font-size:26px;color:#fff;">✓</div>
+            <h2 style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:32px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 12px;">Contraseña actualizada</h2>
+            <p style="font-family:'Inter Tight',sans-serif;font-size:14.5px;color:#5C503F;line-height:1.55;margin:0 0 24px;">Ya puedes usar tu nueva contraseña. Te llevamos a tu panel.</p>
+            <div style="display:flex;align-items:center;gap:10px;justify-content:center;font-family:'Geist Mono',monospace;font-size:12px;color:#5C503F;">
+              <span style="width:120px;height:4px;border-radius:2px;background:#E5DECE;overflow:hidden;display:inline-block;"><span style="display:block;width:70%;height:100%;background:#1F4E3D;"></span></span>
+              Redirigiendo en 2…
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░░ 03 · Confirmar email ░░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1A1714;font-weight:500;">03 · Confirmar email</span>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;color:#9A8F76;">/auth/confirm-email</span>
+    <span style="height:1px;flex:1;background:#A89E84;"></span>
+  </div>
+  <div style="display:flex;gap:40px;align-items:flex-start;margin-bottom:72px;">
+
+    <!-- A.03 pendiente -->
+    <div style="flex:none;width:560px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">03 · Confirmar email · <span style="color:#1F4E3D;">pendiente</span></div>
+      <div style="background:#F5EFE4;height:540px;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;display:flex;flex-direction:column;border:1px solid #B8AE93;">
+        <div style="padding:24px 30px;border-bottom:1px solid #E5DECE;"><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;">Kcaelum</span></div>
+        <div style="flex:1;display:grid;place-items:center;padding:0 56px;">
+          <div style="width:100%;max-width:400px;text-align:center;">
+            <div style="width:56px;height:56px;border-radius:50%;background:rgba(31,78,61,.1);display:grid;place-items:center;margin:0 auto 22px;font-size:24px;color:#1F4E3D;">✉</div>
+            <h2 style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:32px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 12px;">Confirma tu correo</h2>
+            <p style="font-family:'Inter Tight',sans-serif;font-size:14.5px;color:#5C503F;line-height:1.55;margin:0 0 6px;">Te enviamos un enlace de confirmación a</p>
+            <p style="font-family:'Geist Mono',monospace;font-size:13px;color:#1A1714;margin:0 0 22px;">joaquin.camborda@gmail.com</p>
+            <button style="width:100%;background:#1F4E3D;color:#fff;border:1px solid #1F4E3D;border-radius:8px;padding:13px;font-family:'Geist',sans-serif;font-size:14px;font-weight:600;cursor:pointer;">Reenviar enlace</button>
+            <div style="margin-top:16px;font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;">¿Correo equivocado? <a href="#" style="color:#1F4E3D;text-decoration:none;font-weight:500;">Cambiar correo</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A.03 reenviado -->
+    <div style="flex:none;width:560px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">03 · Confirmar email · <span style="color:#1F4E3D;">reenviado</span></div>
+      <div style="background:#F5EFE4;height:540px;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;display:flex;flex-direction:column;border:1px solid #B8AE93;position:relative;">
+        <div style="padding:24px 30px;border-bottom:1px solid #E5DECE;"><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;">Kcaelum</span></div>
+        <div style="position:absolute;top:78px;left:50%;transform:translateX(-50%);background:#1F4E3D;color:#fff;border-radius:8px;padding:10px 16px;font-family:'Geist',sans-serif;font-size:12.5px;font-weight:500;box-shadow:0 6px 18px rgba(31,78,61,.3);display:flex;gap:8px;align-items:center;">✓ Enlace reenviado</div>
+        <div style="flex:1;display:grid;place-items:center;padding:0 56px;">
+          <div style="width:100%;max-width:400px;text-align:center;">
+            <div style="width:56px;height:56px;border-radius:50%;background:rgba(31,78,61,.1);display:grid;place-items:center;margin:0 auto 22px;font-size:24px;color:#1F4E3D;">✉</div>
+            <h2 style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:32px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 12px;">Confirma tu correo</h2>
+            <p style="font-family:'Inter Tight',sans-serif;font-size:14.5px;color:#5C503F;line-height:1.55;margin:0 0 6px;">Te reenviamos el enlace a</p>
+            <p style="font-family:'Geist Mono',monospace;font-size:13px;color:#1A1714;margin:0 0 22px;">joaquin.camborda@gmail.com</p>
+            <button style="width:100%;background:#fff;color:#9A8F76;border:1px solid #D8CFB8;border-radius:8px;padding:13px;font-family:'Geist',sans-serif;font-size:14px;font-weight:600;cursor:not-allowed;">Reenviar en 0:52</button>
+            <div style="margin-top:16px;font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;">¿Correo equivocado? <a href="#" style="color:#1F4E3D;text-decoration:none;font-weight:500;">Cambiar correo</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░░ 04 · Banner setup incompleto ░░░ -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1A1714;font-weight:500;">04 · Banner setup incompleto</span>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;color:#9A8F76;">/dashboard · 0% → 80%</span>
+    <span style="height:1px;flex:1;background:#A89E84;"></span>
+  </div>
+  <div style="display:flex;gap:40px;align-items:flex-start;margin-bottom:24px;">
+
+    <!-- 0% -->
+    <div style="flex:none;width:740px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">04 · Banner · <span style="color:#1F4E3D;">0% configurado</span></div>
+      <div style="background:#F5EFE4;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;border:1px solid #B8AE93;padding:28px 30px;">
+        <div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9A8F76;margin-bottom:6px;">Resumen · 21 jun 2026</div>
+        <div style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:20px;">Buen día, Bruno.</div>
+        <div style="background:#1F4E3D;border-radius:14px;padding:22px 24px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:24px;">
+          <div style="flex:1;">
+            <div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:8px;">Configura tu cuenta</div>
+            <div style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:19px;letter-spacing:-.01em;">Aún no configuras nada. Empecemos.</div>
+            <div style="display:flex;align-items:center;gap:12px;margin-top:14px;">
+              <span style="width:160px;height:6px;border-radius:3px;background:rgba(255,255,255,.18);display:inline-block;overflow:hidden;"><span style="display:block;width:0%;height:100%;background:#fff;"></span></span>
+              <span style="font-family:'Geist Mono',monospace;font-size:11px;color:rgba(255,255,255,.8);">0 de 5 pasos</span>
+            </div>
+          </div>
+          <button style="background:#fff;color:#1F4E3D;border:none;border-radius:8px;padding:12px 20px;font-family:'Geist',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;">Empezar configuración →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 40% -->
+    <div style="flex:none;width:740px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">04 · Banner · <span style="color:#1F4E3D;">40% configurado</span></div>
+      <div style="background:#F5EFE4;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;border:1px solid #B8AE93;padding:28px 30px;">
+        <div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9A8F76;margin-bottom:6px;">Resumen · 21 jun 2026</div>
+        <div style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:20px;">Buen día, Bruno.</div>
+        <div style="background:rgba(31,78,61,.07);border:1px solid rgba(31,78,61,.25);border-radius:14px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:24px;">
+          <div style="flex:1;">
+            <div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#1F4E3D;margin-bottom:8px;">Termina de configurar</div>
+            <div style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:19px;letter-spacing:-.01em;color:#1A1714;">Te faltan 3 pasos para activar tu consulta.</div>
+            <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+              <span style="font-family:'Geist Mono',monospace;font-size:10px;color:#1F4E3D;background:rgba(31,78,61,.1);padding:4px 10px;border-radius:6px;">✓ Perfil</span>
+              <span style="font-family:'Geist Mono',monospace;font-size:10px;color:#1F4E3D;background:rgba(31,78,61,.1);padding:4px 10px;border-radius:6px;">✓ Logo</span>
+              <span style="font-family:'Geist Mono',monospace;font-size:10px;color:#9A8F76;background:#fff;border:1px solid #E5DECE;padding:4px 10px;border-radius:6px;">Sede</span>
+              <span style="font-family:'Geist Mono',monospace;font-size:10px;color:#9A8F76;background:#fff;border:1px solid #E5DECE;padding:4px 10px;border-radius:6px;">Tarifas</span>
+              <span style="font-family:'Geist Mono',monospace;font-size:10px;color:#9A8F76;background:#fff;border:1px solid #E5DECE;padding:4px 10px;border-radius:6px;">1er paciente</span>
+            </div>
+          </div>
+          <button style="background:#1F4E3D;color:#fff;border:none;border-radius:8px;padding:12px 20px;font-family:'Geist',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;">Continuar →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 80% -->
+    <div style="flex:none;width:740px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">04 · Banner · <span style="color:#1F4E3D;">80% · casi listo</span></div>
+      <div style="background:#F5EFE4;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);overflow:hidden;border:1px solid #B8AE93;padding:28px 30px;">
+        <div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9A8F76;margin-bottom:6px;">Resumen · 21 jun 2026</div>
+        <div style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:20px;">Buen día, Bruno.</div>
+        <div style="background:rgba(31,78,61,.07);border:1px solid rgba(31,78,61,.25);border-radius:14px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:24px;">
+          <div style="flex:1;display:flex;align-items:center;gap:16px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:rgba(31,78,61,.12);display:grid;place-items:center;color:#1F4E3D;font-size:18px;flex:none;">◴</div>
+            <div>
+              <div style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:17px;letter-spacing:-.01em;color:#1A1714;">Casi listo — solo falta tu primer paciente.</div>
+              <div style="display:flex;align-items:center;gap:12px;margin-top:8px;">
+                <span style="width:160px;height:6px;border-radius:3px;background:#E5DECE;display:inline-block;overflow:hidden;"><span style="display:block;width:80%;height:100%;background:#1F4E3D;"></span></span>
+                <span style="font-family:'Geist Mono',monospace;font-size:11px;color:#5C503F;">4 de 5 pasos</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button style="background:transparent;color:#9A8F76;border:none;font-family:'Geist',sans-serif;font-size:12px;cursor:pointer;">Descartar</button>
+            <button style="background:#1F4E3D;color:#fff;border:none;border-radius:8px;padding:12px 20px;font-family:'Geist',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;">Agregar paciente →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter+Tight:wght@300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  @keyframes kc-up { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes kc-draw { from { stroke-dashoffset:320; } to { stroke-dashoffset:0; } }
+  @keyframes kc-grow { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+  .kc-nav:hover{background:#FBF7EC;}
+  .kc-row:hover{background:#FBF7EC;}
+  .kc-btn-primary:hover{background:#000;}
+  .lift{ transition:transform .18s ease, box-shadow .18s ease; }
+  .lift:hover{ transform:translateY(-3px); box-shadow:0 14px 30px -14px rgba(26,23,20,.3); }
+</style>
+</helmet>
+<div style="min-height:100vh;background:#fff;color:#1A1714;font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:'ss01' on;display:flex;flex-direction:column;">
+
+  <header style="display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px solid #E5DECE;background:#fff;position:sticky;top:0;z-index:30;">
+    <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:23px;text-transform:uppercase;letter-spacing:-.01em;">Kcaelum</span>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:11px;color:#9A8F76;border:1px solid #E5DECE;border-radius:8px;padding:8px 12px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9A8F76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Buscar <span style="border:1px solid #E5DECE;border-radius:4px;padding:0 5px;">⌘K</span></div>
+      <div style="text-align:right;line-height:1.25;"><div style="font-family:'Geist',sans-serif;font-size:13px;font-weight:600;">Bruno Chávez</div><div style="font-family:'Geist Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;">Plan Starter · Trial</div></div>
+      <span style="width:36px;height:36px;border-radius:50%;background:#1F4E3D;color:#fff;display:grid;place-items:center;font-family:'Geist',sans-serif;font-size:13px;font-weight:600;">BC</span>
+    </div>
+  </header>
+
+  <div style="display:flex;flex:1;align-items:stretch;">
+
+    <nav style="width:228px;flex:none;background:#fff;border-right:1px solid #E5DECE;padding:16px 14px;display:flex;flex-direction:column;gap:1px;">
+      <a class="kc-nav" href="#" style="display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;text-decoration:none;color:#5C503F;font-family:'Geist',sans-serif;font-size:13.5px;transition:background .12s;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Inicio</a>
+      <a class="kc-nav" href="#" style="display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;text-decoration:none;color:#5C503F;font-family:'Geist',sans-serif;font-size:13.5px;transition:background .12s;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>Pacientes</a>
+      <a class="kc-nav" href="#" style="display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;text-decoration:none;color:#5C503F;font-family:'Geist',sans-serif;font-size:13.5px;transition:background .12s;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Citas</a>
+      <div style="font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#B8AE93;padding:14px 12px 6px;">Clínico</div>
+      <a class="kc-nav" href="#" style="display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;text-decoration:none;color:#5C503F;font-family:'Geist',sans-serif;font-size:13.5px;transition:background .12s;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg>Planes</a>
+      <a class="kc-nav" href="#" style="display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;text-decoration:none;color:#5C503F;font-family:'Geist',sans-serif;font-size:13.5px;transition:background .12s;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="13" height="13" rx="2"/><path d="M8 21h11a2 2 0 0 0 2-2V8"/></svg>Plantillas</a>
+      <a class="kc-nav" href="#" style="display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;text-decoration:none;color:#5C503F;font-family:'Geist',sans-serif;font-size:13.5px;transition:background .12s;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c1-3 4-4 6-3 1 4-1 7-4 8M12 7c-1-3-4-4-6-3-1.5 5 2 9 6 13 4-4 5-7 5-10"/></svg>Alimentos</a>
+      <a class="kc-nav" href="#" style="display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;text-decoration:none;color:#5C503F;font-family:'Geist',sans-serif;font-size:13.5px;transition:background .12s;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><path d="M6 17h12"/></svg>Recetas</a>
+      <div style="font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#B8AE93;padding:14px 12px 6px;">Negocio</div>
+      <a class="kc-nav" href="#" style="display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;text-decoration:none;color:#1A1714;font-family:'Geist',sans-serif;font-size:13.5px;font-weight:500;background:#FBF7EC;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F4E3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M16 15h2"/></svg>Finanzas</a>
+      <a class="kc-nav" href="#" style="display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;text-decoration:none;color:#5C503F;font-family:'Geist',sans-serif;font-size:13.5px;transition:background .12s;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/></svg>Packs</a>
+      <div style="height:1px;background:#E5DECE;margin:14px 12px 8px;"></div>
+      <a class="kc-nav" href="#" style="display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;text-decoration:none;color:#5C503F;font-family:'Geist',sans-serif;font-size:13.5px;transition:background .12s;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Alertas<span style="margin-left:auto;font-family:'Geist Mono';font-size:9px;background:#B3261E;color:#fff;padding:2px 7px;border-radius:100px;">3</span></a>
+      <a class="kc-nav" href="#" style="display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;text-decoration:none;color:#5C503F;font-family:'Geist',sans-serif;font-size:13.5px;transition:background .12s;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Configuración</a>
+    </nav>
+
+    <main style="flex:1;background:#F5EFE4;padding:30px 40px 64px;min-width:0;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;gap:24px;opacity:0;animation:kc-up .5s ease both;">
+        <div>
+          <div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;margin-bottom:8px;">Finanzas · control interno</div>
+          <h1 style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:38px;letter-spacing:-.025em;line-height:1;margin:0;">Finanzas</h1>
+        </div>
+        <div style="display:flex;gap:9px;">
+          <button class="lift" style="font-family:'Geist';font-size:13px;font-weight:500;padding:11px 16px;border-radius:9px;border:1px solid #D8CFB8;background:#fff;color:#5C503F;cursor:pointer;display:inline-flex;gap:7px;align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Exportar</button>
+          <button class="kc-btn-primary" style="font-family:'Geist';font-size:13px;font-weight:600;padding:11px 18px;border-radius:9px;border:none;background:#1A1714;color:#fff;cursor:pointer;transition:background .15s;display:inline-flex;gap:7px;align-items:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Registrar pago</button>
+        </div>
+      </div>
+
+      <!-- HERO dark ingresos -->
+      <div style="background:#14120E;border-radius:18px;padding:28px 32px 22px;margin-bottom:16px;opacity:0;animation:kc-up .55s ease .1s both;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;">
+          <div>
+            <div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9C9588;margin-bottom:14px;">Ingresos · junio 2026</div>
+            <div style="display:flex;align-items:flex-end;gap:26px;">
+              <div style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:80px;line-height:.76;color:#EFE9DC;">{{ ingresos }}</div>
+              <div style="padding-bottom:10px;"><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:26px;color:#4FB58C;line-height:.9;">▲ +12%</div><div style="font-family:'Geist Mono';font-size:10px;color:#6B6358;text-transform:uppercase;letter-spacing:.1em;margin-top:3px;">vs. mayo</div></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:2px;background:rgba(255,255,255,.06);border-radius:9px;padding:3px;">
+            <span style="font-family:'Geist';font-size:11.5px;padding:6px 12px;border-radius:7px;color:#9C9588;">Semana</span>
+            <span style="font-family:'Geist';font-size:11.5px;padding:6px 12px;border-radius:7px;background:rgba(255,255,255,.1);color:#EFE9DC;font-weight:500;">Mes</span>
+            <span style="font-family:'Geist';font-size:11.5px;padding:6px 12px;border-radius:7px;color:#9C9588;">Año</span>
+          </div>
+        </div>
+        <!-- monthly bars -->
+        <div style="display:flex;align-items:flex-end;gap:14px;height:130px;padding-top:8px;">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;"><div style="width:100%;max-width:54px;height:64%;background:#2A2620;border-radius:7px 7px 0 0;transform-origin:bottom;animation:kc-grow .7s ease .3s both;"></div><span style="font-family:'Geist Mono';font-size:10px;color:#6B6358;">Ene</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;"><div style="width:100%;max-width:54px;height:70%;background:#2A2620;border-radius:7px 7px 0 0;transform-origin:bottom;animation:kc-grow .7s ease .36s both;"></div><span style="font-family:'Geist Mono';font-size:10px;color:#6B6358;">Feb</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;"><div style="width:100%;max-width:54px;height:65%;background:#2A2620;border-radius:7px 7px 0 0;transform-origin:bottom;animation:kc-grow .7s ease .42s both;"></div><span style="font-family:'Geist Mono';font-size:10px;color:#6B6358;">Mar</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;"><div style="width:100%;max-width:54px;height:80%;background:#2A2620;border-radius:7px 7px 0 0;transform-origin:bottom;animation:kc-grow .7s ease .48s both;"></div><span style="font-family:'Geist Mono';font-size:10px;color:#6B6358;">Abr</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;"><div style="width:100%;max-width:54px;height:81%;background:#2A2620;border-radius:7px 7px 0 0;transform-origin:bottom;animation:kc-grow .7s ease .54s both;"></div><span style="font-family:'Geist Mono';font-size:10px;color:#6B6358;">May</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;"><div style="width:100%;max-width:54px;height:91%;background:linear-gradient(180deg,#4FB58C,#2A6B53);border-radius:7px 7px 0 0;transform-origin:bottom;animation:kc-grow .7s ease .6s both;"></div><span style="font-family:'Geist Mono';font-size:10px;color:#4FB58C;">Jun</span></div>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;opacity:0;animation:kc-up .55s ease .18s both;">
+        <div class="lift" style="background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:20px 22px;"><div style="font-family:'Geist Mono';font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#9A8F76;margin-bottom:10px;">Ticket promedio</div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:38px;line-height:.85;">S/ 95</div></div>
+        <div class="lift" style="background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:20px 22px;"><div style="font-family:'Geist Mono';font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#9A8F76;margin-bottom:10px;">Consultas pagadas</div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:38px;line-height:.85;">38<span style="font-size:16px;color:#9A8F76;">/44</span></div></div>
+        <div class="lift" style="background:rgba(212,184,114,.14);border:1px solid #D4B872;border-radius:16px;padding:20px 22px;"><div style="font-family:'Geist Mono';font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#A6772A;margin-bottom:10px;">Por cobrar</div><div style="display:flex;align-items:baseline;gap:8px;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:38px;line-height:.85;color:#6B4D0F;">S/ 240</span><span style="font-family:'Geist Mono';font-size:11px;color:#A6772A;">2 pacientes</span></div></div>
+      </div>
+
+      <!-- métodos + transacciones -->
+      <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:16px;opacity:0;animation:kc-up .55s ease .26s both;">
+        <!-- métodos de pago -->
+        <div style="background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:22px 24px;">
+          <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9A8F76;margin-bottom:18px;">Métodos de pago</div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:7px;"><span style="font-family:'Geist';font-size:13px;font-weight:500;">Yape</span><span style="font-family:'Geist Mono';font-size:12px;color:#5C503F;">58% · S/ 2 412</span></div><div style="height:8px;border-radius:4px;background:#F0EBDA;overflow:hidden;"><span style="display:block;width:58%;height:100%;background:#1F4E3D;border-radius:4px;"></span></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:7px;"><span style="font-family:'Geist';font-size:13px;font-weight:500;">Plin</span><span style="font-family:'Geist Mono';font-size:12px;color:#5C503F;">22% · S/ 915</span></div><div style="height:8px;border-radius:4px;background:#F0EBDA;overflow:hidden;"><span style="display:block;width:22%;height:100%;background:#2A6B53;border-radius:4px;"></span></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:7px;"><span style="font-family:'Geist';font-size:13px;font-weight:500;">Culqi</span><span style="font-family:'Geist Mono';font-size:12px;color:#5C503F;">12% · S/ 499</span></div><div style="height:8px;border-radius:4px;background:#F0EBDA;overflow:hidden;"><span style="display:block;width:12%;height:100%;background:#4FB58C;border-radius:4px;"></span></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:7px;"><span style="font-family:'Geist';font-size:13px;font-weight:500;">Efectivo</span><span style="font-family:'Geist Mono';font-size:12px;color:#5C503F;">8% · S/ 332</span></div><div style="height:8px;border-radius:4px;background:#F0EBDA;overflow:hidden;"><span style="display:block;width:8%;height:100%;background:#9A8F76;border-radius:4px;"></span></div></div>
+          </div>
+        </div>
+        <!-- transacciones -->
+        <div style="background:#fff;border:1px solid #E5DECE;border-radius:16px;overflow:hidden;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 24px 14px;"><span style="font-family:'Geist Mono';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9A8F76;">Movimientos recientes</span><span style="font-family:'Geist';font-size:12.5px;color:#5C503F;cursor:pointer;">Ver todos →</span></div>
+          <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr 0.9fr;gap:12px;padding:8px 24px;border-top:1px solid #E5DECE;border-bottom:1px solid #E5DECE;font-family:'Geist Mono';font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;"><span>Paciente</span><span>Fecha</span><span>Método</span><span style="text-align:right;">Monto</span></div>
+          <div class="kc-row" style="display:grid;grid-template-columns:1.6fr 1fr 1fr 0.9fr;gap:12px;padding:13px 24px;border-bottom:1px solid #F0EBDA;align-items:center;transition:background .12s;"><span style="font-family:'Inter Tight';font-weight:600;font-size:14px;">Joaquín Camborda</span><span style="font-family:'Geist Mono';font-size:11.5px;color:#5C503F;">20 jun</span><span style="font-family:'Geist Mono';font-size:10px;text-transform:uppercase;color:#1F4E3D;">Yape</span><span style="font-family:'Big Shoulders Display';font-weight:700;font-size:17px;text-align:right;">S/ 120</span></div>
+          <div class="kc-row" style="display:grid;grid-template-columns:1.6fr 1fr 1fr 0.9fr;gap:12px;padding:13px 24px;border-bottom:1px solid #F0EBDA;align-items:center;transition:background .12s;"><span style="font-family:'Inter Tight';font-weight:600;font-size:14px;">Milagros Giglio</span><span style="font-family:'Geist Mono';font-size:11.5px;color:#5C503F;">19 jun</span><span style="font-family:'Geist Mono';font-size:10px;text-transform:uppercase;color:#2A6B53;">Plin</span><span style="font-family:'Big Shoulders Display';font-weight:700;font-size:17px;text-align:right;">S/ 80</span></div>
+          <div class="kc-row" style="display:grid;grid-template-columns:1.6fr 1fr 1fr 0.9fr;gap:12px;padding:13px 24px;border-bottom:1px solid #F0EBDA;align-items:center;transition:background .12s;"><span style="font-family:'Inter Tight';font-weight:600;font-size:14px;">Diego Rosales</span><span style="font-family:'Geist Mono';font-size:11.5px;color:#5C503F;">18 jun</span><span style="font-family:'Geist Mono';font-size:10px;text-transform:uppercase;color:#4FB58C;">Culqi</span><span style="font-family:'Big Shoulders Display';font-weight:700;font-size:17px;text-align:right;">S/ 150</span></div>
+          <div class="kc-row" style="display:grid;grid-template-columns:1.6fr 1fr 1fr 0.9fr;gap:12px;padding:13px 24px;border-bottom:1px solid #F0EBDA;align-items:center;transition:background .12s;background:rgba(212,184,114,.05);"><span style="font-family:'Inter Tight';font-weight:600;font-size:14px;">Lucía Paredes</span><span style="font-family:'Geist Mono';font-size:11.5px;color:#5C503F;">17 jun</span><span style="font-family:'Geist Mono';font-size:9px;text-transform:uppercase;background:rgba(212,184,114,.22);color:#6B4D0F;padding:3px 8px;border-radius:100px;justify-self:start;">Pendiente</span><span style="font-family:'Big Shoulders Display';font-weight:700;font-size:17px;text-align:right;color:#A6772A;">S/ 120</span></div>
+          <div class="kc-row" style="display:grid;grid-template-columns:1.6fr 1fr 1fr 0.9fr;gap:12px;padding:13px 24px;align-items:center;transition:background .12s;"><span style="font-family:'Inter Tight';font-weight:600;font-size:14px;">Mariana Vega</span><span style="font-family:'Geist Mono';font-size:11.5px;color:#5C503F;">15 jun</span><span style="font-family:'Geist Mono';font-size:10px;text-transform:uppercase;color:#9A8F76;">Efectivo</span><span style="font-family:'Big Shoulders Display';font-weight:700;font-size:17px;text-align:right;">S/ 80</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { p: 0 };
+  componentDidMount() {
+    const s = performance.now(), d = 1300, e = t => 1 - Math.pow(1 - t, 3);
+    const tick = n => {
+      const t = Math.min(1, (n - s) / d);
+      this.setState({ p: e(t) });
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    setTimeout(() => { if (this.state.p < 1) this.setState({ p: 1 }); }, 1600);
+  }
+  renderVals() {
+    return { ingresos: 'S/ ' + Math.round(4158 * this.state.p).toLocaleString('es-PE') };
+  }
+}
+</script>
+</body>
+</html>

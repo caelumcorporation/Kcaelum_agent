@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cuestionario del paciente · vista desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5EFE4;
+  --bg-elevated: #FFFFFF;
+  --bg-soft: #FBF7EC;
+  --fg: #1A1714;
+  --fg-muted: #5C503F;
+  --fg-faint: #9A8F76;
+  --border: #E5DECE;
+  --border-strong: #D8CFB8;
+  --accent: #1F4E3D;
+  --accent-bright: #2A6B53;
+  --accent-glow: rgba(31, 78, 61, 0.10);
+  --warn: #D4B872;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter Tight', sans-serif;
+  background: var(--bg); color: var(--fg);
+  min-height: 100vh;
+}
+.display, h1, h2 { font-family: 'Big Shoulders Display', sans-serif; letter-spacing: -0.02em; line-height: 1; font-weight: 800; }
+button { font-family: 'Geist', sans-serif; }
+
+/* Topbar */
+.topbar {
+  display: grid; grid-template-columns: auto 1fr auto;
+  gap: 24px; align-items: center;
+  padding: 18px 48px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 900; font-size: 18px; letter-spacing: 0.05em;
+}
+.brand .sub { color: var(--accent); font-weight: 700; margin-left: 4px; }
+
+.tb-center {
+  font-family: 'Geist Mono', monospace; font-size: 12px;
+  color: var(--fg-muted); text-align: center;
+  letter-spacing: 0.05em;
+}
+.tb-center strong { font-family: 'Geist', sans-serif; color: var(--fg); font-weight: 600; margin-left: 4px; }
+.tb-save {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  color: var(--accent); display: inline-flex; gap: 6px; align-items: center;
+}
+.save-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+/* Layout */
+.layout {
+  display: grid; grid-template-columns: 260px 1fr 320px;
+  gap: 0;
+  min-height: calc(100vh - 65px);
+}
+
+/* Sidebar izquierdo: index */
+.steps-sidebar {
+  padding: 32px 24px;
+  border-right: 1px solid var(--border);
+}
+.sb-title {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.16em;
+  color: var(--fg-faint); margin-bottom: 16px;
+}
+.sb-step {
+  display: grid; grid-template-columns: 32px 1fr;
+  gap: 12px; align-items: center;
+  padding: 12px 14px; border-radius: 10px;
+  cursor: pointer; margin-bottom: 2px;
+  transition: background 0.15s;
+}
+.sb-step:hover { background: var(--bg-soft); }
+.sb-step.active { background: var(--accent-glow); }
+.sb-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--bg-elevated); border: 1px solid var(--border-strong);
+  display: grid; place-items: center;
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  color: var(--fg-faint); font-weight: 600;
+}
+.sb-step.done .sb-num { background: var(--accent); color: white; border-color: var(--accent); }
+.sb-step.done .sb-num::before { content: '✓'; }
+.sb-step.done .sb-num span { display: none; }
+.sb-step.active .sb-num { background: var(--bg-elevated); border: 2px solid var(--accent); color: var(--accent); }
+.sb-content { display: flex; flex-direction: column; }
+.sb-name {
+  font-family: 'Geist', sans-serif; font-size: 13px;
+  color: var(--fg-muted); font-weight: 500;
+}
+.sb-step.active .sb-name { color: var(--fg); font-weight: 600; }
+.sb-step.done .sb-name { color: var(--fg-faint); }
+.sb-time {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  color: var(--fg-faint); margin-top: 2px;
+}
+
+/* Main content */
+.main {
+  padding: 48px 56px 80px;
+  max-width: 800px;
+}
+
+.m-eyebrow {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--accent); margin-bottom: 12px;
+}
+.m-title {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800; font-size: 44px; line-height: 1;
+  letter-spacing: -0.025em; margin-bottom: 12px;
+}
+.m-sub {
+  font-family: 'Inter Tight', sans-serif; font-size: 15px;
+  color: var(--fg-muted); line-height: 1.55; margin-bottom: 36px;
+  max-width: 580px;
+}
+
+/* Field groups */
+.field-group { margin-bottom: 32px; }
+.field-group h3 {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800; font-size: 22px; letter-spacing: -0.01em;
+  margin-bottom: 16px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.field-row.three { grid-template-columns: 1fr 1fr 1fr; }
+.field-row.full { grid-template-columns: 1fr; }
+
+.field { display: flex; flex-direction: column; }
+.field-label {
+  font-family: 'Geist', sans-serif; font-size: 12px;
+  font-weight: 500; color: var(--fg); margin-bottom: 8px;
+}
+.field-label .req { color: var(--accent); margin-left: 2px; }
+.input, textarea.input, select.input {
+  width: 100%;
+  font-family: 'Geist', sans-serif; font-size: 14px;
+  padding: 11px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  color: var(--fg);
+  transition: border-color 0.15s;
+}
+.input:focus { outline: none; border-color: var(--accent); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-family: 'Geist', sans-serif; font-size: 12px;
+  padding: 8px 14px; border-radius: 20px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated); color: var(--fg-muted);
+  cursor: pointer;
+}
+.chip.on { background: var(--accent); color: white; border-color: var(--accent); font-weight: 500; }
+
+.radio-list { display: grid; gap: 6px; }
+.radio-card {
+  display: grid; grid-template-columns: 24px 1fr; gap: 14px;
+  align-items: start; padding: 14px 16px;
+  border: 1px solid var(--border-strong); border-radius: 10px;
+  background: var(--bg-elevated); cursor: pointer;
+}
+.radio-card.on { background: var(--accent-glow); border-color: var(--accent); }
+.radio-dot {
+  width: 18px; height: 18px; margin-top: 2px;
+  border: 1.5px solid var(--border-strong); border-radius: 50%;
+  position: relative;
+}
+.radio-card.on .radio-dot { border-color: var(--accent); }
+.radio-card.on .radio-dot::after {
+  content: ''; position: absolute; inset: 3px;
+  background: var(--accent); border-radius: 50%;
+}
+.radio-text {
+  font-family: 'Geist', sans-serif; font-size: 13px;
+  font-weight: 500; color: var(--fg);
+}
+.radio-meta {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  color: var(--fg-faint); margin-top: 2px;
+}
+
+/* Slider */
+.slider-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 18px;
+  align-items: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+.slider {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 6px;
+  background: var(--border-strong); border-radius: 3px;
+  outline: none;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); cursor: pointer;
+  border: 3px solid var(--bg-elevated);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.slider-val {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800; font-size: 28px; min-width: 60px;
+  text-align: right; color: var(--accent);
+}
+.slider-unit {
+  font-family: 'Geist Mono', monospace; font-size: 12px;
+  color: var(--fg-muted); font-weight: 400; margin-left: 2px;
+}
+
+/* Footer */
+.footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 48px; padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.footer-meta {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  color: var(--fg-faint);
+}
+.footer-actions { display: flex; gap: 10px; }
+.btn {
+  font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 500;
+  padding: 11px 18px; border-radius: 8px;
+  border: 1px solid var(--border-strong); background: var(--bg-elevated);
+  color: var(--fg); cursor: pointer;
+}
+.btn-primary {
+  background: var(--accent); color: white; border-color: var(--accent);
+  padding: 12px 22px; font-weight: 600;
+}
+
+/* Right context sidebar */
+.context-side {
+  padding: 32px 28px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+.ctx-block { margin-bottom: 28px; }
+.ctx-label {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--fg-faint); margin-bottom: 10px;
+}
+.ctx-card {
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+}
+.ctx-name {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800; font-size: 18px; letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+.ctx-meta {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  color: var(--fg-muted); line-height: 1.5;
+}
+
+.tip-card {
+  background: var(--accent-glow); border: 1px solid var(--accent);
+  border-radius: 10px; padding: 16px 18px;
+}
+.tip-eyebrow {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--accent); margin-bottom: 8px;
+}
+.tip-body {
+  font-family: 'Inter Tight', sans-serif; font-size: 12px;
+  color: var(--fg); line-height: 1.55;
+}
+
+.privacy-card {
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  color: var(--fg-muted); line-height: 1.55;
+}
+.privacy-card strong { font-family: 'Geist', sans-serif; color: var(--fg); }
+
+.annotation {
+  position: fixed; right: 24px; bottom: 24px;
+  background: var(--fg); color: var(--bg);
+  padding: 18px 20px; border-radius: 10px;
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  max-width: 290px; line-height: 1.55; z-index: 20;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.annotation strong { font-family: 'Geist', sans-serif; font-size: 12px; display: block; margin-bottom: 8px; color: #7BC4A6; letter-spacing: 0.05em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="annotation">
+    <strong>K · Cuestionario desktop</strong>
+    Misma URL que el mobile (responsive). Aprovecha el ancho con sidebar de índice izquierda, contenido al centro, contexto + ayuda a la derecha.
+  </div>
+
+  <header class="topbar">
+    <div class="brand">KCAELUM · <span class="sub">NUTRICIÓN</span></div>
+    <div class="tb-center">Cuestionario para tu primera consulta con <strong>Dra. Ana Camborda</strong></div>
+    <div class="tb-save"><span class="save-dot"></span> Guardado automático</div>
+  </header>
+
+  <div class="layout">
+    <!-- INDEX -->
+    <aside class="steps-sidebar">
+      <div class="sb-title">7 pasos · ~12 min</div>
+
+      <div class="sb-step done">
+        <div class="sb-num"><span>1</span></div>
+        <div class="sb-content">
+          <span class="sb-name">Datos personales</span>
+          <span class="sb-time">2 min</span>
+        </div>
+      </div>
+      <div class="sb-step done">
+        <div class="sb-num"><span>2</span></div>
+        <div class="sb-content">
+          <span class="sb-name">Antecedentes médicos</span>
+          <span class="sb-time">2 min</span>
+        </div>
+      </div>
+      <div class="sb-step active">
+        <div class="sb-num"><span>3</span></div>
+        <div class="sb-content">
+          <span class="sb-name">Hábitos y rutina</span>
+          <span class="sb-time">2 min</span>
+        </div>
+      </div>
+      <div class="sb-step">
+        <div class="sb-num"><span>4</span></div>
+        <div class="sb-content">
+          <span class="sb-name">Mediciones</span>
+          <span class="sb-time">1 min</span>
+        </div>
+      </div>
+      <div class="sb-step">
+        <div class="sb-num"><span>5</span></div>
+        <div class="sb-content">
+          <span class="sb-name">Preferencias alimentarias</span>
+          <span class="sb-time">2 min</span>
+        </div>
+      </div>
+      <div class="sb-step">
+        <div class="sb-num"><span>6</span></div>
+        <div class="sb-content">
+          <span class="sb-name">Anamnesis 24h</span>
+          <span class="sb-time">2 min</span>
+        </div>
+      </div>
+      <div class="sb-step">
+        <div class="sb-num"><span>7</span></div>
+        <div class="sb-content">
+          <span class="sb-name">Objetivo y expectativas</span>
+          <span class="sb-time">1 min</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="m-eyebrow">Paso 3 de 7</div>
+      <h1 class="m-title">Cuéntame sobre tu día a día</h1>
+      <p class="m-sub">
+        Esto me ayuda a entender tu rutina y armar un plan que se acomode a tu
+        vida, no al revés. Todos los campos son opcionales si no estás seguro.
+      </p>
+
+      <div class="field-group">
+        <h3>Sueño y descanso</h3>
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label">¿Cuántas horas duermes en promedio?</label>
+            <div class="chips">
+              <span class="chip">Menos de 5</span>
+              <span class="chip">5 a 6</span>
+              <span class="chip on">7 a 8</span>
+              <span class="chip">Más de 8</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">¿Cómo calificarías la calidad del sueño?</label>
+            <div class="chips">
+              <span class="chip">Mala</span>
+              <span class="chip">Regular</span>
+              <span class="chip on">Buena</span>
+              <span class="chip">Excelente</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <h3>Actividad física</h3>
+        <div class="radio-list">
+          <div class="radio-card">
+            <span class="radio-dot"></span>
+            <div>
+              <div class="radio-text">Sedentario</div>
+              <div class="radio-meta">trabajo de oficina · menos de 1h de movimiento al día</div>
+            </div>
+          </div>
+          <div class="radio-card">
+            <span class="radio-dot"></span>
+            <div>
+              <div class="radio-text">Ligeramente activo</div>
+              <div class="radio-meta">1 a 2 sesiones por semana · caminatas o yoga</div>
+            </div>
+          </div>
+          <div class="radio-card on">
+            <span class="radio-dot"></span>
+            <div>
+              <div class="radio-text">Moderadamente activo</div>
+              <div class="radio-meta">3 a 5 veces por semana · 45 a 60 min · gym, running, etc.</div>
+            </div>
+          </div>
+          <div class="radio-card">
+            <span class="radio-dot"></span>
+            <div>
+              <div class="radio-text">Muy activo</div>
+              <div class="radio-meta">6 a 7 veces por semana · alta intensidad</div>
+            </div>
+          </div>
+          <div class="radio-card">
+            <span class="radio-dot"></span>
+            <div>
+              <div class="radio-text">Deportista de competencia</div>
+              <div class="radio-meta">entrenamientos dobles · te interesa optimizar rendimiento</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <h3>Hidratación y consumo</h3>
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label">¿Cuántos vasos de agua tomas al día?</label>
+            <div class="slider-row">
+              <input type="range" class="slider" min="0" max="15" value="6">
+              <span class="slider-val">6<span class="slider-unit">vasos</span></span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">¿Consumes alcohol?</label>
+            <div class="chips">
+              <span class="chip">Nunca</span>
+              <span class="chip on">Ocasional</span>
+              <span class="chip">Semanal</span>
+              <span class="chip">Diario</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label">¿Cuántos cafés al día?</label>
+            <input class="input" type="text" value="2 cafés americanos">
+          </div>
+          <div class="field">
+            <label class="field-label">¿Fumas?</label>
+            <div class="chips">
+              <span class="chip on">No</span>
+              <span class="chip">A veces</span>
+              <span class="chip">Diario</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span class="footer-meta">Paso 3 de 7 · ~6 min para terminar</span>
+        <div class="footer-actions">
+          <button class="btn">← Atrás</button>
+          <button class="btn">Guardar y continuar después</button>
+          <button class="btn-primary">Continuar →</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- CONTEXT SIDEBAR -->
+    <aside class="context-side">
+      <div class="ctx-block">
+        <div class="ctx-label">Tu nutricionista</div>
+        <div class="ctx-card">
+          <div class="ctx-name">Dra. Ana Camborda</div>
+          <div class="ctx-meta">CNP 12345 · 8 años exp.<br>Nutrición clínica y deportiva</div>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <div class="ctx-label">Tu primera consulta</div>
+        <div class="ctx-card">
+          <div style="font-family: 'Geist', sans-serif; font-size: 13px; line-height: 1.6;">
+            <strong style="font-family: 'Big Shoulders Display'; font-size: 16px; display: block; margin-bottom: 4px;">Lun 30 jun · 11:00</strong>
+            <span style="color: var(--fg-muted); font-family: 'Geist Mono', monospace; font-size: 11px;">⊡ Virtual · Google Meet</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <div class="ctx-label">Consejo</div>
+        <div class="tip-card">
+          <div class="tip-eyebrow">⊕ Tip</div>
+          <div class="tip-body">No te preocupes por ser exacto. Lo que importa es que sea representativo de tu día normal. Si tienes dudas, podemos repasarlo juntas en consulta.</div>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <div class="ctx-label">Privacidad</div>
+        <div class="privacy-card">
+          <strong>Solo tu nutricionista ve esto.</strong><br>
+          Tus datos están cifrados. Puedes cerrar la ventana en cualquier momento — guardamos tu progreso automáticamente.
+        </div>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

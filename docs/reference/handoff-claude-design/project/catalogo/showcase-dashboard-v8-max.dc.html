@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter+Tight:wght@300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  @keyframes kc-pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  @keyframes kc-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F5EFE4;color:#1A1714;font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:'ss01' on;">
+
+  <!-- top bar -->
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:22px 56px;border-bottom:1px solid #E5DECE;">
+    <div style="display:flex;align-items:center;gap:32px;">
+      <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:-.01em;">Kcaelum</span>
+      <div style="display:flex;gap:26px;font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;">
+        <span style="color:#1A1714;font-weight:500;border-bottom:2px solid #1F4E3D;padding-bottom:21px;margin-bottom:-23px;">Inicio</span>
+        <span>Pacientes</span><span>Planes</span><span>Citas</span><span>Finanzas</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:18px;">
+      <span style="font-family:'Geist Mono',monospace;font-size:11px;color:#9A8F76;border:1px solid #E5DECE;border-radius:7px;padding:7px 11px;display:flex;gap:8px;align-items:center;">⌕ Buscar <span style="border:1px solid #E5DECE;border-radius:4px;padding:1px 5px;">⌘K</span></span>
+      <span style="width:34px;height:34px;border-radius:50%;background:#1F4E3D;color:#fff;display:grid;place-items:center;font-family:'Geist Mono';font-size:12px;font-weight:500;">BC</span>
+    </div>
+  </div>
+
+  <!-- hero -->
+  <div style="padding:52px 56px 40px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;">
+    <div>
+      <div style="display:inline-flex;align-items:center;gap:10px;font-family:'Geist Mono',monospace;font-size:11px;background:rgba(31,78,61,.07);color:#1F4E3D;padding:7px 14px;border-radius:100px;border:1px solid rgba(31,78,61,.18);margin-bottom:22px;">
+        <span style="width:6px;height:6px;border-radius:50%;background:#1F4E3D;box-shadow:0 0 6px #1F4E3D;animation:kc-pulse 2s ease-in-out infinite;"></span>
+        Domingo 21 jun · 4 citas hoy
+      </div>
+      <h1 style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(64px,8vw,116px);line-height:.82;letter-spacing:-.03em;text-transform:uppercase;margin:0;">
+        Buen día,<br><span style="color:#1F4E3D;">Bruno.</span>
+      </h1>
+    </div>
+    <div style="text-align:right;font-family:'Geist Mono',monospace;font-size:12px;color:#9A8F76;line-height:2.1;border-right:2px solid #1F4E3D;padding-right:20px;">
+      <div>Consulta Miraflores</div>
+      <div>Plan Pro · activo</div>
+      <div style="color:#1F4E3D;">42 pacientes vivos</div>
+    </div>
+  </div>
+
+  <!-- marquee -->
+  <div style="overflow:hidden;background:#1A1714;border-top:1px solid #E5DECE;border-bottom:1px solid #E5DECE;padding:13px 0;">
+    <div style="display:inline-flex;white-space:nowrap;gap:56px;animation:kc-scroll 38s linear infinite;">
+      <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:rgba(239,233,220,.5);">Adherencia 87% &nbsp;·&nbsp; +3 pacientes esta semana &nbsp;·&nbsp; S/4 158 este mes &nbsp;·&nbsp; 4 citas hoy &nbsp;·&nbsp; 5 planes vencen pronto &nbsp;·&nbsp; 2 cobros pendientes</span>
+      <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:rgba(239,233,220,.5);">Adherencia 87% &nbsp;·&nbsp; +3 pacientes esta semana &nbsp;·&nbsp; S/4 158 este mes &nbsp;·&nbsp; 4 citas hoy &nbsp;·&nbsp; 5 planes vencen pronto &nbsp;·&nbsp; 2 cobros pendientes</span>
+    </div>
+  </div>
+
+  <!-- numbers band -->
+  <div style="padding:40px 56px;display:grid;grid-template-columns:1.5fr 1fr;gap:16px;">
+
+    <!-- featured giant -->
+    <div style="background:#1F4E3D;border-radius:18px;padding:38px 40px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:340px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);">Adherencia general · últimos 14 días</div>
+        <span style="font-family:'Geist Mono',monospace;font-size:11px;background:rgba(255,255,255,.12);padding:5px 11px;border-radius:100px;">▲ +4 pts</span>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:24px;">
+        <div style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(120px,15vw,200px);line-height:.78;letter-spacing:-.04em;">87<span style="font-size:.34em;font-weight:700;color:rgba(255,255,255,.6);">%</span></div>
+        <div style="display:flex;align-items:flex-end;gap:5px;height:90px;flex:1;padding-bottom:14px;">
+          <span style="flex:1;height:55%;background:rgba(255,255,255,.35);border-radius:3px;"></span>
+          <span style="flex:1;height:72%;background:rgba(255,255,255,.55);border-radius:3px;"></span>
+          <span style="flex:1;height:48%;background:rgba(255,255,255,.35);border-radius:3px;"></span>
+          <span style="flex:1;height:80%;background:rgba(255,255,255,.7);border-radius:3px;"></span>
+          <span style="flex:1;height:64%;background:rgba(255,255,255,.5);border-radius:3px;"></span>
+          <span style="flex:1;height:90%;background:#fff;border-radius:3px;"></span>
+          <span style="flex:1;height:75%;background:rgba(255,255,255,.6);border-radius:3px;"></span>
+          <span style="flex:1;height:95%;background:#fff;border-radius:3px;"></span>
+          <span style="flex:1;height:68%;background:rgba(255,255,255,.5);border-radius:3px;"></span>
+          <span style="flex:1;height:88%;background:rgba(255,255,255,.8);border-radius:3px;"></span>
+        </div>
+      </div>
+      <div style="font-family:'Geist Mono',monospace;font-size:12px;color:rgba(255,255,255,.7);">36 de tus 42 pacientes registran a tiempo · 6 necesitan empuje</div>
+    </div>
+
+    <!-- right stack -->
+    <div style="display:grid;grid-template-rows:1fr 1fr 1fr;gap:16px;">
+      <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;margin-bottom:6px;">Pacientes activos</div><div style="font-family:'Geist Mono';font-size:11px;color:#1F4E3D;">+3 esta semana</div></div>
+        <div style="font-family:'Big Shoulders Display';font-weight:900;font-size:64px;line-height:.8;letter-spacing:-.03em;">42</div>
+      </div>
+      <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;margin-bottom:6px;">Ingresos · junio</div><div style="font-family:'Geist Mono';font-size:11px;color:#1F4E3D;">+12% vs. mayo</div></div>
+        <div style="font-family:'Big Shoulders Display';font-weight:900;font-size:52px;line-height:.8;letter-spacing:-.03em;">S/4 158</div>
+      </div>
+      <div style="background:#FBF7EC;border:1px solid #D8CFB8;border-radius:14px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;margin-bottom:6px;">Próxima cita</div><div style="font-family:'Geist Mono';font-size:11px;color:#5C503F;">Bruno · control mensual</div></div>
+        <div style="text-align:right;"><div style="font-family:'Big Shoulders Display';font-weight:900;font-size:38px;line-height:.8;letter-spacing:-.02em;">10:00</div><div style="font-family:'Geist Mono';font-size:10px;color:#9A8F76;margin-top:3px;">en 45 min</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- editorial divider -->
+  <div style="padding:0 56px;display:flex;align-items:center;gap:18px;margin:8px 0 28px;">
+    <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:-.01em;">Actividad reciente</span>
+    <span style="height:1px;flex:1;background:#D8CFB8;"></span>
+    <span style="font-family:'Geist Mono',monospace;font-size:11px;color:#9A8F76;">ordenado por última medición</span>
+  </div>
+
+  <!-- editorial table -->
+  <div style="padding:0 56px 64px;">
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:16px;overflow:hidden;">
+      <div style="display:grid;grid-template-columns:2fr 1.3fr 1.4fr 1fr 1fr;gap:16px;padding:16px 30px;border-bottom:1px solid #E5DECE;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9A8F76;">
+        <span>Paciente</span><span>Objetivo</span><span>Última medición</span><span>Adherencia</span><span>Estado</span>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1.3fr 1.4fr 1fr 1fr;gap:16px;padding:20px 30px;border-bottom:1px solid #F0EBDA;align-items:center;">
+        <span style="font-family:'Big Shoulders Display';font-weight:700;font-size:24px;letter-spacing:-.01em;">Milagros Giglio</span>
+        <span style="font-family:'Geist Mono';font-size:11px;color:#5C503F;">Bajar de peso</span>
+        <span style="font-family:'Geist Mono';font-size:12px;color:#5C503F;">23 may · 68.4 kg</span>
+        <span style="display:flex;align-items:center;gap:9px;"><span style="flex:1;height:6px;border-radius:3px;background:#F0EBDA;overflow:hidden;"><span style="display:block;width:94%;height:100%;background:#1F4E3D;"></span></span><span style="font-family:'Geist Mono';font-size:12px;color:#1F4E3D;font-weight:600;">94</span></span>
+        <span><span style="font-family:'Geist Mono';font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;background:rgba(31,78,61,.1);color:#1F4E3D;padding:4px 11px;border-radius:100px;">En plan</span></span>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1.3fr 1.4fr 1fr 1fr;gap:16px;padding:20px 30px;border-bottom:1px solid #F0EBDA;align-items:center;">
+        <span style="font-family:'Big Shoulders Display';font-weight:700;font-size:24px;letter-spacing:-.01em;">Joaquín Camborda</span>
+        <span style="font-family:'Geist Mono';font-size:11px;color:#5C503F;">Deportista</span>
+        <span style="font-family:'Geist Mono';font-size:12px;color:#5C503F;">22 may · 77.2 kg</span>
+        <span style="display:flex;align-items:center;gap:9px;"><span style="flex:1;height:6px;border-radius:3px;background:#F0EBDA;overflow:hidden;"><span style="display:block;width:88%;height:100%;background:#1F4E3D;"></span></span><span style="font-family:'Geist Mono';font-size:12px;color:#1F4E3D;font-weight:600;">88</span></span>
+        <span><span style="font-family:'Geist Mono';font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;background:rgba(31,78,61,.1);color:#1F4E3D;padding:4px 11px;border-radius:100px;">En plan</span></span>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1.3fr 1.4fr 1fr 1fr;gap:16px;padding:20px 30px;border-bottom:1px solid #F0EBDA;align-items:center;">
+        <span style="font-family:'Big Shoulders Display';font-weight:700;font-size:24px;letter-spacing:-.01em;">Mariana Vega</span>
+        <span style="font-family:'Geist Mono';font-size:11px;color:#5C503F;">Recomposición</span>
+        <span style="font-family:'Geist Mono';font-size:12px;color:#5C503F;">20 may · 61.0 kg</span>
+        <span style="display:flex;align-items:center;gap:9px;"><span style="flex:1;height:6px;border-radius:3px;background:#F0EBDA;overflow:hidden;"><span style="display:block;width:73%;height:100%;background:#A6772A;"></span></span><span style="font-family:'Geist Mono';font-size:12px;color:#A6772A;font-weight:600;">73</span></span>
+        <span><span style="font-family:'Geist Mono';font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;background:rgba(212,184,114,.22);color:#6B4D0F;padding:4px 11px;border-radius:100px;">Revisar</span></span>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1.3fr 1.4fr 1fr 1fr;gap:16px;padding:20px 30px;align-items:center;">
+        <span style="font-family:'Big Shoulders Display';font-weight:700;font-size:24px;letter-spacing:-.01em;color:#5C503F;">Carlos Mamani</span>
+        <span style="font-family:'Geist Mono';font-size:11px;color:#5C503F;">Deportista</span>
+        <span style="font-family:'Geist Mono';font-size:12px;color:#5C503F;">15 may · 74.0 kg</span>
+        <span style="display:flex;align-items:center;gap:9px;"><span style="flex:1;height:6px;border-radius:3px;background:#F0EBDA;overflow:hidden;"><span style="display:block;width:38%;height:100%;background:#B3261E;"></span></span><span style="font-family:'Geist Mono';font-size:12px;color:#B3261E;font-weight:600;">38</span></span>
+        <span><span style="font-family:'Geist Mono';font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;background:rgba(179,38,30,.12);color:#B3261E;padding:4px 11px;border-radius:100px;">Riesgo</span></span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

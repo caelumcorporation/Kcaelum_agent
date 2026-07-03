@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ficha paciente — Opción B · Hub + drill-down</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5EFE4;
+  --bg-elevated: #FFFFFF;
+  --bg-soft: #FBF7EC;
+  --fg: #1A1714;
+  --fg-muted: #5C503F;
+  --fg-faint: #9A8F76;
+  --border: #E5DECE;
+  --border-strong: #D8CFB8;
+  --accent: #1F4E3D;
+  --accent-bright: #2A6B53;
+  --accent-glow: rgba(31, 78, 61, 0.10);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter Tight', sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 32px 56px 64px;
+  min-height: 100vh;
+}
+.display, h1, h2 { font-family: 'Big Shoulders Display', sans-serif; letter-spacing: -0.02em; line-height: 1; font-weight: 800; }
+.mono { font-family: 'Geist Mono', monospace; }
+button { font-family: 'Geist', sans-serif; }
+
+.breadcrumb {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg-faint); margin-bottom: 24px;
+}
+
+/* Header compacto con badges */
+.header {
+  display: grid; grid-template-columns: 1fr auto; gap: 48px;
+  align-items: end; padding-bottom: 32px;
+  border-bottom: 1px solid var(--border-strong);
+}
+.name { font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 64px; line-height: 0.92; letter-spacing: -0.025em; }
+.tags { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; align-items: center; }
+.tag {
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  background: var(--bg-elevated); border: 1px solid var(--border-strong);
+  padding: 5px 10px; border-radius: 6px; color: var(--fg-muted);
+}
+.tag-accent { background: var(--accent-glow); border-color: var(--accent); color: var(--accent); font-weight: 500; }
+.contact { font-family: 'Geist Mono', monospace; font-size: 12px; color: var(--fg-muted); margin-top: 10px; }
+
+.actions { display: flex; gap: 8px; align-items: center; }
+.btn { font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 500; padding: 11px 16px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn-primary { background: var(--accent); color: white; border-color: var(--accent); padding: 11px 20px; font-weight: 600; }
+.btn-icon { padding: 11px 13px; }
+
+/* Quick view: 3 columnas grandes con lo crítico */
+.quickview {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 16px; margin-top: 40px;
+}
+.qv-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+.qv-card.featured { background: var(--accent); color: white; border-color: var(--accent); }
+.qv-eyebrow { font-family: 'Geist Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--fg-faint); margin-bottom: 14px; }
+.qv-card.featured .qv-eyebrow { color: rgba(255,255,255,0.65); }
+.qv-title { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: -0.02em; }
+.qv-card.featured .qv-title { font-size: 36px; }
+.qv-sub { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--fg-faint); margin-top: 10px; }
+.qv-card.featured .qv-sub { color: rgba(255,255,255,0.7); }
+
+.macros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
+.macro { background: rgba(255,255,255,0.08); padding: 10px 12px; border-radius: 8px; }
+.macro-label { font-family: 'Geist Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.7; }
+.macro-value { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 22px; margin-top: 3px; }
+.macro-unit { font-family: 'Geist Mono', monospace; font-size: 10px; opacity: 0.7; }
+
+/* Sparkline adherencia */
+.sparkline-row { display: flex; align-items: end; gap: 4px; height: 60px; margin: 20px 0 8px; }
+.spark { flex: 1; background: var(--border-strong); border-radius: 2px; }
+.spark.empty { background: var(--border); height: 8px !important; }
+.spark.accent { background: var(--accent); }
+.metric-big { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 52px; line-height: 0.95; letter-spacing: -0.02em; margin-top: 8px; }
+.metric-big .pct { font-family: 'Geist Mono', monospace; font-size: 16px; color: var(--fg-muted); margin-left: 4px; font-weight: 400; }
+
+.delta { font-family: 'Geist Mono', monospace; font-size: 12px; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 8px; }
+.delta-pos { background: rgba(31, 78, 61, 0.12); color: var(--accent); }
+.delta-neutral { background: var(--bg-soft); color: var(--fg-muted); }
+
+/* Marquee divider mono */
+.marquee {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.2em;
+  color: var(--fg-faint); padding: 28px 0 8px;
+  display: flex; align-items: center; gap: 12px;
+}
+.marquee::before, .marquee::after { content: ''; flex: 1; height: 1px; background: var(--border-strong); }
+
+/* Drill-down accordions */
+.drill { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.acc {
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+}
+.acc-header {
+  display: grid; grid-template-columns: auto 1fr auto auto; gap: 16px;
+  align-items: center; padding: 18px 24px;
+  cursor: pointer; user-select: none;
+}
+.acc-chevron { font-family: 'Geist Mono', monospace; color: var(--fg-faint); transition: transform 0.2s; }
+.acc[open] .acc-chevron { transform: rotate(90deg); color: var(--accent); }
+.acc-title { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; }
+.acc-summary { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--fg-muted); }
+.acc-cta { font-family: 'Geist', sans-serif; font-size: 12px; color: var(--accent); font-weight: 500; }
+.acc-body { padding: 0 24px 24px; border-top: 1px solid var(--border); padding-top: 20px; }
+
+.measurement-row {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding: 12px 0;
+  border-bottom: 1px dashed var(--border); align-items: baseline;
+}
+.measurement-row:last-child { border-bottom: none; }
+.m-cell-label { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--fg-faint); text-transform: uppercase; letter-spacing: 0.1em; }
+.m-cell-val { font-family: 'Big Shoulders Display', sans-serif; font-weight: 700; font-size: 22px; margin-top: 4px; }
+.m-cell-val.muted { color: var(--fg-faint); font-weight: 400; }
+
+.annotation {
+  position: fixed; right: 24px; bottom: 24px;
+  background: var(--fg); color: var(--bg);
+  padding: 18px 20px; border-radius: 10px;
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  max-width: 290px; line-height: 1.55; z-index: 10;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.annotation strong { font-family: 'Geist', sans-serif; font-size: 12px; display: block; margin-bottom: 8px; color: #7BC4A6; letter-spacing: 0.05em; text-transform: uppercase; }
+.annotation .pros { color: #B7E7CE; margin-top: 8px; display: block; }
+.annotation .cons { color: #F0BFA8; margin-top: 4px; display: block; }
+</style>
+</head>
+<body>
+  <div class="annotation">
+    <strong>Opción B · Hub + drill-down</strong>
+    Quick view fija arriba (3 cards con lo crítico). Acordeones abajo para profundizar cuando hace falta.
+    <span class="pros">+ 2 segundos para entender al paciente. Esconde complejidad. Acción primaria contextual.</span>
+    <span class="cons">− Hay que decidir qué es "lo crítico" en el quick view.</span>
+  </div>
+
+  <div class="breadcrumb">← Pacientes / Bruno Chavez</div>
+
+  <header class="header">
+    <div>
+      <h1 class="name">Bruno Chavez</h1>
+      <div class="tags">
+        <span class="tag tag-accent">Objetivo: bajar de peso</span>
+        <span class="tag">F · 28a</span>
+        <span class="tag">Activo 40d</span>
+        <span class="tag">Plan vigente</span>
+      </div>
+      <div class="contact">+51 954 092 424 · bruno.chavez.nut@gmail.com</div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-icon" title="Editar">✏</button>
+      <button class="btn">Mensaje</button>
+      <button class="btn">⋯</button>
+      <button class="btn btn-primary">✦ Ajustar plan</button>
+    </div>
+  </header>
+
+  <section class="quickview">
+    <div class="qv-card featured">
+      <div class="qv-eyebrow">Plan vigente</div>
+      <div class="qv-title">Bajada controlada</div>
+      <div class="qv-sub">1850 kcal · 5 comidas · 38 días activo</div>
+      <div class="macros">
+        <div class="macro">
+          <div class="macro-label">Carbos</div>
+          <div class="macro-value">185<span class="macro-unit">g</span></div>
+        </div>
+        <div class="macro">
+          <div class="macro-label">Proteína</div>
+          <div class="macro-value">130<span class="macro-unit">g</span></div>
+        </div>
+        <div class="macro">
+          <div class="macro-label">Grasa</div>
+          <div class="macro-value">68<span class="macro-unit">g</span></div>
+        </div>
+        <div class="macro">
+          <div class="macro-label">Fibra</div>
+          <div class="macro-value">28<span class="macro-unit">g</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qv-card">
+      <div class="qv-eyebrow">Adherencia · últimos 14 días</div>
+      <div class="metric-big">72<span class="pct">%</span></div>
+      <div class="sparkline-row">
+        <div class="spark" style="height: 60%; background: var(--accent);"></div>
+        <div class="spark" style="height: 80%; background: var(--accent);"></div>
+        <div class="spark" style="height: 45%; background: var(--accent-bright);"></div>
+        <div class="spark" style="height: 70%; background: var(--accent);"></div>
+        <div class="spark empty"></div>
+        <div class="spark" style="height: 85%; background: var(--accent);"></div>
+        <div class="spark" style="height: 90%; background: var(--accent);"></div>
+        <div class="spark" style="height: 55%; background: var(--accent-bright);"></div>
+        <div class="spark" style="height: 75%; background: var(--accent);"></div>
+        <div class="spark empty"></div>
+        <div class="spark empty"></div>
+        <div class="spark" style="height: 65%; background: var(--accent);"></div>
+        <div class="spark" style="height: 80%; background: var(--accent);"></div>
+        <div class="spark" style="height: 70%; background: var(--accent);"></div>
+      </div>
+      <div class="qv-sub">racha actual: 3 días · 11 de 14 registrados</div>
+    </div>
+
+    <div class="qv-card">
+      <div class="qv-eyebrow">Antropometría · 25 may</div>
+      <div class="metric-big">72.5<span class="pct">kg</span></div>
+      <span class="delta delta-neutral">Δ desde inicio: sin medición nueva</span>
+      <div class="qv-sub" style="margin-top: 16px;">cintura 88cm · IMC 23.9 · normopeso</div>
+    </div>
+  </section>
+
+  <div class="marquee">Drill-down · expande lo que necesites ver en detalle</div>
+
+  <section class="drill">
+    <details class="acc" open>
+      <summary class="acc-header">
+        <span class="acc-chevron">▶</span>
+        <span class="acc-title">Mediciones</span>
+        <span class="acc-summary">1 registro · última hace 27d</span>
+        <span class="acc-cta">Ver historial →</span>
+      </summary>
+      <div class="acc-body">
+        <div class="measurement-row">
+          <div>
+            <div class="m-cell-label">Fecha</div>
+            <div class="m-cell-val" style="font-size: 16px;">25 may 2026</div>
+          </div>
+          <div>
+            <div class="m-cell-label">Peso</div>
+            <div class="m-cell-val muted">—</div>
+          </div>
+          <div>
+            <div class="m-cell-label">Cintura</div>
+            <div class="m-cell-val">88<span style="font-family: 'Geist Mono'; font-size: 11px; color: var(--fg-muted); margin-left: 3px;">cm</span></div>
+          </div>
+          <div>
+            <div class="m-cell-label">% grasa</div>
+            <div class="m-cell-val muted">—</div>
+          </div>
+          <div>
+            <div class="m-cell-label">Σ6 pliegues</div>
+            <div class="m-cell-val muted">—</div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary class="acc-header">
+        <span class="acc-chevron">▶</span>
+        <span class="acc-title">Planes históricos</span>
+        <span class="acc-summary">1 plan creado · 1 vigente</span>
+        <span class="acc-cta">Nuevo plan →</span>
+      </summary>
+    </details>
+
+    <details class="acc">
+      <summary class="acc-header">
+        <span class="acc-chevron">▶</span>
+        <span class="acc-title">Ficha clínica</span>
+        <span class="acc-summary">Patologías 0 · Alergias 0 · Suplementos 0</span>
+        <span class="acc-cta">Completar →</span>
+      </summary>
+    </details>
+
+    <details class="acc">
+      <summary class="acc-header">
+        <span class="acc-chevron">▶</span>
+        <span class="acc-title">Indicaciones</span>
+        <span class="acc-summary">Sin indicaciones registradas</span>
+        <span class="acc-cta">Agregar →</span>
+      </summary>
+    </details>
+
+    <details class="acc">
+      <summary class="acc-header">
+        <span class="acc-chevron">▶</span>
+        <span class="acc-title">Notas e interacciones</span>
+        <span class="acc-summary">0 notas · 1 mensaje enviado</span>
+        <span class="acc-cta">Nueva nota →</span>
+      </summary>
+    </details>
+  </section>
+</body>
+</html>

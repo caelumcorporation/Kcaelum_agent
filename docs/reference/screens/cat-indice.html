@@ -1,0 +1,146 @@
+<!-- title: Catálogo · Índice -->
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter+Tight:wght@300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  @keyframes kc-pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .blk-card:hover { border-color:#1F4E3D !important; transform:translateY(-2px); }
+  .blk-card { transition: all .18s ease; }
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F5EFE4;color:#1A1714;font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased;padding:56px 64px 96px;">
+
+  <!-- top bar -->
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:64px;">
+    <div style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.01em;text-transform:uppercase;">Kcaelum</div>
+    <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9A8F76;">Catálogo de estados · Lote 4</div>
+  </div>
+
+  <!-- hero -->
+  <div style="max-width:1100px;">
+    <div style="display:inline-flex;align-items:center;gap:10px;font-family:'Geist Mono',monospace;font-size:11px;background:rgba(31,78,61,.07);color:#1F4E3D;padding:7px 14px;border-radius:100px;border:1px solid rgba(31,78,61,.18);margin-bottom:28px;">
+      <span style="width:6px;height:6px;border-radius:50%;background:#1F4E3D;box-shadow:0 0 6px #1F4E3D;animation:kc-pulse 2s ease-in-out infinite;"></span>
+      Sistema v8 locked · referencia de validación
+    </div>
+    <h1 style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:clamp(56px,7vw,104px);line-height:.9;letter-spacing:-.025em;text-transform:uppercase;margin:0;">
+      Catálogo de<br>estados <span style="color:#1F4E3D;">— Lote 4</span>
+    </h1>
+    <p style="font-family:'Inter Tight',sans-serif;font-size:19px;line-height:1.55;color:#5C503F;max-width:640px;margin:26px 0 0;">
+      Mapa visual de cada pantalla nueva del Lote 4 en todos sus estados — con data realista, vacío, loading y error — para validar antes del smoke test. Cero rediseño: solo el sistema visual v8.
+    </p>
+  </div>
+
+  <!-- legend of states -->
+  <div style="margin-top:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+    <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9A8F76;">Estados estándar</span>
+    <span style="height:1px;flex:1;min-width:40px;background:#D8CFB8;"></span>
+  </div>
+  <div style="margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1100px;">
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:20px 22px;">
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#1F4E3D;"><span style="width:7px;height:7px;border-radius:50%;background:#1F4E3D;"></span>con data</div>
+      <p style="font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;margin:10px 0 0;line-height:1.5;">Pacientes y cifras realistas en soles.</p>
+    </div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:20px 22px;">
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9A8F76;"><span style="width:7px;height:7px;border-radius:50%;border:1.5px solid #9A8F76;"></span>vacío</div>
+      <p style="font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;margin:10px 0 0;line-height:1.5;">Onboarding amable con CTA clara.</p>
+    </div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:20px 22px;">
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9A8F76;"><span style="width:18px;height:7px;border-radius:4px;background:#D8CFB8;"></span>loading</div>
+      <p style="font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;margin:10px 0 0;line-height:1.5;">Skeletons en --border-strong, sin spinners.</p>
+    </div>
+    <div style="background:#fff;border:1px solid #E5DECE;border-radius:14px;padding:20px 22px;">
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#B3261E;"><span style="width:7px;height:7px;border-radius:50%;background:#B3261E;"></span>error</div>
+      <p style="font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;margin:10px 0 0;line-height:1.5;">Copy claro y CTA de recuperación.</p>
+    </div>
+  </div>
+
+  <!-- blocks -->
+  <div style="margin-top:64px;display:flex;align-items:center;gap:14px;">
+    <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9A8F76;">8 bloques · 35 pantallas</span>
+    <span style="height:1px;flex:1;background:#D8CFB8;"></span>
+  </div>
+
+  <div style="margin-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:1100px;">
+    <a class="blk-card" href="bloque-a-auth.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:28px 30px;display:block;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:.85;color:#1F4E3D;">A</span>
+        <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;">4 pantallas →</span>
+      </div>
+      <div style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:21px;letter-spacing:-.02em;margin-top:16px;">Auth + Datos</div>
+      <p style="font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;margin:8px 0 0;line-height:1.5;">Recuperar contraseña, reset, confirmar email, banner de setup incompleto.</p>
+    </a>
+    <a class="blk-card" href="bloque-b-whatsapp.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:28px 30px;display:block;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:.85;color:#1F4E3D;">B</span>
+        <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;">2 pantallas →</span>
+      </div>
+      <div style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:21px;letter-spacing:-.02em;margin-top:16px;">WhatsApp</div>
+      <p style="font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;margin:8px 0 0;line-height:1.5;">Modal de envío rápido con plantillas y widget de pendientes del día.</p>
+    </a>
+    <a class="blk-card" href="bloque-c-workflow.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:28px 30px;display:block;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:.85;color:#1F4E3D;">C</span>
+        <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;">7 pantallas →</span>
+      </div>
+      <div style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:21px;letter-spacing:-.02em;margin-top:16px;">Workflow operativo</div>
+      <p style="font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;margin:8px 0 0;line-height:1.5;">Lista de pacientes, tags, adherencia, archivar, eliminar, timeline de notas, invitar.</p>
+    </a>
+    <a class="blk-card" href="bloque-d-compliance.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:28px 30px;display:block;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:.85;color:#1F4E3D;">D</span>
+        <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;">4 pantallas →</span>
+      </div>
+      <div style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:21px;letter-spacing:-.02em;margin-top:16px;">Clínica + Compliance</div>
+      <p style="font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;margin:8px 0 0;line-height:1.5;">Términos y privacidad, T&C en signup, exportar datos, disclaimer en PDF.</p>
+    </a>
+    <a class="blk-card" href="bloque-e-infra.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:28px 30px;display:block;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:.85;color:#1F4E3D;">E</span>
+        <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;">2 pantallas →</span>
+      </div>
+      <div style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:21px;letter-spacing:-.02em;margin-top:16px;">Infra</div>
+      <p style="font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;margin:8px 0 0;line-height:1.5;">Sistema de toasts (success/error/info/warning) y banner de error en dev.</p>
+    </a>
+    <a class="blk-card" href="bloque-f-dashboard.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:28px 30px;display:block;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:.85;color:#1F4E3D;">F</span>
+        <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;">6 pantallas →</span>
+      </div>
+      <div style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:21px;letter-spacing:-.02em;margin-top:16px;">Dashboard daily</div>
+      <p style="font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;margin:8px 0 0;line-height:1.5;">Wizard de bienvenida, FAB, mensaje rápido, calculadora, home con métricas, Cmd+K.</p>
+    </a>
+    <a class="blk-card" href="bloque-g-planbuilder.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:28px 30px;display:block;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:.85;color:#1F4E3D;">G</span>
+        <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;">5 pantallas →</span>
+      </div>
+      <div style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:21px;letter-spacing:-.02em;margin-top:16px;">Plan builder ampliado</div>
+      <p style="font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;margin:8px 0 0;line-height:1.5;">Plantillas de plan, usar template, versionado, lista de compras, validación clínica.</p>
+    </a>
+    <a class="blk-card" href="bloque-h-seguridad.dc.html" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5DECE;border-radius:16px;padding:28px 30px;display:block;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:.85;color:#1F4E3D;">H</span>
+        <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;">5 pantallas →</span>
+      </div>
+      <div style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:21px;letter-spacing:-.02em;margin-top:16px;">Seguridad</div>
+      <p style="font-family:'Geist',sans-serif;font-size:13px;color:#5C503F;margin:8px 0 0;line-height:1.5;">2FA en 3 pasos, sesiones activas, consentimiento informado, upload de marca, editor de cuestionario.</p>
+    </a>
+  </div>
+
+  <!-- rules footer -->
+  <div style="margin-top:64px;max-width:1100px;background:#1A1714;border-radius:16px;padding:32px 36px;color:#EFE9DC;">
+    <div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7BC4A6;margin-bottom:18px;">Reglas del catálogo</div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px;font-family:'Geist',sans-serif;font-size:13.5px;line-height:1.5;color:rgba(239,233,220,.8);">
+      <div>· Cero rediseño — solo el sistema v8 locked.</div>
+      <div>· Data peruana real: nombres, alimentos, S/ y fechas locales.</div>
+      <div>· Empty states amables con CTA clara, sin vacíos áridos.</div>
+      <div>· Skeletons en color --border-strong, nunca spinners genéricos.</div>
+      <div>· Errores con copy claro y recuperación, sin "algo salió mal".</div>
+      <div>· Castellano neutro peruano, sin voseo ni argentinismos.</div>
+    </div>
+  </div>
+
+</div>
+</x-dc>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter+Tight:wght@400..700&family=Geist:wght@300..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<style>@keyframes kc-dot2{0%,100%{opacity:1}50%{opacity:.35}}</style>
+</helmet>
+<div style="min-width:100%;width:max-content;min-height:100vh;box-sizing:border-box;padding:48px;background:#e7e5df;font-family:'Geist',sans-serif;color:#1A1714;-webkit-font-smoothing:antialiased;">
+
+  <div style="margin-bottom:34px;max-width:780px;">
+    <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1F4E3D;margin-bottom:12px;">Workflow consulta v2 · 02</div>
+    <h1 style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:52px;line-height:.9;letter-spacing:-.02em;text-transform:uppercase;margin:0;">Panel de notas<br>con 3 pestañas</h1>
+    <p style="font-family:'Inter Tight',sans-serif;font-size:16px;line-height:1.55;color:#5C503F;max-width:620px;margin:18px 0 0;">Sección inferior del panel derecho del stepper. Arriba se mantiene el contexto del paciente; abajo, el módulo de notas: escribir en vivo (autoguardado), historial de consultas previas y respuestas de cuestionarios.</p>
+  </div>
+
+  <div style="display:flex;gap:30px;align-items:flex-start;">
+
+    <!-- 0 · panel completo -->
+    <div style="flex:none;width:330px;">
+      <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Panel completo · contexto + notas</div>
+      <div style="background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:22px 22px 24px;border-left:3px solid #E5DECE;">
+        <div style="font-family:'Geist Mono';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:16px;">Datos del paciente</div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #E5DECE;"><span style="font-family:'Geist Mono';font-size:11px;color:#5C503F;">Objetivo</span><span style="font-family:'Big Shoulders Display';font-weight:700;font-size:14px;">Bajar peso</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #E5DECE;"><span style="font-family:'Geist Mono';font-size:11px;color:#5C503F;">Medición ant. · 25 may</span><span style="font-family:'Big Shoulders Display';font-weight:700;font-size:14px;">72.5 kg</span></div>
+        <div style="background:#FBF7EC;border-radius:10px;padding:12px 14px;margin:14px 0;"><div style="font-family:'Geist Mono';font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#9A8F76;margin-bottom:6px;">Plan vigente</div><div style="font-family:'Geist';font-size:12.5px;line-height:1.5;">Bajada controlada · 1 850 kcal</div></div>
+        <!-- notas -->
+        <div style="border-top:1px solid #E5DECE;margin-top:8px;padding-top:18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"><span style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#1F4E3D;">Notas de esta consulta</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9A8F76" stroke-width="2" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg></div>
+          <div style="display:flex;gap:2px;background:#F1EADB;border-radius:9px;padding:3px;margin-bottom:12px;"><span style="flex:1;text-align:center;font-size:11.5px;font-weight:600;padding:7px 4px;border-radius:7px;background:#fff;color:#1A1714;box-shadow:0 1px 2px rgba(0,0,0,.06);">Esta consulta</span><span style="flex:1;text-align:center;font-size:11.5px;padding:7px 4px;border-radius:7px;color:#5C503F;">Anteriores</span><span style="flex:1;text-align:center;font-size:11.5px;padding:7px 4px;border-radius:7px;color:#5C503F;">Cuestion.</span></div>
+          <div style="background:#FBF7EC;border:1px solid #E5DECE;border-radius:9px;padding:12px 13px;font-family:'Geist';font-size:12.5px;color:#1A1714;line-height:1.55;min-height:120px;">Refirió bajón de energía martes/miércoles. Cumplió el almuerzo casi siempre, falló en cenas (lomo saltado fuera). <span style="background:rgba(31,78,61,.12);color:#1F4E3D;border-radius:4px;padding:0 4px;">#seguir</span></div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:9px;"><span style="width:5px;height:5px;border-radius:50%;background:#1F4E3D;animation:kc-dot2 1.6s infinite;"></span><span style="font-family:'Geist Mono';font-size:9.5px;color:#9A8F76;">Guardado hace 3 seg</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1 · esta consulta vacía -->
+    <div style="flex:none;width:308px;">
+      <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Esta consulta · vacía</div>
+      <div style="background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:20px;border-left:3px solid #1F4E3D;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;"><span style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#1F4E3D;">Notas de esta consulta</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9A8F76" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        <div style="display:flex;gap:2px;background:#F1EADB;border-radius:9px;padding:3px;margin-bottom:13px;"><span style="flex:1;text-align:center;font-size:11.5px;font-weight:600;padding:7px 4px;border-radius:7px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06);">Esta consulta</span><span style="flex:1;text-align:center;font-size:11.5px;padding:7px 4px;border-radius:7px;color:#5C503F;">Anteriores</span><span style="flex:1;text-align:center;font-size:11.5px;padding:7px 4px;border-radius:7px;color:#5C503F;">Cuestion.</span></div>
+        <div style="background:#FBF7EC;border:1px solid #D8CFB8;border-radius:9px;padding:14px;min-height:170px;font-family:'Geist';font-size:13px;color:#B8AE93;line-height:1.55;">Lo que el paciente cuenta, observaciones, ideas para el plan…</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:11px;"><span style="font-family:'Geist Mono';font-size:9.5px;background:#FBF7EC;border:1px solid #E5DECE;color:#9A8F76;padding:4px 9px;border-radius:6px;">#importante</span><span style="font-family:'Geist Mono';font-size:9.5px;background:#FBF7EC;border:1px solid #E5DECE;color:#9A8F76;padding:4px 9px;border-radius:6px;">#seguir</span><span style="font-family:'Geist Mono';font-size:9.5px;background:#FBF7EC;border:1px solid #E5DECE;color:#9A8F76;padding:4px 9px;border-radius:6px;">#siguiente-consulta</span></div>
+        <div style="display:flex;gap:10px;margin-top:11px;font-family:'Geist Mono';font-size:9px;color:#B8AE93;"><span>⌘/ enfocar</span><span>⌘⇧T marca de tiempo</span></div>
+      </div>
+    </div>
+
+    <!-- 2 · esta consulta escrita -->
+    <div style="flex:none;width:308px;">
+      <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Esta consulta · escrita</div>
+      <div style="background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:20px;border-left:3px solid #1F4E3D;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;"><span style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#1F4E3D;">Notas de esta consulta</span><div style="display:flex;align-items:center;gap:6px;"><span style="width:5px;height:5px;border-radius:50%;background:#1F4E3D;animation:kc-dot2 1.6s infinite;"></span><span style="font-family:'Geist Mono';font-size:9px;color:#9A8F76;">Guardado hace 2 seg</span></div></div>
+        <div style="display:flex;gap:2px;background:#F1EADB;border-radius:9px;padding:3px;margin-bottom:13px;"><span style="flex:1;text-align:center;font-size:11.5px;font-weight:600;padding:7px 4px;border-radius:7px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06);">Esta consulta</span><span style="flex:1;text-align:center;font-size:11.5px;padding:7px 4px;border-radius:7px;color:#5C503F;">Anteriores</span><span style="flex:1;text-align:center;font-size:11.5px;padding:7px 4px;border-radius:7px;color:#5C503F;">Cuestion.</span></div>
+        <div style="background:#FBF7EC;border:1px solid #D8CFB8;border-radius:9px;padding:14px;min-height:170px;font-family:'Geist';font-size:12.5px;color:#1A1714;line-height:1.6;">
+          <span style="font-family:'Geist Mono';font-size:11px;color:#1F4E3D;">[14:23]</span> Refirió mejor energía esta semana. Durmió ~6 h.<br><br>Adherencia buena en almuerzos (quinua + pollo). Falló cenas el finde — <strong>anticuchos</strong> sábado.<br><br>Quiere bajar 2 kg antes del viaje. <span style="background:rgba(31,78,61,.12);color:#1F4E3D;border-radius:4px;padding:0 4px;">#siguiente-consulta</span>
+        </div>
+        <div style="font-family:'Geist Mono';font-size:9px;color:#B8AE93;margin-top:10px;">3 párrafos · markdown básico</div>
+      </div>
+    </div>
+
+    <!-- 3 · anteriores 4 -->
+    <div style="flex:none;width:330px;">
+      <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Anteriores · 4 consultas</div>
+      <div style="background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:20px;border-left:3px solid #1F4E3D;">
+        <div style="display:flex;gap:2px;background:#F1EADB;border-radius:9px;padding:3px;margin-bottom:12px;"><span style="flex:1;text-align:center;font-size:11.5px;padding:7px 4px;border-radius:7px;color:#5C503F;">Esta consulta</span><span style="flex:1;text-align:center;font-size:11.5px;font-weight:600;padding:7px 4px;border-radius:7px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06);">Anteriores</span><span style="flex:1;text-align:center;font-size:11.5px;padding:7px 4px;border-radius:7px;color:#5C503F;">Cuestion.</span></div>
+        <div style="display:flex;gap:6px;margin-bottom:14px;"><span style="font-family:'Geist Mono';font-size:9.5px;background:#1F4E3D;color:#fff;padding:4px 10px;border-radius:100px;">Todas</span><span style="font-family:'Geist Mono';font-size:9.5px;background:#FBF7EC;border:1px solid #E5DECE;color:#5C503F;padding:4px 10px;border-radius:100px;">Control</span><span style="font-family:'Geist Mono';font-size:9.5px;background:#FBF7EC;border:1px solid #E5DECE;color:#5C503F;padding:4px 10px;border-radius:100px;">Primera</span></div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="background:#FBF7EC;border:1px solid #E5DECE;border-radius:11px;padding:13px 14px;">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:7px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F4E3D" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span style="font-family:'Geist Mono';font-size:10px;color:#5C503F;">15 jun 2026</span><span style="font-family:'Geist Mono';font-size:9px;background:rgba(31,78,61,.1);color:#1F4E3D;padding:2px 7px;border-radius:5px;">Control · Virtual</span></div>
+            <div style="font-family:'Geist';font-size:12px;color:#1A1714;line-height:1.5;">Refirió bajón de energía martes/miércoles, mejor adherencia en almuerzos…</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 7px;"><span style="font-family:'Geist Mono';font-size:9px;background:#fff;border:1px solid #E5DECE;color:#1F4E3D;padding:2px 7px;border-radius:5px;">cintura −2 cm</span><span style="font-family:'Geist Mono';font-size:9px;background:#fff;border:1px solid #E5DECE;color:#1F4E3D;padding:2px 7px;border-radius:5px;">peso −1.2 kg</span><span style="font-family:'Geist Mono';font-size:9px;background:#fff;border:1px solid #E5DECE;color:#5C503F;padding:2px 7px;border-radius:5px;">cumpl. 78%</span></div>
+            <span style="font-family:'Geist';font-size:11.5px;color:#1F4E3D;font-weight:500;cursor:pointer;">Ver detalle ↓</span>
+          </div>
+          <div style="background:#FBF7EC;border:1px solid #E5DECE;border-radius:11px;padding:13px 14px;">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:7px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F4E3D" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span style="font-family:'Geist Mono';font-size:10px;color:#5C503F;">18 may 2026</span><span style="font-family:'Geist Mono';font-size:9px;background:rgba(31,78,61,.1);color:#1F4E3D;padding:2px 7px;border-radius:5px;">Control · Presencial</span></div>
+            <div style="font-family:'Geist';font-size:12px;color:#1A1714;line-height:1.5;">Ajustamos cantidades de carbo en la cena, sumamos palta al desayuno…</div>
+            <span style="font-family:'Geist';font-size:11.5px;color:#1F4E3D;font-weight:500;cursor:pointer;display:inline-block;margin-top:8px;">Ver detalle ↓</span>
+          </div>
+          <div style="background:#FBF7EC;border:1px solid #E5DECE;border-radius:11px;padding:13px 14px;opacity:.85;">
+            <div style="display:flex;align-items:center;gap:7px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9A8F76" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span style="font-family:'Geist Mono';font-size:10px;color:#5C503F;">20 abr 2026</span><span style="font-family:'Geist Mono';font-size:9px;background:#fff;border:1px solid #E5DECE;color:#5C503F;padding:2px 7px;border-radius:5px;">Primera · Presencial</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 · anteriores vacía -->
+    <div style="flex:none;width:300px;">
+      <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Anteriores · vacía (1ª consulta)</div>
+      <div style="background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:20px;border-left:3px solid #1F4E3D;">
+        <div style="display:flex;gap:2px;background:#F1EADB;border-radius:9px;padding:3px;margin-bottom:14px;"><span style="flex:1;text-align:center;font-size:11.5px;padding:7px 4px;border-radius:7px;color:#5C503F;">Esta consulta</span><span style="flex:1;text-align:center;font-size:11.5px;font-weight:600;padding:7px 4px;border-radius:7px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06);">Anteriores</span><span style="flex:1;text-align:center;font-size:11.5px;padding:7px 4px;border-radius:7px;color:#5C503F;">Cuestion.</span></div>
+        <div style="min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:0 14px;">
+          <div style="width:44px;height:44px;border-radius:13px;background:#FBF7EC;border:1px solid #E5DECE;display:grid;place-items:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8AE93" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 1.5"/></svg></div>
+          <div style="font-family:'Inter Tight';font-size:14.5px;font-weight:600;color:#5C503F;">Primera consulta</div>
+          <div style="font-family:'Geist';font-size:12.5px;color:#9A8F76;line-height:1.5;">Todavía no hay historial con este paciente.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 · cuestionarios lleno -->
+    <div style="flex:none;width:320px;">
+      <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Cuestionarios · 2 reportes + onboarding</div>
+      <div style="background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:20px;border-left:3px solid #1F4E3D;">
+        <div style="display:flex;gap:2px;background:#F1EADB;border-radius:9px;padding:3px;margin-bottom:14px;"><span style="flex:1;text-align:center;font-size:11.5px;padding:7px 4px;border-radius:7px;color:#5C503F;">Esta consulta</span><span style="flex:1;text-align:center;font-size:11.5px;padding:7px 4px;border-radius:7px;color:#5C503F;">Anteriores</span><span style="flex:1;text-align:center;font-size:11.5px;font-weight:600;padding:7px 4px;border-radius:7px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06);">Cuestion.</span></div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="background:#FBF7EC;border:1px solid #E5DECE;border-radius:11px;padding:13px 14px;">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:9px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F4E3D" stroke-width="1.8"><path d="M9 12h6M9 16h6M9 8h6"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg><span style="font-family:'Geist Mono';font-size:10px;color:#5C503F;">Reporte semanal · 16–22 jun</span></div>
+            <div style="display:flex;gap:14px;margin-bottom:6px;"><div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:20px;line-height:.9;">71.8<span style="font-size:10px;color:#9A8F76;">kg</span></div><div style="font-family:'Geist Mono';font-size:8px;text-transform:uppercase;color:#9A8F76;">peso</div></div><div><div style="font-family:'Big Shoulders Display';font-weight:800;font-size:20px;line-height:.9;color:#1F4E3D;">82<span style="font-size:10px;color:#9A8F76;">%</span></div><div style="font-family:'Geist Mono';font-size:8px;text-transform:uppercase;color:#9A8F76;">adher</div></div></div>
+            <div style="font-family:'Geist';font-size:11px;color:#5C503F;line-height:1.5;">Síntomas: antojos dulces · energía baja · mal sueño</div>
+            <span style="font-family:'Geist';font-size:11.5px;color:#1F4E3D;font-weight:500;cursor:pointer;display:inline-block;margin-top:8px;">Ver respuestas →</span>
+          </div>
+          <div style="background:#FBF7EC;border:1px solid #E5DECE;border-radius:11px;padding:13px 14px;">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:9px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F4E3D" stroke-width="1.8"><path d="M9 12h6M9 16h6M9 8h6"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg><span style="font-family:'Geist Mono';font-size:10px;color:#5C503F;">Reporte semanal · 9–15 jun</span></div>
+            <div style="font-family:'Geist';font-size:11px;color:#5C503F;line-height:1.5;">Peso 72.4 kg · adherencia 75% · digestión pesada</div>
+            <span style="font-family:'Geist';font-size:11.5px;color:#1F4E3D;font-weight:500;cursor:pointer;display:inline-block;margin-top:8px;">Ver respuestas →</span>
+          </div>
+          <div style="background:#1F4E3D;border-radius:11px;padding:13px 14px;color:#fff;">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7BC4A6" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg><span style="font-family:'Geist Mono';font-size:10px;color:rgba(255,255,255,.7);">Onboarding inicial · 18 jun</span></div>
+            <div style="font-family:'Geist';font-size:11.5px;color:rgba(255,255,255,.92);line-height:1.5;">Anamnesis completa + 24h recall + frecuencia de consumo.</div>
+            <span style="font-family:'Geist';font-size:11.5px;color:#7BC4A6;font-weight:500;cursor:pointer;display:inline-block;margin-top:8px;">Ver respuestas →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 · cuestionarios vacía -->
+    <div style="flex:none;width:288px;">
+      <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Cuestionarios · vacía</div>
+      <div style="background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:20px;border-left:3px solid #1F4E3D;">
+        <div style="display:flex;gap:2px;background:#F1EADB;border-radius:9px;padding:3px;margin-bottom:14px;"><span style="flex:1;text-align:center;font-size:11.5px;padding:7px 4px;border-radius:7px;color:#5C503F;">Esta consulta</span><span style="flex:1;text-align:center;font-size:11.5px;padding:7px 4px;border-radius:7px;color:#5C503F;">Anteriores</span><span style="flex:1;text-align:center;font-size:11.5px;font-weight:600;padding:7px 4px;border-radius:7px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06);">Cuestion.</span></div>
+        <div style="min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:0 12px;">
+          <div style="width:44px;height:44px;border-radius:13px;background:#FBF7EC;border:1px solid #E5DECE;display:grid;place-items:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8AE93" stroke-width="1.7"><path d="M9 12h6M9 16h6M9 8h6"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg></div>
+          <div style="font-family:'Geist';font-size:12.5px;color:#9A8F76;line-height:1.5;">Aún no hay cuestionarios completados.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 · minimizado -->
+    <div style="flex:none;width:288px;">
+      <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:12px;">Módulo minimizado</div>
+      <div style="background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:20px;border-left:3px solid #E5DECE;">
+        <div style="font-family:'Geist Mono';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9A8F76;margin-bottom:14px;">Datos del paciente</div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #E5DECE;"><span style="font-family:'Geist Mono';font-size:11px;color:#5C503F;">Objetivo</span><span style="font-family:'Big Shoulders Display';font-weight:700;font-size:14px;">Bajar peso</span></div>
+        <div style="background:#FBF7EC;border-radius:10px;padding:12px 14px;margin:14px 0;"><div style="font-family:'Geist Mono';font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#9A8F76;margin-bottom:6px;">Plan vigente</div><div style="font-family:'Geist';font-size:12.5px;">Bajada controlada · 1 850 kcal</div></div>
+        <div style="border-top:1px solid #E5DECE;margin-top:8px;padding-top:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;background:#FBF7EC;border:1px solid #E5DECE;border-radius:10px;padding:12px 14px;cursor:pointer;">
+            <div style="display:flex;align-items:center;gap:9px;"><span style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#1F4E3D;">Notas de esta consulta</span><span style="width:5px;height:5px;border-radius:50%;background:#1F4E3D;"></span></div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C503F" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div style="font-family:'Geist Mono';font-size:9px;color:#B8AE93;margin-top:8px;text-align:center;">click en el chevron para expandir</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!-- title: Set 4 · Settings + Auth -->
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter+Tight:wght@300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+</helmet>
+<div style="width:max-content;min-width:100%;min-height:100vh;box-sizing:border-box;padding:48px 56px 80px;background:#C7BCA1;font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased;">
+
+  <div style="margin-bottom:36px;">
+    <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5C503F;margin-bottom:10px;">Pantallas nutri · set 4</div>
+    <div style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:44px;line-height:.9;text-transform:uppercase;letter-spacing:-.025em;color:#1A1714;">Settings · Auth</div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1A1714;font-weight:500;">Configuración · Mi marca</span><span style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">/dashboard/settings · contenido</span><span style="height:1px;flex:1;background:#A89E84;"></span></div>
+  <div style="display:flex;gap:40px;margin-bottom:64px;"><div style="flex:none;width:1080px;"><div style="background:#F5EFE4;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);border:1px solid #B8AE93;padding:28px 32px;">
+    <h1 style="font-family:'Inter Tight';font-weight:600;font-size:30px;letter-spacing:-.025em;margin:0 0 18px;">Configuración</h1>
+    <div style="display:flex;gap:2px;border-bottom:1px solid #E5DECE;margin-bottom:24px;flex-wrap:wrap;">
+      <span style="font-family:'Geist';font-size:13px;font-weight:600;padding:11px 15px;color:#1A1714;border-bottom:2px solid #1F4E3D;margin-bottom:-1px;">Mi marca</span>
+      <span style="font-family:'Geist';font-size:13px;padding:11px 15px;color:#5C503F;">Sedes</span>
+      <span style="font-family:'Geist';font-size:13px;padding:11px 15px;color:#5C503F;">Apps</span>
+      <span style="font-family:'Geist';font-size:13px;padding:11px 15px;color:#5C503F;">Pagos</span>
+      <span style="font-family:'Geist';font-size:13px;padding:11px 15px;color:#5C503F;">WhatsApp</span>
+      <span style="font-family:'Geist';font-size:13px;padding:11px 15px;color:#5C503F;">Cuestionarios</span>
+      <span style="font-family:'Geist';font-size:13px;padding:11px 15px;color:#5C503F;">Reservas</span>
+      <span style="font-family:'Geist';font-size:13px;padding:11px 15px;color:#5C503F;">Legal</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:24px;">
+      <div>
+        <label style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;display:block;margin-bottom:8px;">Nombre de marca</label>
+        <div style="background:#fff;border:1px solid #D8CFB8;border-radius:9px;padding:11px 14px;font-family:'Geist';font-size:14px;margin-bottom:20px;">Camborda Nutrición</div>
+        <label style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;display:block;margin-bottom:10px;">Color de acento</label>
+        <div style="display:flex;gap:9px;margin-bottom:20px;">
+          <span style="width:34px;height:34px;border-radius:9px;background:#1F4E3D;box-shadow:0 0 0 2px #fff,0 0 0 4px #1F4E3D;"></span>
+          <span style="width:34px;height:34px;border-radius:9px;background:#5BA8E5;"></span>
+          <span style="width:34px;height:34px;border-radius:9px;background:#E08A5A;"></span>
+          <span style="width:34px;height:34px;border-radius:9px;background:#A98BE8;"></span>
+          <span style="width:34px;height:34px;border-radius:9px;background:#E0617A;"></span>
+          <span style="width:34px;height:34px;border-radius:9px;border:1px dashed #D8CFB8;display:grid;place-items:center;color:#9A8F76;font-size:14px;">+</span>
+        </div>
+        <label style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;display:block;margin-bottom:10px;">Tema</label>
+        <div style="display:flex;gap:9px;margin-bottom:20px;"><span style="font-family:'Geist';font-size:12.5px;padding:8px 16px;border-radius:8px;background:#1A1714;color:#fff;font-weight:500;">Crema</span><span style="font-family:'Geist';font-size:12.5px;padding:8px 16px;border-radius:8px;background:#fff;border:1px solid #D8CFB8;color:#5C503F;">Oscuro</span></div>
+        <label style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;display:block;margin-bottom:8px;">Fuente display</label>
+        <div style="background:#fff;border:1px solid #D8CFB8;border-radius:9px;padding:11px 14px;font-family:'Geist';font-size:14px;display:flex;justify-content:space-between;">Big Shoulders <span style="color:#9A8F76;">▾</span></div>
+      </div>
+      <div>
+        <label style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;display:block;margin-bottom:10px;">Logo</label>
+        <div style="background:rgba(31,78,61,.04);border:1.5px dashed #1F4E3D;border-radius:12px;padding:28px;text-align:center;margin-bottom:14px;"><div style="font-size:22px;color:#1F4E3D;margin-bottom:8px;">↥</div><div style="font-family:'Geist';font-size:13px;font-weight:500;">Arrastra tu logo</div><div style="font-family:'Geist Mono';font-size:10px;color:#9A8F76;margin-top:3px;">PNG/SVG · máx 2MB</div></div>
+        <div style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;margin-bottom:10px;">Vista previa</div>
+        <div style="background:#fff;border:1px solid #E5DECE;border-radius:12px;padding:18px;display:flex;align-items:center;gap:12px;"><span style="width:36px;height:36px;border-radius:10px;background:linear-gradient(150deg,#1F4E3D,#2A6B53);color:#fff;display:grid;place-items:center;font-family:'Big Shoulders Display';font-weight:800;font-size:15px;">CN</span><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:18px;text-transform:uppercase;">Camborda Nutrición</span></div>
+      </div>
+    </div>
+  </div></div></div>
+
+  <!-- AUTH -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;"><span style="font-family:'Geist Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1A1714;font-weight:500;">Auth · login + signup</span><span style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;">pantalla completa (sin sidebar)</span><span style="height:1px;flex:1;background:#A89E84;"></span></div>
+  <div style="display:flex;gap:40px;">
+    <!-- login -->
+    <div style="flex:none;width:560px;">
+      <div style="font-family:'Geist Mono';font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">Iniciar sesión</div>
+      <div style="background:#F5EFE4;height:560px;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);border:1px solid #B8AE93;display:flex;flex-direction:column;overflow:hidden;">
+        <div style="padding:24px 30px;border-bottom:1px solid #E5DECE;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:20px;text-transform:uppercase;">Kcaelum</span></div>
+        <div style="flex:1;display:grid;place-items:center;padding:0 56px;">
+          <div style="width:100%;max-width:400px;">
+            <div style="font-family:'Geist Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1F4E3D;margin-bottom:12px;">Bienvenido</div>
+            <h2 style="font-family:'Inter Tight';font-weight:600;font-size:32px;letter-spacing:-.025em;margin:0 0 24px;">Inicia sesión</h2>
+            <label style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;display:block;margin-bottom:8px;">Correo</label>
+            <div style="background:#fff;border:1px solid #D8CFB8;border-radius:8px;padding:12px 14px;font-family:'Geist';font-size:14px;margin-bottom:14px;">bruno.chavez@gmail.com</div>
+            <label style="font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A8F76;display:block;margin-bottom:8px;">Contraseña</label>
+            <div style="background:#fff;border:1px solid #D8CFB8;border-radius:8px;padding:12px 14px;font-family:'Geist';font-size:14px;">••••••••••</div>
+            <div style="text-align:right;margin-top:8px;font-family:'Geist';font-size:12px;"><a href="#" style="color:#1F4E3D;text-decoration:none;">¿Olvidaste tu contraseña?</a></div>
+            <button style="margin-top:18px;width:100%;background:#1F4E3D;color:#fff;border:none;border-radius:8px;padding:13px;font-family:'Geist';font-size:14px;font-weight:600;cursor:pointer;">Entrar →</button>
+            <div style="text-align:center;margin-top:18px;font-family:'Geist';font-size:13px;color:#5C503F;">¿No tienes cuenta? <a href="#" style="color:#1F4E3D;text-decoration:none;font-weight:500;">Crear cuenta</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- signup -->
+    <div style="flex:none;width:560px;">
+      <div style="font-family:'Geist Mono';font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5C503F;margin-bottom:12px;">Crear cuenta</div>
+      <div style="background:#F5EFE4;height:560px;border-radius:3px;box-shadow:0 2px 8px rgba(26,23,20,.16);border:1px solid #B8AE93;display:flex;flex-direction:column;overflow:hidden;">
+        <div style="padding:24px 30px;border-bottom:1px solid #E5DECE;"><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:20px;text-transform:uppercase;">Kcaelum</span></div>
+        <div style="flex:1;display:grid;place-items:center;padding:0 56px;">
+          <div style="width:100%;max-width:400px;">
+            <div style="font-family:'Geist Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#1F4E3D;margin-bottom:12px;">Empieza gratis · 14 días</div>
+            <h2 style="font-family:'Inter Tight';font-weight:600;font-size:32px;letter-spacing:-.025em;margin:0 0 22px;">Crea tu cuenta</h2>
+            <div style="background:#fff;border:1px solid #D8CFB8;border-radius:8px;padding:11px 14px;font-family:'Geist';font-size:14px;margin-bottom:11px;color:#1A1714;">Bruno Chávez</div>
+            <div style="background:#fff;border:1px solid #D8CFB8;border-radius:8px;padding:11px 14px;font-family:'Geist';font-size:14px;margin-bottom:11px;color:#1A1714;">bruno.chavez@gmail.com</div>
+            <div style="background:#fff;border:1px solid #D8CFB8;border-radius:8px;padding:11px 14px;font-family:'Geist';font-size:14px;margin-bottom:16px;color:#1A1714;">••••••••••</div>
+            <label style="display:flex;gap:10px;align-items:flex-start;margin-bottom:18px;"><span style="width:19px;height:19px;border:1.5px solid #1F4E3D;border-radius:5px;background:#1F4E3D;flex:none;display:grid;place-items:center;color:#fff;font-size:11px;margin-top:1px;">✓</span><span style="font-family:'Geist';font-size:12.5px;color:#5C503F;line-height:1.5;">Acepto los <a href="#" style="color:#1F4E3D;">términos</a> y la privacidad.</span></label>
+            <button style="width:100%;background:#1F4E3D;color:#fff;border:none;border-radius:8px;padding:13px;font-family:'Geist';font-size:14px;font-weight:600;cursor:pointer;">Crear cuenta →</button>
+            <div style="font-family:'Geist Mono';font-size:11px;color:#9A8F76;text-align:center;margin-top:10px;">Sin tarjeta · Yape · Plin · Culqi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>

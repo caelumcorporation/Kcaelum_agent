@@ -1,0 +1,429 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ════════════════════════════════════════════════════════════════════
+   KCAELUM v8 — sistema de diseño
+   Base cream cálida (#F5EFE4) + acento verde botánico (#1F4E3D).
+   Los tokens v8 (--bg, --fg, --accent…) son la fuente de verdad.
+   Los nombres shadcn (--background, --foreground…) son alias para que
+   los componentes no reescritos hereden el look cream automáticamente.
+   ════════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    /* ── Tokens v8 — cream theme (default: landing + dashboard) ── */
+    --bg: #f5efe4;
+    --bg-elevated: #ffffff;
+    --bg-soft: #fbf7ec;
+    --fg: #1a1714;
+    --fg-muted: #5c503f;
+    --fg-faint: #9a8f76;
+    --border: #e5dece;
+    --border-strong: #d8cfb8;
+
+    /* Acento verde botánico — par deep/bright (el nutri elige un color y de
+       ahí se derivan deep + bright; ver lib/branding.ts accentStyle). */
+    --accent: #1f4e3d;
+    --accent-deep: #1f4e3d;
+    --accent-bright: #2a6b53;
+    --accent-glow: rgba(31, 78, 61, 0.1);
+
+    /* Ámbar de "atención" — token único. Reemplaza los ámbares sueltos del repo. */
+    --warn: #b08d2e; /* borde / acento / valor */
+    --warn-tint: rgba(176, 141, 46, 0.14); /* fondo suave */
+    --warn-ink: #6b4d0f; /* texto sobre tint */
+
+    --radius: 8px;
+
+    /* Escala de radios — fuente única de verdad */
+    --radius-card: 16px; /* superficies grandes (cards de sección, riel, paneles) */
+    --radius-panel: 12px; /* cards internas, sub-bloques */
+    --radius-control: 8px; /* botones, chips, inputs, tabs, badges */
+
+    /* ── Alias shadcn → tokens v8 (compatibilidad) ── */
+    --background: var(--bg);
+    --foreground: var(--fg);
+    --card: var(--bg-elevated);
+    --card-foreground: var(--fg);
+    --popover: var(--bg-elevated);
+    --popover-foreground: var(--fg);
+    --primary: var(--fg);
+    --primary-foreground: var(--bg);
+    --secondary: var(--bg-soft);
+    --secondary-foreground: var(--fg);
+    --muted: var(--bg-soft);
+    --muted-foreground: var(--fg-muted);
+    --accent-foreground: #ffffff;
+    --destructive: #b3261e;
+    --destructive-foreground: #ffffff;
+    --input: var(--border);
+    --ring: var(--accent);
+  }
+
+  .dark {
+    /* ── Dark theme · lienzo del Portal del paciente (fijo, premium) ──
+       Valores del handoff "Design Tokens" — el fondo no se tunea, solo el
+       acento. CTA dramático del landing y dark del nutri heredan esta base. */
+    --bg: #0e0d0b;
+    --bg-elevated: #16140f;
+    --bg-soft: #0a0908;
+    --fg: #efe9dc;
+    --fg-muted: #9c9588;
+    --fg-faint: #6b6358;
+    --border: #221f18;
+    --border-strong: #2a2620;
+
+    --accent: #1f4e3d;
+    --accent-deep: #1f4e3d;
+    --accent-bright: #4fb58c;
+    --accent-glow: rgba(79, 181, 140, 0.14);
+
+    /* Ámbar de "atención" — mismos hex que el tema cream (funciona en ambos). */
+    --warn: #b08d2e;
+    --warn-tint: rgba(176, 141, 46, 0.14);
+    --warn-ink: #6b4d0f;
+
+    --background: var(--bg);
+    --foreground: var(--fg);
+    --card: var(--bg-elevated);
+    --card-foreground: var(--fg);
+    --popover: var(--bg-elevated);
+    --popover-foreground: var(--fg);
+    --primary: var(--fg);
+    --primary-foreground: var(--bg);
+    --secondary: var(--bg-soft);
+    --secondary-foreground: var(--fg);
+    --muted: var(--bg-soft);
+    --muted-foreground: var(--fg-muted);
+    --input: var(--border);
+    --ring: var(--accent);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01" on;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Componentes recurrentes v8 (pill eyebrow, marquee, eyebrow mono)
+   ════════════════════════════════════════════════════════════════════ */
+@layer components {
+  /* Pill eyebrow con dot pulsante */
+  .kc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    background: var(--accent-glow);
+    color: var(--accent);
+    padding: 7px 14px;
+    border-radius: 100px;
+    border: 1px solid rgba(31, 78, 61, 0.18);
+  }
+  .kc-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+    animation: kc-pulse 2s ease-in-out infinite;
+  }
+
+  /* Eyebrow mono uppercase (contexto de página/sección) */
+  .kc-eyebrow {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
+
+  /* Marquee horizontal mono sobre fondo ink — banda flotante redondeada.
+     (v8 pulido: esquinas redondeadas + sombra + degradado en los extremos en
+     vez de bordes rectos a sangre y texto cortado en seco.) */
+  .kc-marquee {
+    overflow: hidden;
+    background: var(--fg);
+    border-radius: 16px;
+    box-shadow:
+      0 12px 32px -18px rgba(26, 23, 20, 0.55),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8px,
+      #000 calc(100% - 8px),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8px,
+      #000 calc(100% - 8px),
+      transparent
+    );
+  }
+  .kc-marquee-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 56px;
+    white-space: nowrap;
+    animation: kc-scroll 38s linear infinite;
+  }
+  .kc-marquee-item {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(239, 233, 220, 0.55);
+  }
+  .kc-marquee-item::after {
+    content: "·";
+    margin-left: 56px;
+    color: var(--accent-bright);
+  }
+}
+
+@keyframes kc-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes kc-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Movimiento v8 (handoff §06)
+   · Entrada escalonada al cargar · stagger 0.07s
+   · Gráficos se dibujan · stroke-dashoffset
+   · Pulso sutil en alertas de riesgo
+   Todo <1.3s · nada que bloquee.
+   ════════════════════════════════════════════════════════════════════ */
+@keyframes kc-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes kc-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+/* Entrada de overlays (command palette, modales) y menús desplegables.
+   Fade del backdrop + pop sutil del panel — sustituye al "aparece de golpe". */
+@keyframes kc-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes kc-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes kc-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes kc-draw {
+  from {
+    stroke-dashoffset: 200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes kc-risk-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(179, 38, 30, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(179, 38, 30, 0);
+  }
+}
+
+/* Anillo pulsante del timer de consulta activa (3 niveles por duración). */
+@keyframes kc-ring-g {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(31, 78, 61, 0.32);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(31, 78, 61, 0);
+  }
+}
+@keyframes kc-ring-y {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(176, 141, 46, 0.34);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(176, 141, 46, 0);
+  }
+}
+@keyframes kc-ring-r {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(179, 38, 30, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(179, 38, 30, 0);
+  }
+}
+
+@layer components {
+  /* Entrada escalonada: aplicar .kc-enter al contenedor y .kc-enter-item a
+     cada hijo; el stagger se controla con --kc-i (índice) inline. */
+  .kc-enter-item {
+    opacity: 0;
+    animation: kc-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(var(--kc-i, 0) * 0.07s);
+  }
+  /* Línea/área de gráfico que se dibuja al entrar. */
+  .kc-draw {
+    stroke-dasharray: 200;
+    animation: kc-draw 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  /* Pulso de riesgo en cards de alerta. */
+  .kc-risk-pulse {
+    animation: kc-risk-pulse 2s ease-in-out infinite;
+  }
+  /* Hover lift en cards (−3px) — el micro-momento de cada tarjeta clicable. */
+  .kc-card-lift {
+    transition:
+      transform 0.16s ease,
+      border-color 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+  .kc-card-lift:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 30px -16px rgba(26, 23, 20, 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Override estética KCAELUM para react-international-phone.
+   El dropdown de país por defecto sale cuadrado, con scrollbar nativo y
+   selección plana → lo alineamos al lenguaje de menús v8 (radius 14, sombra
+   en capas, seleccionado en accent-glow).
+   ════════════════════════════════════════════════════════════════════ */
+.react-international-phone-country-selector-dropdown {
+  border-radius: 14px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg-elevated) !important;
+  box-shadow: 0 22px 60px -18px rgba(26, 23, 20, 0.3) !important;
+  padding: 6px !important;
+  overflow: hidden !important;
+  z-index: 60 !important;
+}
+.react-international-phone-country-selector-dropdown__list {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.react-international-phone-country-selector-dropdown__list::-webkit-scrollbar {
+  width: 8px;
+}
+.react-international-phone-country-selector-dropdown__list::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 100px;
+  border: 2px solid var(--bg-elevated);
+}
+.react-international-phone-country-selector-dropdown__list-item {
+  border-radius: 8px !important;
+  margin: 1px 0 !important;
+  padding: 7px 10px !important;
+  gap: 9px !important;
+  font-size: 13px !important;
+  color: var(--fg) !important;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease !important;
+}
+.react-international-phone-country-selector-dropdown__list-item:hover,
+.react-international-phone-country-selector-dropdown__list-item--focused {
+  background: var(--bg-soft) !important;
+}
+.react-international-phone-country-selector-dropdown__list-item--selected {
+  background: var(--accent-glow) !important;
+  color: var(--accent) !important;
+  font-weight: 500 !important;
+}
+.react-international-phone-country-selector-dropdown__dial-code {
+  color: var(--fg-faint) !important;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Hover global en botones y links con marco (v8 polish)
+   Cualquier <button> o <a> que tenga 'border' en su className recibe en
+   hover un realce de marco verde botánico + ring sutil con accent-glow.
+   Cubre TODOS los botones de la plataforma sin tocar cada componente.
+   Excluye disabled y aria-disabled.
+   ════════════════════════════════════════════════════════════════════ */
+@layer utilities {
+  button[class*="border"]:not(:disabled):not([aria-disabled="true"]):hover,
+  a[class*="border"]:not([aria-disabled="true"]):hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+}
